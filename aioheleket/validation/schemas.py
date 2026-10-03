@@ -393,12 +393,14 @@ class Service(_BaseScheme):
     Attributes:
         network (str): Blockchain network code.
         currency (str): Currency code.
+        contract_address (str):
         is_available (bool): Indicates whether the payment method is available (true) or not (false).
         limit (ServiceLimit): Payment amount limits for this service.
         commission (ServiceCommission): Commission fees applied to transactions using this service.
     """
     network: str
     currency: str
+    contract_address: Optional[str] = None
     is_available: bool
     limit: ServiceLimit
     commission: ServiceCommission
