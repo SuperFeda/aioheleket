@@ -80,7 +80,9 @@ class RequestBuilder:
                     response_status = response.status
                     if not response_data:
                         raise AioheleketError(
-                            message="Empty JSON response", method=url, status_code=response_status
+                            message="Empty JSON response",
+                            method=url,
+                            status_code=response_status
                         )
 
                     state = response_data.get("state")
@@ -94,9 +96,10 @@ class RequestBuilder:
 
                     if response_status == 500:
                         raise HeleketServerError(
-                            message=f"Heleket server error. {response_data.get('message')}. Error: {response_data.get('error')}",
+                            message=f"Heleket server error. {response_data.get('message')}",
                             method=url,
                             status_code=response_status,
+                            json_response=response_data.get("error")
                         )
 
                     if response_status != 200 or (state is not None and state != 0):
@@ -105,7 +108,7 @@ class RequestBuilder:
                                 message="Validation error",
                                 status_code=response_status,
                                 method=url,
-                                errors=response_data.get("errors"),
+                                validation_errors=response_data.get("errors"),
                             )
                         raise AioheleketError(
                             message=response_data.get("message", "API error"),
@@ -116,7 +119,10 @@ class RequestBuilder:
 
                     if response_data.get("result", None) is None:
                         raise HeleketError(
-                            f"Failed to get result. (Status code: {response_status}; Method: {url}; Response: {response_data})"
+                            "Failed to get result.",
+                            status_code=response_status,
+                            json_response=response_data,
+                            method=url
                         )
 
                     return Response(json=response_data, status=response_status)

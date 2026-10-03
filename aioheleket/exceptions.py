@@ -9,6 +9,8 @@ class HeleketError(Exception):
     message: str
     status_code: Optional[int] = None
     method: Optional[str] = None
+    json_response: Optional[JsonObject] = None
+    validation_errors: Optional[JsonObject] = field(default_factory=dict)
 
     def __str__(self) -> str:
         parts = [self.message]
@@ -17,19 +19,17 @@ class HeleketError(Exception):
             parts.append(f"status_code={self.status_code}")
         if self.method is not None:
             parts.append(f"method={self.method}")
+        if self.json_response is not None:
+            parts.append(f"response={self.json_response}")
+        if self.validation_errors is not None:
+            parts.append(f"errors={self.validation_errors}")
 
         return "; ".join(parts)
 
 
 @dataclass(eq=False)
 class AioheleketError(HeleketError):
-    json_response: Optional[JsonObject] = None
-
-    def __str__(self) -> str:
-        msg = super().__str__()
-        if self.json_response is not None:
-            msg = f"{msg}; response={self.json_response}"
-        return msg
+    pass
 
 
 @dataclass(eq=False)
@@ -44,10 +44,7 @@ class HeleketServerError(HeleketError):
 
 @dataclass(eq=False)
 class HeleketValidationError(HeleketError):
-    errors: JsonObject = field(default_factory=dict)
-
-    def __str__(self) -> str:
-        return f"{super().__str__()}; errors={self.errors}"
+    pass
 
 
 @dataclass(eq=False)
@@ -58,3 +55,4 @@ class NetworkError(HeleketError):
         if self.exc is None:
             return super().__str__()
         return f"{super().__str__()}: {self.exc!r}"
+
