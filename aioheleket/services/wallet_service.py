@@ -1,11 +1,12 @@
-from typing import Optional, Union, Tuple, List
+from typing import Any, Dict, List, Optional, Tuple, Union
+
+from aioheleket.enums import StaticWalletStatus
+from aioheleket.request_builder import RequestBuilder
+from aioheleket.types.aliases import CryptoCurrencyStr, NetworkStr, StaticWalletStatusStr
+from aioheleket.validation.fields import order_id100_adapter
+from aioheleket.validation.schemas import CreateWallet, StaticWallet
 
 from .base_service import _BaseService
-from aioheleket.request_builder import RequestBuilder
-from aioheleket.types.aliases import NetworkStr, CryptoCurrencyStr, StaticWalletStatusStr
-from aioheleket.enums import StaticWalletStatus
-from aioheleket.validation.schemas import CreateWallet, StaticWallet
-from aioheleket.validation.fields import order_id100_adapter
 
 
 class StaticWalletService(_BaseService):
@@ -16,14 +17,15 @@ class StaticWalletService(_BaseService):
     def __init__(self, request_builder: RequestBuilder):
         super().__init__(request_builder=request_builder)
 
-    async def test_webhook(self,
-                           url_callback: str,
-                           currency: CryptoCurrencyStr,
-                           network: NetworkStr,
-                           status: StaticWalletStatusStr = StaticWalletStatus.PAID,
-                           uuid: Optional[str] = None,
-                           order_id: Optional[str] = None,
-                           ) -> List:
+    async def test_webhook(
+        self,
+        url_callback: str,
+        currency: CryptoCurrencyStr,
+        network: NetworkStr,
+        status: StaticWalletStatusStr = StaticWalletStatus.PAID,
+        uuid: Optional[str] = None,
+        order_id: Optional[str] = None,
+    ) -> List[Any]:
         """
         To ensure that you are correctly receiving webhooks and can validate the signature,
         you should use this method to test webhooks for payment.
@@ -46,16 +48,17 @@ class StaticWalletService(_BaseService):
             network=network,
             status=status,
             uuid=uuid,
-            order_id=order_id
+            order_id=order_id,
         )
 
-    async def create_wallet(self,
-                            currency: CryptoCurrencyStr,
-                            network: NetworkStr,
-                            order_id: str,
-                            url_callback: Optional[str] = None,
-                            from_referral_code: Optional[str] = None
-                            ) -> StaticWallet:
+    async def create_wallet(
+        self,
+        currency: CryptoCurrencyStr,
+        network: NetworkStr,
+        order_id: str,
+        url_callback: Optional[str] = None,
+        from_referral_code: Optional[str] = None,
+    ) -> StaticWallet:
         """
         Creating a Static wallet
 
@@ -84,17 +87,18 @@ class StaticWalletService(_BaseService):
             order_id=order_id,
             network=network,
             url_callback=url_callback,
-            from_referral_code=from_referral_code
+            from_referral_code=from_referral_code,
         )
         request_data = wallet_data.model_dump(exclude_none=False)
         result = await self._get_result_data("POST", "/wallet", request_data)
         return StaticWallet.model_validate(result)
 
-    async def block_wallet(self,
-                           uuid: Union[str, None] = None,
-                           order_id: Union[str, None] = None,
-                           is_force_refund: bool = False
-                           ) -> Tuple[str, str]:
+    async def block_wallet(
+        self,
+        uuid: Union[str, None] = None,
+        order_id: Union[str, None] = None,
+        is_force_refund: bool = False,
+    ) -> Tuple[str, str]:
         """
         Block static wallet.
 
@@ -118,14 +122,12 @@ class StaticWalletService(_BaseService):
         if order_id:
             order_id100_adapter.validate_python(order_id)
 
-        request_data = {
-            "uuid": uuid,
-            "order_id": order_id,
-            "is_force_refund": is_force_refund
-        }
-        result = await self._get_result_data("POST", "/wallet/block-address", request_data)
-        wallet_uuid = result.get("uuid")
-        wallet_status = result.get("status")
+        request_data = {"uuid": uuid, "order_id": order_id, "is_force_refund": is_force_refund}
+        result: Dict[str, Any] = await self._get_result_data(
+            "POST", "/wallet/block-address", request_data
+        )
+        wallet_uuid = result.get("uuid", "")
+        wallet_status = result.get("status", "")
 
         return wallet_uuid, wallet_status
 
@@ -139,16 +141,12 @@ class StaticWalletService(_BaseService):
 
         :return: Base64 encode QR-code image
         """
-        request_data = {
-            "wallet_address_uuid": wallet_uuid
-        }
+        request_data = {"wallet_address_uuid": wallet_uuid}
         return await self._get_qr_image_base64("/wallet/qr", request_data)
 
-    async def blocked_address_refund(self,
-                                     refund_address: str,
-                                     uuid: Union[str, None] = None,
-                                     order_id: Union[str, None] = None
-                                     ) -> Tuple[str, str]:
+    async def blocked_address_refund(
+        self, refund_address: str, uuid: Union[str, None] = None, order_id: Union[str, None] = None
+    ) -> Tuple[str, str]:
         """
         Refund payments on blocked address.
 
@@ -170,14 +168,11 @@ class StaticWalletService(_BaseService):
         if order_id:
             order_id100_adapter.validate_python(order_id)
 
-        request_data = {
-            "uuid": uuid,
-            "order_id": order_id,
-            "address": refund_address
-        }
-        result = await self._get_result_data("POST", "/wallet/blocked-address-refund", request_data)
-        refund_commission = result.get("commission")
-        refund_amount = result.get("amount")
+        request_data = {"uuid": uuid, "order_id": order_id, "address": refund_address}
+        result: Dict[str, str] = await self._get_result_data(
+            "POST", "/wallet/blocked-address-refund", request_data
+        )
+        refund_commission = result.get("commission", "")
+        refund_amount = result.get("amount", "")
 
         return refund_commission, refund_amount
-

@@ -1,19 +1,17 @@
 from asyncio import Lock
-from aiohttp import ClientSession, ClientTimeout, TCPConnector
-from typing import Union, Type, Optional
+from types import TracebackType
+from typing import Optional, Type, TypeGuard, TypeVar, Union
 
-from aioheleket.services import (
-    PaymentService,
-    PayoutService,
-    StaticWalletService,
-    FinanceService
-)
+from aiohttp import ClientSession, ClientTimeout, TCPConnector
+
 from aioheleket.data_classes import RequestConfig
 from aioheleket.request_builder import RequestBuilder
+from aioheleket.services import FinanceService, PaymentService, PayoutService, StaticWalletService
 
-
-PaymentKeyServices = Union[PaymentService, StaticWalletService, FinanceService]
-PayoutKeyServices = Union[PayoutService]
+PaymentKeyServices = TypeVar(
+    "PaymentKeyServices", PaymentService, StaticWalletService, FinanceService
+)
+PayoutKeyServices = TypeVar("PayoutKeyServices", bound=PayoutService)
 
 
 class HeleketClient:
@@ -27,12 +25,13 @@ class HeleketClient:
         - payout_service() => payout_api_key
     """
 
-    def __init__(self,
-                 merchant_id: str,
-                 payment_api_key: Union[str, None] = None,
-                 payout_api_key: Union[str, None] = None,
-                 config: Optional[RequestConfig] = None
-                 ) -> None:
+    def __init__(
+        self,
+        merchant_id: str,
+        payment_api_key: Union[str, None] = None,
+        payout_api_key: Union[str, None] = None,
+        config: Optional[RequestConfig] = None,
+    ) -> None:
         if not merchant_id:
             raise ValueError("Merchant ID is empty")
 
@@ -40,21 +39,26 @@ class HeleketClient:
         self.__payment_api_key = payment_api_key
         self.__payout_api_key = payout_api_key
 
-        self._config = config or RequestConfig()
+        self._config: RequestConfig = config or RequestConfig()
 
-        self._session_lock = Lock()
-        self._session = None
+        self._session_lock: Lock = Lock()
+        self._session: Optional[ClientSession] = None
 
-        self._payment_service = None
-        self._payout_service = None
-        self._static_wallet_service = None
-        self._finance_service = None
+        self._payment_service: Optional[PaymentService] = None
+        self._payout_service: Optional[PayoutService] = None
+        self._static_wallet_service: Optional[StaticWalletService] = None
+        self._finance_service: Optional[FinanceService] = None
 
     async def __aenter__(self) -> "HeleketClient":
         await self._ensure_session()
         return self
 
-    async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:
+    async def __aexit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[TracebackType],
+    ) -> None:
         await self.close_session()
 
     async def payment_service(self) -> PaymentService:
@@ -86,36 +90,53 @@ class HeleketClient:
         return self._finance_service
 
     async def close_session(self) -> None:
-        if self._session_is_valid(self._session):
-            await self._session.close()
-            self._session = None
+        session = self._session
+        if not self._session_is_valid(session):
+            return
+        await session.close()
+        self._session = None
+        self._static_wallet_service = None
+        self._finance_service = None
+        self._payment_service = None
+        self._payout_service = None
 
-    async def _create_service_with_payment_key(self, service: Type[PaymentKeyServices]) -> PaymentKeyServices:
+    async def _create_service_with_payment_key(
+        self, service: Type[PaymentKeyServices]
+    ) -> PaymentKeyServices:
         if not self.__payment_api_key:
             raise ValueError("Payment API key is empty")
-        return service(RequestBuilder(
-            merchant_id=self.__merchant_id,
-            api_key=self.__payment_api_key,
-            session=await self._ensure_session(),
-            config=self._config
-        ))
+        return service(
+            RequestBuilder(
+                merchant_id=self.__merchant_id,
+                api_key=self.__payment_api_key,
+                session=await self._ensure_session(),
+                config=self._config,
+            )
+        )
 
-    async def _create_service_with_payout_key(self, service: Type[PayoutKeyServices]) -> PayoutKeyServices:
+    async def _create_service_with_payout_key(
+        self, service: Type[PayoutKeyServices]
+    ) -> PayoutKeyServices:
         if not self.__payout_api_key:
             raise ValueError("Payout API key is empty")
-        return service(RequestBuilder(
-            merchant_id=self.__merchant_id,
-            api_key=self.__payout_api_key,
-            session=await self._ensure_session(),
-            config=self._config
-        ))
+        return service(
+            RequestBuilder(
+                merchant_id=self.__merchant_id,
+                api_key=self.__payout_api_key,
+                session=await self._ensure_session(),
+                config=self._config,
+            )
+        )
 
     async def _ensure_session(self) -> ClientSession:
-        if self._session_is_valid(self._session):
-            return self._session
+        session = self._session
+
+        if self._session_is_valid(session):
+            return session
 
         async with self._session_lock:
-            if not self._session_is_valid(self._session):
+            session = self._session
+            if not self._session_is_valid(session):
                 timeout = ClientTimeout(total=self._config.timeout_s)
                 connector = TCPConnector(
                     limit=self._config.connector_limit,
@@ -123,12 +144,14 @@ class HeleketClient:
                     ttl_dns_cache=self._config.ttl_dns_cache,
                     enable_cleanup_closed=True,
                 )
-                self._session = ClientSession(timeout=timeout, connector=connector)
+                session = ClientSession(
+                    timeout=timeout,
+                    connector=connector,
+                )
+                self._session = session
 
-        return self._session
+        return session
 
     @staticmethod
-    def _session_is_valid(session: Optional[ClientSession]) -> bool:
+    def _session_is_valid(session: Optional[ClientSession]) -> TypeGuard[ClientSession]:
         return session is not None and not session.closed
-
-

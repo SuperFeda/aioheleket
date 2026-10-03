@@ -1,5 +1,6 @@
 from typing import Annotated
-from pydantic import Field, TypeAdapter, HttpUrl
+
+from pydantic import Field, HttpUrl, TypeAdapter
 
 OrderID128 = Annotated[str, Field(min_length=1, max_length=128, pattern=r"^[a-zA-Z0-9_-]+$")]
 OrderID100 = Annotated[str, Field(min_length=1, max_length=100, pattern=r"^[a-zA-Z0-9_-]+$")]

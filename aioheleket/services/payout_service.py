@@ -1,27 +1,28 @@
 from datetime import datetime
-from typing import Optional, Union, List
+from typing import Any, List, Optional, Union
 
-from .base_service import _BaseService
+from aioheleket.enums import PayoutStatus, Priority
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.types.aliases import (
-    Currency,
+    CourseSourceStr,
     CryptoCurrencyStr,
+    Currency,
     NetworkStr,
     PayoutStatusStr,
     PriorityStr,
-    CourseSourceStr
 )
-from aioheleket.enums import Priority, PayoutStatus
 from aioheleket.validation.fields import order_id100_adapter
 from aioheleket.validation.schemas import (
     CreatePayout,
-    Service,
-    Payout,
     CreatePayoutWithdrawalAmount,
+    History,
+    Payout,
     PayoutWithdrawalAmount,
+    Service,
     Transfer,
-    History
 )
+
+from .base_service import _BaseService
 
 
 class PayoutService(_BaseService):
@@ -32,14 +33,15 @@ class PayoutService(_BaseService):
     def __init__(self, request_builder: RequestBuilder):
         super().__init__(request_builder=request_builder)
 
-    async def test_webhook(self,
-                           url_callback: str,
-                           currency: CryptoCurrencyStr,
-                           network: NetworkStr,
-                           status: PayoutStatusStr = PayoutStatus.PAID,
-                           uuid: Optional[str] = None,
-                           order_id: Optional[str] = None,
-                           ) -> List:
+    async def test_webhook(
+        self,
+        url_callback: str,
+        currency: CryptoCurrencyStr,
+        network: NetworkStr,
+        status: PayoutStatusStr = PayoutStatus.PAID,
+        uuid: Optional[str] = None,
+        order_id: Optional[str] = None,
+    ) -> List[Any]:
         """
         To ensure that you are correctly receiving webhooks and can validate the signature,
         you should use this method to test webhooks for payout.
@@ -62,23 +64,24 @@ class PayoutService(_BaseService):
             network=network,
             status=status,
             uuid=uuid,
-            order_id=order_id
+            order_id=order_id,
         )
 
-    async def create_invoice(self,
-                             amount: str,
-                             currency: Currency,
-                             order_id: str,
-                             address: str,
-                             is_subtract: bool,
-                             network: Optional[NetworkStr],
-                             url_callback: Optional[str] = None,
-                             to_currency: Optional[CryptoCurrencyStr] = None,
-                             course_source: Optional[CourseSourceStr] = None,
-                             from_currency: Optional[str] = None,
-                             priority: Optional[PriorityStr] = Priority.RECOMMENDED,
-                             memo: Optional[str] = None
-                             ) -> Payout:
+    async def create_invoice(
+        self,
+        amount: str,
+        currency: Currency,
+        order_id: str,
+        address: str,
+        is_subtract: bool,
+        network: Optional[NetworkStr],
+        url_callback: Optional[str] = None,
+        to_currency: Optional[CryptoCurrencyStr] = None,
+        course_source: Optional[CourseSourceStr] = None,
+        from_currency: Optional[str] = None,
+        priority: Optional[PriorityStr] = Priority.RECOMMENDED,
+        memo: Optional[str] = None,
+    ) -> Payout:
         """
         Creating a payout.
 
@@ -146,22 +149,23 @@ class PayoutService(_BaseService):
             from_currency=from_currency,
             course_source=course_source,
             priority=priority,
-            memo=memo
+            memo=memo,
         )
         request_data = payout_data.model_dump(exclude_none=False)
         result = await self._get_result_data("POST", "/payout", request_data)
         return Payout.model_validate(result)
 
-    async def calc(self,
-                   amount: str,
-                   address: str,
-                   currency: Currency,
-                   is_subtract: bool,
-                   network: Optional[NetworkStr] = None,
-                   to_currency: Optional[str] = None,
-                   course_source: Optional[CourseSourceStr] = None,
-                   priority: Optional[PriorityStr] = Priority.RECOMMENDED
-                   ) -> PayoutWithdrawalAmount:
+    async def calc(
+        self,
+        amount: str,
+        address: str,
+        currency: Currency,
+        is_subtract: bool,
+        network: Optional[NetworkStr] = None,
+        to_currency: Optional[str] = None,
+        course_source: Optional[CourseSourceStr] = None,
+        priority: Optional[PriorityStr] = Priority.RECOMMENDED,
+    ) -> PayoutWithdrawalAmount:
         """
         Calculation of the withdrawal amount.
 
@@ -197,13 +201,15 @@ class PayoutService(_BaseService):
             "to_currency": to_currency,
             "network": network,
             "course_source": course_source,
-            "priority": priority
+            "priority": priority,
         }
         CreatePayoutWithdrawalAmount.model_validate(request_data)
         result = await self._get_result_data("POST", "/payout/calc", request_data)
         return PayoutWithdrawalAmount.model_validate(result)
 
-    async def transfer_to_personal_wallet(self, amount: str, currency: CryptoCurrencyStr) -> Transfer:
+    async def transfer_to_personal_wallet(
+        self, amount: str, currency: CryptoCurrencyStr
+    ) -> Transfer:
         """
         Transfer to personal wallet.
 
@@ -214,9 +220,13 @@ class PayoutService(_BaseService):
 
         :return: Transfer object
         """
-        return await self._transfer(amount=amount, currency=currency, endpoint="/transfer/to-personal")
+        return await self._transfer(
+            amount=amount, currency=currency, endpoint="/transfer/to-personal"
+        )
 
-    async def transfer_to_business_wallet(self, amount: str, currency: CryptoCurrencyStr) -> Transfer:
+    async def transfer_to_business_wallet(
+        self, amount: str, currency: CryptoCurrencyStr
+    ) -> Transfer:
         """
         Transfer to business wallet.
 
@@ -227,17 +237,20 @@ class PayoutService(_BaseService):
 
         :return: Transfer object
         """
-        return await self._transfer(amount=amount, currency=currency, endpoint="/transfer/to-business")
+        return await self._transfer(
+            amount=amount, currency=currency, endpoint="/transfer/to-business"
+        )
 
-    async def _transfer(self, *, amount: str, currency: CryptoCurrencyStr, endpoint: str) -> Transfer:
-        request_data = {
-            "amount": amount,
-            "currency": currency
-        }
+    async def _transfer(
+        self, *, amount: str, currency: CryptoCurrencyStr, endpoint: str
+    ) -> Transfer:
+        request_data = {"amount": amount, "currency": currency}
         result = await self._get_result_data("POST", endpoint, request_data)
         return Transfer.model_validate(result)
 
-    async def payout_info(self, *, uuid: Union[str, None] = None, order_id: Union[str, None] = None) -> Payout:
+    async def payout_info(
+        self, *, uuid: Union[str, None] = None, order_id: Union[str, None] = None
+    ) -> Payout:
         """
         Get a payout info.
 
@@ -256,17 +269,13 @@ class PayoutService(_BaseService):
         if order_id:
             order_id100_adapter.validate_python(order_id)
 
-        request_data = {
-            "uuid": uuid,
-            "order_id": order_id
-        }
+        request_data = {"uuid": uuid, "order_id": order_id}
         result = await self._get_result_data("POST", "/payout/info", request_data)
         return Payout.model_validate(result)
 
-    async def payout_history(self,
-                              date_from: Optional[datetime] = None,
-                              date_to: Optional[datetime] = None
-                              ) -> History:
+    async def payout_history(
+        self, date_from: Optional[datetime] = None, date_to: Optional[datetime] = None
+    ) -> History:
         """
         Getting a payout history.
 
@@ -289,4 +298,3 @@ class PayoutService(_BaseService):
         doc https://doc.heleket.com/methods/payouts/list-of-services
         """
         return await self._get_services_info("/payout/services")
-

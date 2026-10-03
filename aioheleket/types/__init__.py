@@ -1,5 +1,5 @@
+from .aliases import Currency
 from .client import HeleketClient
-from .aliases import *
 
 __all__ = [
     "HeleketClient",

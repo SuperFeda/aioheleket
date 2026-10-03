@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Union, Any, Dict, List
+from typing import Any, Dict
 
 
 @dataclass(frozen=True)
@@ -13,6 +13,7 @@ class RequestConfig:
         connector_limit_per_host (int): per-host connection limit
         ttl_dns_cache (int): controls the Time-To-Live of DNS cache entries when making HTTP requests
     """
+
     timeout_s: float = 20.0
     max_retries: int = 2
     retry_backoff_s: float = 0.25
@@ -23,9 +24,5 @@ class RequestConfig:
 
 @dataclass(frozen=True)
 class Response:
-    json: Union[Dict[str, Any], List[Dict[str, Any]]]
+    json: Dict[str, Any]
     status: int
-
-
-
-

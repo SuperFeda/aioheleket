@@ -1,19 +1,19 @@
-from typing import Sequence, List, Optional
+from typing import List, Optional, Sequence
+
+from aioheleket.request_builder import RequestBuilder
+from aioheleket.types.aliases import CryptoCurrencyStr, Currency
+from aioheleket.validation.schemas import Balance, Course
 
 from .base_service import _BaseService
-from aioheleket.request_builder import RequestBuilder
-from aioheleket.validation.schemas import Course, Balance
-from aioheleket.types.aliases import Currency, CryptoCurrencyStr
 
 
 class FinanceService(_BaseService):
     def __init__(self, request_builder: RequestBuilder):
         super().__init__(request_builder=request_builder)
 
-    async def exchange_rate(self,
-                            from_currency: CryptoCurrencyStr,
-                            to_currency: Optional[Sequence[Currency]] = None
-                            ) -> List[Course]:
+    async def exchange_rate(
+        self, from_currency: CryptoCurrencyStr, to_currency: Optional[Sequence[Currency]] = None
+    ) -> List[Course]:
         """
         Retrieves current exchange rates for the specified currency.
 
@@ -24,7 +24,7 @@ class FinanceService(_BaseService):
 
         :return: List of Course objects containing exchange rate information.
         """
-        result = await self._get_result_data("GET", f"/exchange-rate/{from_currency}/list")
+        result = await self._get_list_result_data("GET", f"/exchange-rate/{from_currency}/list")
         if to_currency:
             return [Course.model_validate(crs) for crs in result if crs.get("to") in to_currency]
         return [Course.model_validate(crs) for crs in result]
@@ -35,7 +35,6 @@ class FinanceService(_BaseService):
 
         doc https://doc.heleket.com/en/other/balance
         """
-        result = await self._get_result_data("POST", "/balance")
+        result = await self._get_list_result_data("POST", "/balance")
         balance_data = result[0].get("balance")
         return Balance.model_validate(balance_data)
-

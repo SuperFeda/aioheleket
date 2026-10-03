@@ -1,4 +1,4 @@
-from enum import IntEnum, Enum
+from enum import Enum, IntEnum
 
 
 class CryptoCurrency(Enum):
@@ -7,6 +7,7 @@ class CryptoCurrency(Enum):
 
     doc https://doc.heleket.com/other/reference
     """
+
     VERSE = "VERSE"
     HMSTR = "HMSTR"
     CGPT = "CGPT"
@@ -33,6 +34,7 @@ class FiatCurrency(Enum):
     """
     Codes of some fiat currencies supported by Heleket
     """
+
     RUB = "RUB"
     BYN = "BYN"
     UAH = "UAH"
@@ -74,6 +76,7 @@ class Network(Enum):
 
     doc https://doc.heleket.com/ru/other/reference
     """
+
     AVALANCHE = "AVALANCHE"
     ARBITRUM = "ARBITRUM"
     POLYGON = "POLYGON"
@@ -94,6 +97,7 @@ class CourseSource(Enum):
     """
     Enum of services from which the exchange rates for invoice recalculation are taken
     """
+
     EXMO = "Exmo"
     KUCOIN = "Kucoin"
     BINANCE = "Binance"
@@ -107,6 +111,7 @@ class PaymentStatus(Enum):
 
     doc https://doc.heleket.com/ru/methods/payments/payment-statuses
     """
+
     PROCESS = "process"
     CHECK = "check"
     PAID = "paid"
@@ -127,6 +132,7 @@ class AMLLinkStatus(Enum):
 
     doc https://doc.heleket.com/ru/methods/payments/aml-links
     """
+
     INIT = "init"
     PENDING = "pending"
     COMPLETED = "completed"
@@ -139,6 +145,7 @@ class PayoutStatus(Enum):
 
     doc https://doc.heleket.com/methods/payouts/payout-statuses
     """
+
     SYSTEM_FAIL = "system_fail"
     PROCESS = "process"
     CANCEL = "cancel"
@@ -153,6 +160,7 @@ class StaticWalletStatus(Enum):
 
     doc https://doc.heleket.com/methods/payments/testing-webhook#testing_wallet
     """
+
     BLOCKED = "blocked"
     ACTIVE = "active"
     IN_ACTIVE = "in_active"
@@ -181,6 +189,7 @@ class Lifetime(IntEnum):
     """
     Payment time to live in seconds
     """
+
     MINUTE_5 = 300  # min value for lifetime
     MINUTE_10 = 600
     MINUTE_15 = 900
@@ -204,4 +213,3 @@ class Lifetime(IntEnum):
     HOUR_10 = 36000
     HOUR_11 = 39600
     HOUR_12 = 43200  # max value for lifetime
-

@@ -1,25 +1,26 @@
-from typing import Optional, Union, List, Dict
 from datetime import datetime
+from typing import Any, Dict, List, Optional, Union
 
-from .base_service import _BaseService
+from aioheleket.enums import PaymentStatus
 from aioheleket.request_builder import RequestBuilder
+from aioheleket.types.aliases import (
+    CourseSourceStr,
+    CryptoCurrencyStr,
+    NetworkStr,
+    PaymentStatusStr,
+)
 from aioheleket.validation.fields import order_id128_adapter
 from aioheleket.validation.schemas import (
+    AMLLink,
     CreatePayment,
-    Payment,
-    Discount,
-    Service,
     CreatePaymentRefund,
+    Discount,
     History,
-    AMLLink
+    Payment,
+    Service,
 )
-from aioheleket.enums import PaymentStatus, CourseSource
-from aioheleket.types.aliases import (
-    NetworkStr,
-    CryptoCurrencyStr,
-    PaymentStatusStr,
-    CourseSourceStr
-)
+
+from .base_service import _BaseService
 
 
 class PaymentService(_BaseService):
@@ -30,14 +31,15 @@ class PaymentService(_BaseService):
     def __init__(self, request_builder: RequestBuilder):
         super().__init__(request_builder=request_builder)
 
-    async def test_webhook(self,
-                           url_callback: str,
-                           currency: CryptoCurrencyStr,
-                           network: NetworkStr,
-                           status: PaymentStatusStr = PaymentStatus.PAID,
-                           uuid: Optional[str] = None,
-                           order_id: Optional[str] = None,
-                           ) -> List:
+    async def test_webhook(
+        self,
+        url_callback: str,
+        currency: CryptoCurrencyStr,
+        network: NetworkStr,
+        status: PaymentStatusStr = PaymentStatus.PAID,
+        uuid: Optional[str] = None,
+        order_id: Optional[str] = None,
+    ) -> List[Any]:
         """
         To ensure that you are correctly receiving webhooks and can validate the signature,
         you should use this method to test webhooks for payment.
@@ -60,10 +62,12 @@ class PaymentService(_BaseService):
             network=network,
             status=status,
             uuid=uuid,
-            order_id=order_id
+            order_id=order_id,
         )
 
-    async def resend_webhook(self, uuid: Union[str, None] = None, order_id: Union[str, None] = None) -> List:
+    async def resend_webhook(
+        self, uuid: Union[str, None] = None, order_id: Union[str, None] = None
+    ) -> List[Any]:
         """
         Resend the webhook by invoice. You can resend the webhook only for finalized invoices,
         that is, invoices in statuses: ``wrong_amount``, ``paid``, ``paid_over``.
@@ -85,35 +89,33 @@ class PaymentService(_BaseService):
         if order_id:
             order_id128_adapter.validate_python(order_id)
 
-        request_data = {
-            "uuid": uuid,
-            "order_id": order_id
-        }
-        result = await self._get_result_data("POST", "/payment/resend", request_data)
+        request_data = {"uuid": uuid, "order_id": order_id}
+        result = await self._get_list_result_data("POST", "/payment/resend", request_data)
         return result
 
-    async def create_invoice(self,
-                             amount: str,
-                             currency: CryptoCurrencyStr,
-                             order_id: str,
-                             lifetime: Optional[int] = 3600,
-                             network: Optional[NetworkStr] = None,
-                             url_callback: Optional[str] = None,
-                             url_return: Optional[str] = None,
-                             url_success: Optional[str] = None,
-                             is_payment_multiple: bool = True,
-                             to_currency: Optional[CryptoCurrencyStr] = None,
-                             subtract: int = 0,
-                             accuracy_payment_percent: int = 0,
-                             additional_data: Optional[str] = None,
-                             currencies: Optional[List[Dict[str, str]]] = None,
-                             except_currencies: Optional[List[Dict[str, str]]] = None,
-                             course_source: Optional[CourseSourceStr] = None,
-                             from_referral_code: Optional[str] = None,
-                             discount_percent: Optional[int] = None,
-                             is_refresh: bool = False,
-                             payer_email: Optional[str] = None
-                             ) -> Payment:
+    async def create_invoice(
+        self,
+        amount: str,
+        currency: CryptoCurrencyStr,
+        order_id: str,
+        lifetime: Optional[int] = 3600,
+        network: Optional[NetworkStr] = None,
+        url_callback: Optional[str] = None,
+        url_return: Optional[str] = None,
+        url_success: Optional[str] = None,
+        is_payment_multiple: bool = True,
+        to_currency: Optional[CryptoCurrencyStr] = None,
+        subtract: int = 0,
+        accuracy_payment_percent: int = 0,
+        additional_data: Optional[str] = None,
+        currencies: Optional[List[Dict[str, str]]] = None,
+        except_currencies: Optional[List[Dict[str, str]]] = None,
+        course_source: Optional[CourseSourceStr] = None,
+        from_referral_code: Optional[str] = None,
+        discount_percent: Optional[int] = None,
+        is_refresh: bool = False,
+        payer_email: Optional[str] = None,
+    ) -> Payment:
         """
         Create new payment.
 
@@ -191,13 +193,15 @@ class PaymentService(_BaseService):
             from_referral_code=from_referral_code,
             discount_percent=discount_percent,
             is_refresh=is_refresh,
-            payer_email=payer_email
+            payer_email=payer_email,
         )
         request_data = payment_data.model_dump(exclude_none=False)
         result = await self._get_result_data("POST", "/payment", request_data)
         return Payment.model_validate(result)
 
-    async def payment_info(self, *, uuid: Union[str, None] = None, order_id: Union[str, None] = None) -> Payment:
+    async def payment_info(
+        self, *, uuid: Union[str, None] = None, order_id: Union[str, None] = None
+    ) -> Payment:
         """
         Get a payment info.
 
@@ -217,14 +221,13 @@ class PaymentService(_BaseService):
         if order_id:
             order_id128_adapter.validate_python(order_id)
 
-        request_data = {
-            "uuid": uuid,
-            "order_id": order_id
-        }
+        request_data = {"uuid": uuid, "order_id": order_id}
         result = await self._get_result_data("POST", "/payment/info", request_data)
         return Payment.model_validate(result)
 
-    async def create_aml_link(self, *, uuid: Union[str, None] = None, order_id: Union[str, None] = None) -> AMLLink:
+    async def create_aml_link(
+        self, *, uuid: Union[str, None] = None, order_id: Union[str, None] = None
+    ) -> AMLLink:
         """
          Create an AML questionnaire link for an invoice.
 
@@ -241,13 +244,9 @@ class PaymentService(_BaseService):
         if uuid is None and order_id is None:
             raise ValueError("Required parameter not passed: uuid or order_id")
 
-        request_data = {
-            "uuid": uuid,
-            "order_id": order_id
-        }
+        request_data = {"uuid": uuid, "order_id": order_id}
         result = await self._get_result_data("POST", "/payment/aml-links", request_data)
         return AMLLink.model_validate(result)
-
 
     async def generate_qr_code(self, payment_uuid: str) -> str:
         """
@@ -259,18 +258,17 @@ class PaymentService(_BaseService):
 
         :return: Base64 encode QR-code image
         """
-        request_data = {
-            "merchant_payment_uuid": payment_uuid
-        }
+        request_data = {"merchant_payment_uuid": payment_uuid}
         return await self._get_qr_image_base64("/payment/qr", request_data)
 
-    async def refund_payment(self,
-                             refund_address: str,
-                             is_subtract: bool,
-                             uuid: Union[str, None] = None,
-                             order_id: Union[str, None] = None,
-                             amount: Optional[str] = None
-                             ) -> List:
+    async def refund_payment(
+        self,
+        refund_address: str,
+        is_subtract: bool,
+        uuid: Union[str, None] = None,
+        order_id: Union[str, None] = None,
+        amount: Optional[str] = None,
+    ) -> List[Any]:
         """
         Refund a payment
 
@@ -297,16 +295,15 @@ class PaymentService(_BaseService):
             "is_subtract": is_subtract,
             "uuid": uuid,
             "order_id": order_id,
-            "amount": amount
+            "amount": amount,
         }
         CreatePaymentRefund.model_validate(request_data)
-        result = await self._get_result_data("POST", "/payment/refund", request_data)
+        result = await self._get_list_result_data("POST", "/payment/refund", request_data)
         return result
 
-    async def payment_history(self,
-                              date_from: Optional[datetime] = None,
-                              date_to: Optional[datetime] = None
-                              ) -> History:
+    async def payment_history(
+        self, date_from: Optional[datetime] = None, date_to: Optional[datetime] = None
+    ) -> History:
         """
         Getting a payment history.
 
@@ -339,11 +336,9 @@ class PaymentService(_BaseService):
         discount_data = await self._get_result_data("POST", "/payment/discount/list")
         return [Discount.model_validate(disc) for disc in discount_data]
 
-    async def set_discount(self,
-                           currency: CryptoCurrencyStr,
-                           network: NetworkStr,
-                           discount_percent: int
-                           ) -> Discount:
+    async def set_discount(
+        self, currency: CryptoCurrencyStr, network: NetworkStr, discount_percent: int
+    ) -> Discount:
         """
         Set discount to payment method.
 
@@ -364,9 +359,8 @@ class PaymentService(_BaseService):
         request_data = {
             "network": network,
             "currency": currency,
-            "discount_percent": discount_percent
+            "discount_percent": discount_percent,
         }
         Discount.model_validate(request_data)
         result = await self._get_result_data("POST", "/payment/discount/set", request_data)
         return Discount.model_validate(result)
-
