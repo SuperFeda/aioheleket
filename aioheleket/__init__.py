@@ -1,4 +1,3 @@
-from .data_classes import RequestConfig
 from .enums import (
     AMLLinkStatus,
     CourseSource,
@@ -21,6 +20,7 @@ from .validation.schemas import (
     Payment,
     Payout,
     PayoutWithdrawalAmount,
+    RequestConfig,
     Service,
     StaticWallet,
     Transfer,

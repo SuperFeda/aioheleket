@@ -1,10 +1,9 @@
 from datetime import datetime
 from typing import Any, List, Optional, Union
 
-from aioheleket.data_classes import Response
 from aioheleket.enums import PaymentStatus, PayoutStatus, StaticWalletStatus
 from aioheleket.exceptions import HeleketError
-from aioheleket.request_builder import RequestBuilder
+from aioheleket.request_builder import RequestBuilder, Response
 from aioheleket.types.aliases import CryptoCurrencyStr, HttpMethod, JsonList, JsonObject, NetworkStr
 from aioheleket.validation.schemas import Service, TestWebhook
 

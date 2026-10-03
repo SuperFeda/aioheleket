@@ -4,7 +4,15 @@ from datetime import datetime
 from decimal import Decimal
 from typing import List, Optional, Union
 
-from pydantic import UUID4, BaseModel, ConfigDict, EmailStr, Field, HttpUrl
+from pydantic import (
+    UUID4,
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    HttpUrl,
+    model_validator,
+)
 
 from aioheleket.enums import PaymentStatus, PayoutStatus, Priority, StaticWalletStatus
 from aioheleket.types.aliases import (
@@ -26,6 +34,33 @@ class _BaseScheme(BaseModel):
         frozen=True,
         use_enum_values=True,
     )
+
+
+class RequestConfig(BaseModel):
+    """
+    Attributes:
+        timeout_s (float): total request timeout
+        max_retries (int): retry count for network errors
+        retry_backoff_s (float): base backoff delay (exponential)
+        connector_limit (int): total TCPConnector connections
+        connector_limit_per_host (int): per-host connection limit
+        ttl_dns_cache (int): controls the Time-To-Live of DNS cache entries when making HTTP requests
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    timeout_s: float = Field(default=20.0, gt=0)
+    max_retries: int = Field(default=2, ge=0)
+    retry_backoff_s: float = Field(default=0.25, ge=0)
+    connector_limit: int = Field(default=10, ge=1)
+    connector_limit_per_host: int = Field(default=5, ge=1)
+    ttl_dns_cache: int = Field(default=300, ge=0)
+
+    @model_validator(mode="after")
+    def validate_limits(self) -> RequestConfig:
+        if self.connector_limit_per_host > self.connector_limit:
+            raise ValueError("connector_limit_per_host cannot exceed connector_limit")
+        return self
 
 
 class CreatePayment(_BaseScheme):

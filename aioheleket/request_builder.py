@@ -2,11 +2,11 @@ import asyncio
 import base64
 import hashlib
 import json
-from typing import Dict, Optional
+from dataclasses import dataclass
+from typing import Any, Dict, Optional
 
 from aiohttp import ClientError, ClientSession
 
-from .data_classes import RequestConfig, Response
 from .exceptions import (
     AioheleketError,
     HeleketError,
@@ -16,6 +16,13 @@ from .exceptions import (
     NetworkError,
 )
 from .types.aliases import HttpMethod, JsonObject
+from .validation.schemas import RequestConfig
+
+
+@dataclass(frozen=True)
+class Response:
+    json: Dict[str, Any]
+    status: int
 
 
 class RequestBuilder:
@@ -118,6 +125,6 @@ class RequestBuilder:
                 if attempt < self._config.max_retries:
                     await asyncio.sleep(self._config.retry_backoff_s * (2**attempt))
                     continue
-                raise NetworkError("Network error", e) from e
+                raise NetworkError("Network error", exc=e) from e
 
         raise RuntimeError("Request loop exited unexpectedly")
