@@ -4,7 +4,7 @@ from typing import Optional, Type, TypeGuard, TypeVar, Union
 
 from aiohttp import ClientSession, ClientTimeout, TCPConnector
 
-from aioheleket import RequestConfig
+from aioheleket.validation.schemas import RequestConfig
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.services import FinanceService, PaymentService, PayoutService, StaticWalletService
 
