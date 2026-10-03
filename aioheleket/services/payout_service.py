@@ -11,7 +11,6 @@ from aioheleket.types.aliases import (
     PayoutStatusStr,
     PriorityStr,
 )
-from aioheleket.validation.fields import order_id100_adapter
 from aioheleket.validation.schemas import (
     CreatePayout,
     CreatePayoutWithdrawalAmount,
@@ -265,9 +264,6 @@ class PayoutService(_BaseService):
         """
         if uuid is None and order_id is None:
             raise ValueError("Required parameter not passed: uuid or order_id")
-
-        if order_id:
-            order_id100_adapter.validate_python(order_id)
 
         request_data = {"uuid": uuid, "order_id": order_id}
         result = await self._get_result_data("POST", "/payout/info", request_data)

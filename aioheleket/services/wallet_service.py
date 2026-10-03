@@ -3,7 +3,6 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from aioheleket.enums import StaticWalletStatus
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.types.aliases import CryptoCurrencyStr, NetworkStr, StaticWalletStatusStr
-from aioheleket.validation.fields import order_id100_adapter
 from aioheleket.validation.schemas import CreateWallet, StaticWallet
 
 from .base_service import _BaseService
@@ -119,9 +118,6 @@ class StaticWalletService(_BaseService):
         if uuid is None and order_id is None:
             raise ValueError("Required parameter not passed: uuid or order_id")
 
-        if order_id:
-            order_id100_adapter.validate_python(order_id)
-
         request_data = {"uuid": uuid, "order_id": order_id, "is_force_refund": is_force_refund}
         result: Dict[str, Any] = await self._get_result_data(
             "POST", "/wallet/block-address", request_data
@@ -164,9 +160,6 @@ class StaticWalletService(_BaseService):
         """
         if uuid is None and order_id is None:
             raise ValueError("Required parameter not passed: uuid or order_id")
-
-        if order_id:
-            order_id100_adapter.validate_python(order_id)
 
         request_data = {"uuid": uuid, "order_id": order_id, "address": refund_address}
         result: Dict[str, str] = await self._get_result_data(
