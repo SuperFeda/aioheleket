@@ -10,7 +10,8 @@ from aioheleket.validation.schemas import (
     Discount,
     Service,
     CreatePaymentRefund,
-    History
+    History,
+    AMLLink
 )
 from aioheleket.enums import PaymentStatus, CourseSource
 from aioheleket.types.aliases import (
@@ -222,6 +223,31 @@ class PaymentService(_BaseService):
         }
         result = await self._get_result_data("POST", "/payment/info", request_data)
         return Payment.model_validate(result)
+
+    async def create_aml_link(self, *, uuid: Union[str, None] = None, order_id: Union[str, None] = None) -> AMLLink:
+        """
+         Create an AML questionnaire link for an invoice.
+
+        To get the invoice status you need to pass one of the required parameters, if you pass both,
+        the account will be identified by ``order_id``.
+
+        doc https://doc.heleket.com/methods/payments/aml-links
+
+        :param uuid: Invoice uuid
+        :param order_id: Invoice order ID
+
+        :return: AML link object
+        """
+        if uuid is None and order_id is None:
+            raise ValueError("Required parameter not passed: uuid or order_id")
+
+        request_data = {
+            "uuid": uuid,
+            "order_id": order_id
+        }
+        result = await self._get_result_data("POST", "/payment/aml-links", request_data)
+        return AMLLink.model_validate(result)
+
 
     async def generate_qr_code(self, payment_uuid: str) -> str:
         """

@@ -24,7 +24,8 @@ from aioheleket.types.aliases import (
     CryptoCurrencyStr,
     FiatCurrencyStr,
     NetworkStr,
-    PriorityStr
+    PriorityStr,
+    AMLLinkStatusStr
 )
 from .fields import OrderID128, OrderID100
 
@@ -342,6 +343,20 @@ class Transfer(_BaseScheme):
     user_wallet_balance: Decimal
     merchant_transaction_uuid: str
     merchant_balance: Decimal
+
+class AMLLink(_BaseScheme):
+    """
+    AML questionnaire link information.
+
+    Attributes:
+        link (str): URL of the AML questionnaire to be provided to the payer.
+        expired_at (datetime): Date and time when the link expires in UTC.
+        status (AMLLinkStatusStr): Current status of the AML questionnaire.
+    """
+    link: str
+    expired_at: datetime
+    status: AMLLinkStatusStr
+
 
 class Discount(_BaseScheme):
     """

@@ -121,6 +121,18 @@ class PaymentStatus(Enum):
     LOCKED = "locked"
 
 
+class AMLLinkStatus(Enum):
+    """
+    AML Link statuses
+
+    doc https://doc.heleket.com/ru/methods/payments/aml-links
+    """
+    INIT = "init"
+    PENDING = "pending"
+    COMPLETED = "completed"
+    EXPIRED = "expired"
+
+
 class PayoutStatus(Enum):
     """
     Payout statuses
