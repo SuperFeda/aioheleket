@@ -69,13 +69,11 @@ class RequestBuilder:
                     response_data = (await response.json())
                     response_status = response.status
                     if not response_data:
-                        await self.__session.close()
                         raise AioheleketError(message="Empty JSON response", method=url, status_code=response_status)
 
                     state = response_data.get("state")
 
                     if response_status == 401 and response_data.get("message") == "Invalid Sign.":
-                        await self.__session.close()
                         raise InvalidCredentialsError(
                             message="Invalid payment_api_key/payout_api_key or merchant_id in HeleketClient",
                             status_code=response_status,
@@ -83,7 +81,6 @@ class RequestBuilder:
                         )
 
                     if response_status == 500:
-                        await self.__session.close()
                         raise HeleketServerError(
                             message=f"Heleket server error. {response_data.get('message')}. Error: {response_data.get('error')}",
                             method=url,
@@ -91,7 +88,6 @@ class RequestBuilder:
                         )
 
                     if response_status != 200 or (state is not None and state != 0):
-                        await self.__session.close()
                         if "errors" in response_data:
                             raise HeleketValidationError(
                                 message="Validation error",
@@ -107,7 +103,6 @@ class RequestBuilder:
                         )
 
                     if response_data.get("result", None) is None:
-                        await self.__session.close()
                         raise HeleketError(f"Failed to get result. (Status code: {response_status}; Method: {url}; Response: {response_data})")
 
                     return Response(json=response_data, status=response_status)
