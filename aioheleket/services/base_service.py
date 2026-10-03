@@ -26,8 +26,6 @@ class _BaseService:
     ) -> JsonObject:
         response = await self._create_request(method=method, endpoint=endpoint, data=data)
         response_data = response.json
-        if response_data is None:
-            raise ValueError("")
 
         result = response_data.get("result", None)
         if isinstance(result, dict):
@@ -40,8 +38,6 @@ class _BaseService:
     ) -> JsonList:
         response = await self._create_request(method=method, endpoint=endpoint, data=data)
         response_data = response.json
-        if response_data is None:
-            raise ValueError("")
 
         result = response_data.get("result", None)
         if isinstance(result, list):
