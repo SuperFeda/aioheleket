@@ -4,9 +4,9 @@ from typing import Optional, Type, TypeGuard, TypeVar, Union
 
 from aiohttp import ClientSession, ClientTimeout, TCPConnector
 
-from aioheleket.validation.schemas import RequestConfig
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.services import FinanceService, PaymentService, PayoutService, StaticWalletService
+from aioheleket.validation.schemas import RequestConfig
 
 PaymentKeyServices = TypeVar(
     "PaymentKeyServices", PaymentService, StaticWalletService, FinanceService

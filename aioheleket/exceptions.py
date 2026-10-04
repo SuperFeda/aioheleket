@@ -1,4 +1,4 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Optional
 
 from aioheleket.types.aliases import JsonObject
@@ -10,7 +10,7 @@ class HeleketError(Exception):
     status_code: Optional[int] = None
     method: Optional[str] = None
     json_response: Optional[JsonObject] = None
-    validation_errors: Optional[JsonObject] = field(default_factory=dict)
+    validation_errors: Optional[JsonObject] = None
 
     def __str__(self) -> str:
         parts = [self.message]
@@ -55,4 +55,3 @@ class NetworkError(HeleketError):
         if self.exc is None:
             return super().__str__()
         return f"{super().__str__()}: {self.exc!r}"
-

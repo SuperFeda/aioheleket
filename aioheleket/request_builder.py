@@ -82,7 +82,7 @@ class RequestBuilder:
                         raise AioheleketError(
                             message="Empty JSON response",
                             method=url,
-                            status_code=response_status
+                            status_code=response_status,
                         )
 
                     state = response_data.get("state")
@@ -99,7 +99,7 @@ class RequestBuilder:
                             message=f"Heleket server error. {response_data.get('message')}",
                             method=url,
                             status_code=response_status,
-                            json_response=response_data.get("error")
+                            json_response=response_data.get("error"),
                         )
 
                     if response_status != 200 or (state is not None and state != 0):
@@ -122,7 +122,7 @@ class RequestBuilder:
                             "Failed to get result.",
                             status_code=response_status,
                             json_response=response_data,
-                            method=url
+                            method=url,
                         )
 
                     return Response(json=response_data, status=response_status)
