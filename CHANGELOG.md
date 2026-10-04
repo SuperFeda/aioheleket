@@ -1,3 +1,17 @@
+# Release 1.4.0
+
+- Added the `contract_address` attribute to the `Service` type. For now, it is marked as `Optional` and defaults to `None`, since it is not documented, although it is present in API responses.
+- Added the `.create_aml_link()` method to `PaymentService()`. (https://doc.heleket.com/methods/payments/aml-links)
+- Reworked session handling.
+- Improved exception handling and formatting.
+- Enhanced type annotations.
+- Removed the `data_classes.py` file. The `Response` class is now located in `aioheleket.request_builder`, and `RequestConfig` has been converted into a Pydantic model and moved to `aioheleket.validation.schemas`. Some default values in `RequestConfig` have also been changed:
+  - `connector_limit`: `100` => `10`
+  - `connector_limit_per_host`: `50` => `5`
+- Switched the build system from `setuptools` to `hatchling`.
+- Added `mypy` and `ruff`.
+- Refactoring.
+
 # Release 1.3.0
 
 - Reworked HTTP request handling and added `RequestConfig` to configure it.
