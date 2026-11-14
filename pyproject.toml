@@ -63,13 +63,8 @@ dev = [
 
 [tool.ruff]
 target-version = "py311"
-line-length = 100
-src = [
-    "aioheleket"
-]
-include = [
-    "aioheleket/**/*.py"
-]
+src = ["aioheleket"]
+include = ["aioheleket/**/*.py"]
 exclude = [
     ".git",
     "build",
@@ -96,9 +91,7 @@ ignore = ["E501"]
 
 [tool.mypy]
 python_version = "3.11"
-files = [
-    "aioheleket"
-]
+files = ["aioheleket"]
 plugins = "pydantic.mypy"
 strict = true
 pretty = true
