@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 from decimal import Decimal
-from typing import List, Optional, Union
+from typing import List, Optional, Union, Annotated
 
 from pydantic import (
     UUID4,
@@ -25,12 +25,13 @@ from aioheleket.types.aliases import (
     PriorityStr,
 )
 
-from .fields import OrderID100, OrderID128
+OrderID128 = Annotated[str, Field(min_length=1, max_length=128, pattern=r"^[a-zA-Z0-9_-]+$")]
+OrderID100 = Annotated[str, Field(min_length=1, max_length=100, pattern=r"^[a-zA-Z0-9_-]+$")]
+HttpUrl255 = Annotated[HttpUrl, Field(min_length=6, max_length=255)]
 
 
-class _BaseScheme(BaseModel):
+class _BaseSchema(BaseModel):
     model_config = ConfigDict(
-        extra="forbid",
         frozen=True,
         use_enum_values=True,
     )
@@ -47,7 +48,7 @@ class RequestConfig(BaseModel):
         ttl_dns_cache (int): controls the Time-To-Live of DNS cache entries when making HTTP requests
     """
 
-    model_config = ConfigDict(frozen=True)
+    model_config = ConfigDict(frozen=True, extra="forbid")
 
     timeout_s: float = Field(default=20.0, gt=0)
     max_retries: int = Field(default=2, ge=0)
@@ -63,14 +64,14 @@ class RequestConfig(BaseModel):
         return self
 
 
-class CreatePayment(_BaseScheme):
+class CreatePayment(_BaseSchema):
     amount: str
     currency: CryptoCurrencyStr
     order_id: OrderID128
     network: Optional[NetworkStr] = None
-    url_return: Optional[HttpUrl] = Field(None, min_length=6, max_length=255)
-    url_success: Optional[HttpUrl] = Field(None, min_length=6, max_length=255)
-    url_callback: Optional[HttpUrl] = Field(None, min_length=6, max_length=255)
+    url_return: Optional[HttpUrl255] = None
+    url_success: Optional[HttpUrl255] = None
+    url_callback: Optional[HttpUrl255] = None
     is_payment_multiple: bool = True
     lifetime: int = Field(3600, ge=300, le=43200)
     to_currency: Optional[CryptoCurrencyStr] = None
@@ -86,14 +87,14 @@ class CreatePayment(_BaseScheme):
     payer_email: Optional[EmailStr] = None
 
 
-class CreatePayout(_BaseScheme):
+class CreatePayout(_BaseSchema):
     amount: str
     currency: Currency
     address: str
     is_subtract: bool
     order_id: OrderID100
     network: Optional[NetworkStr] = None
-    url_callback: Optional[HttpUrl] = Field(None, min_length=6, max_length=255)
+    url_callback: Optional[HttpUrl255] = None
     to_currency: Optional[CryptoCurrencyStr] = None
     course_source: Optional[CourseSourceStr] = None
     from_currency: Optional[str] = None
@@ -101,15 +102,15 @@ class CreatePayout(_BaseScheme):
     memo: Optional[str] = Field(None, min_length=1, max_length=30)
 
 
-class CreateWallet(_BaseScheme):
+class CreateWallet(_BaseSchema):
     currency: CryptoCurrencyStr
     network: NetworkStr
     order_id: OrderID100
-    url_callback: Optional[HttpUrl] = Field(None, min_length=6, max_length=255)
+    url_callback: Optional[HttpUrl255] = None
     from_referral_code: Optional[str] = None
 
 
-class TestWebhook(_BaseScheme):
+class TestWebhook(_BaseSchema):
     url_callback: HttpUrl = Field(min_length=6, max_length=150)
     currency: CryptoCurrencyStr
     network: NetworkStr
@@ -120,12 +121,12 @@ class TestWebhook(_BaseScheme):
     uuid: Optional[UUID4] = None
 
 
-class ShortCurrencyInfo(_BaseScheme):
+class ShortCurrencyInfo(_BaseSchema):
     currency: CryptoCurrencyStr
     network: Optional[NetworkStr] = None
 
 
-class Payment(_BaseScheme):
+class Payment(_BaseSchema):
     """
     Represents an invoice/payment object in the payment system.
 
@@ -208,7 +209,7 @@ class Payment(_BaseScheme):
     convert: Optional[PaymentConvert] = None
 
 
-class PaymentConvert(_BaseScheme):
+class PaymentConvert(_BaseSchema):
     """
     Information about automatic currency conversion for a payment.
 
@@ -229,7 +230,7 @@ class PaymentConvert(_BaseScheme):
     amount: Decimal
 
 
-class CreatePaymentRefund(_BaseScheme):
+class CreatePaymentRefund(_BaseSchema):
     """
     Attributes:
         address (str): The address to which the refund should be made
@@ -248,7 +249,7 @@ class CreatePaymentRefund(_BaseScheme):
     amount: Optional[str] = Field(None, max_length=40)
 
 
-class StaticWallet(_BaseScheme):
+class StaticWallet(_BaseSchema):
     """
     Represents a merchant's wallet for a specific blockchain network.
 
@@ -277,7 +278,7 @@ class StaticWallet(_BaseScheme):
     url: str
 
 
-class Payout(_BaseScheme):
+class Payout(_BaseSchema):
     """
     Represents a payout transaction in the payment system.
 
@@ -324,7 +325,7 @@ class Payout(_BaseScheme):
     convert: Optional[PayoutConvert] = None
 
 
-class PayoutConvert(_BaseScheme):
+class PayoutConvert(_BaseSchema):
     """
     Represents conversion information for a payout.
 
@@ -346,7 +347,7 @@ class PayoutConvert(_BaseScheme):
     rate: str
 
 
-class CreatePayoutWithdrawalAmount(_BaseScheme):
+class CreatePayoutWithdrawalAmount(_BaseSchema):
     amount: str
     address: str
     currency: FiatCurrencyStr
@@ -357,7 +358,7 @@ class CreatePayoutWithdrawalAmount(_BaseScheme):
     priority: PriorityStr = Field(Priority.RECOMMENDED, validate_default=True)
 
 
-class PayoutWithdrawalAmount(_BaseScheme):
+class PayoutWithdrawalAmount(_BaseSchema):
     """
     Attributes:
         commission (Decimal): Heleket commission amount
@@ -370,7 +371,7 @@ class PayoutWithdrawalAmount(_BaseScheme):
     payout_amount: Decimal
 
 
-class Transfer(_BaseScheme):
+class Transfer(_BaseSchema):
     """
     Represents a transfer transaction between a personal wallet and a business wallet.
 
@@ -390,7 +391,7 @@ class Transfer(_BaseScheme):
     merchant_balance: Decimal
 
 
-class AMLLink(_BaseScheme):
+class AMLLink(_BaseSchema):
     """
     AML questionnaire link information.
 
@@ -405,7 +406,7 @@ class AMLLink(_BaseScheme):
     status: AMLLinkStatusStr
 
 
-class Discount(_BaseScheme):
+class Discount(_BaseSchema):
     """
     Represents a discount configuration for a specific cryptocurrency and network.
 
@@ -423,7 +424,7 @@ class Discount(_BaseScheme):
     discount: int = Field(0, ge=-99, le=100)
 
 
-class ServiceLimit(_BaseScheme):
+class ServiceLimit(_BaseSchema):
     """
     Represents the payment amount limits for a service.
 
@@ -438,7 +439,7 @@ class ServiceLimit(_BaseScheme):
     max_amount: Decimal
 
 
-class ServiceCommission(_BaseScheme):
+class ServiceCommission(_BaseSchema):
     """
     Represents the commission structure for a payment service.
 
@@ -454,7 +455,7 @@ class ServiceCommission(_BaseScheme):
     percent: Decimal
 
 
-class Service(_BaseScheme):
+class Service(_BaseSchema):
     """
     This class contains comprehensive information about a payment method including
     blockchain network details, currency specifications, availability status,
@@ -477,7 +478,7 @@ class Service(_BaseScheme):
     commission: ServiceCommission
 
 
-class Course(_BaseScheme):
+class Course(_BaseSchema):
     """
     Represents an exchange rate between two currencies.
 
@@ -495,7 +496,7 @@ class Course(_BaseScheme):
     course: Decimal
 
 
-class CurrencyBalance(_BaseScheme):
+class CurrencyBalance(_BaseSchema):
     """
     The class that stores information about the amount of any currency in a balance.
 
@@ -512,7 +513,7 @@ class CurrencyBalance(_BaseScheme):
     uuid: str
 
 
-class Balance(_BaseScheme):
+class Balance(_BaseSchema):
     """
     The class contains balance information for the merchant and the user.
 
@@ -525,7 +526,7 @@ class Balance(_BaseScheme):
     user: List[CurrencyBalance]
 
 
-class Pagination(_BaseScheme):
+class Pagination(_BaseSchema):
     """
     This class contains information about the current page, navigation cursors, and pagination limits.
 
@@ -544,7 +545,7 @@ class Pagination(_BaseScheme):
     perPage: int
 
 
-class PayoutDataInHistory(_BaseScheme):
+class PayoutDataInHistory(_BaseSchema):
     uuid: str
     amount: Decimal
     currency: str
@@ -558,7 +559,7 @@ class PayoutDataInHistory(_BaseScheme):
     updated_at: datetime
 
 
-class PaymentDataInHistory(_BaseScheme):
+class PaymentDataInHistory(_BaseSchema):
     uuid: str
     order_id: str
     amount: Decimal
@@ -588,7 +589,7 @@ class PaymentDataInHistory(_BaseScheme):
     updated_at: datetime
 
 
-class History(_BaseScheme):
+class History(_BaseSchema):
     """
     Attributes:
         items (Union[List[PayoutDataInHistory], List[PaymentDataInHistory]]): List of operations. Can contain either
