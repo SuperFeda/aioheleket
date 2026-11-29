@@ -13,7 +13,7 @@ license-files = ["LICENSE.md"]
 authors = [
     { name = "SuperFeda" }
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.16"
 dependencies = [
     "aiohttp>=3.12",
     "pydantic[email]>=2.11",
