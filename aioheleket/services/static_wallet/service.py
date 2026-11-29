@@ -2,7 +2,7 @@ from typing import Optional, Union
 from uuid import UUID
 
 from aioheleket.request_builder import RequestBuilder
-from aioheleket.types.aliases import (
+from aioheleket.typings.aliases import (
     CryptoCurrencyStr,
     NetworkStr,
 )

@@ -1,7 +1,7 @@
 from typing import List
 
-from aioheleket.types.aliases import CryptoCurrencyStr
-from aioheleket.types.base import PaymentHeleketMethod
+from aioheleket.typings.aliases import CryptoCurrencyStr
+from aioheleket.typings.base import PaymentHeleketMethod
 
 from .types import BalanceResult, Course
 

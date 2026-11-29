@@ -15,8 +15,8 @@ from aioheleket.exceptions import (
     HeleketValidationError,
     NetworkError,
 )
-from aioheleket.types.aliases import JsonObject
-from aioheleket.types.base import API_URL, BaseSession, HeleketMethod, HeleketResponse
+from aioheleket.typings.aliases import JsonObject
+from aioheleket.typings.base import API_URL, BaseSession, HeleketMethod, HeleketResponse
 
 from .session_config import SessionConfig
 

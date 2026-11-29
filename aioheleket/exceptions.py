@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Optional
 
-from aioheleket.types.aliases import JsonObject
+from aioheleket.typings.aliases import JsonObject
 
 
 @dataclass(eq=False)

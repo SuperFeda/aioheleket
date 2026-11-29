@@ -10,7 +10,7 @@ from .enums import (
     Priority,
     StaticWalletStatus,
 )
-from .types.client import HeleketClient
+from .typings.client import HeleketClient
 
 __all__ = [
     "HeleketClient",

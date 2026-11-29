@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from aioheleket.types.base import AioheleketObject
+from aioheleket.typings.base import AioheleketObject
 
 
 class StaticWallet(AioheleketObject):

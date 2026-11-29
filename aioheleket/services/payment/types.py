@@ -6,8 +6,8 @@ from typing import List, Optional
 
 from pydantic import AliasChoices, Field
 
-from aioheleket.types.aliases import AmlLinkStatusStr, CryptoCurrencyStr, NetworkStr
-from aioheleket.types.base import AioheleketObject
+from aioheleket.typings.aliases import AmlLinkStatusStr, CryptoCurrencyStr, NetworkStr
+from aioheleket.typings.base import AioheleketObject
 from aioheleket.validation.schemas import Pagination
 
 

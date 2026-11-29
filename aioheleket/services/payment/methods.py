@@ -3,14 +3,14 @@ from typing import Any, List, Optional
 
 from pydantic import UUID4, EmailStr, Field
 
-from aioheleket.types.aliases import (
+from aioheleket.typings.aliases import (
     CourseSourceStr,
     CryptoCurrencyStr,
     Currency,
     NetworkStr,
     ThemeStr,
 )
-from aioheleket.types.base import (
+from aioheleket.typings.base import (
     HeleketMethodWithOrderId128OrUuid,
     PaymentHeleketMethod,
     PayoutHeleketMethod,

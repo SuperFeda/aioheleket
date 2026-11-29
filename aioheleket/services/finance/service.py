@@ -1,7 +1,7 @@
 from typing import List
 
 from aioheleket.request_builder import RequestBuilder
-from aioheleket.types.aliases import CryptoCurrencyStr
+from aioheleket.typings.aliases import CryptoCurrencyStr
 
 from ..base_service import BaseService
 from .methods import GetBalance, GetExchangeRate

@@ -2,8 +2,8 @@ from typing import Optional
 
 from pydantic import UUID4, Field
 
-from aioheleket.types.aliases import CryptoCurrencyStr, NetworkStr
-from aioheleket.types.base import HeleketMethodWithOrderId32OrUuid, PaymentHeleketMethod
+from aioheleket.typings.aliases import CryptoCurrencyStr, NetworkStr
+from aioheleket.typings.base import HeleketMethodWithOrderId32OrUuid, PaymentHeleketMethod
 from aioheleket.validation.fields import HttpUrl255, OrderID100
 from aioheleket.validation.schemas import QrCodeImage
 

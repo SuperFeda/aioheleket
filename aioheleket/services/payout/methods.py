@@ -3,14 +3,14 @@ from typing import List, Optional
 from pydantic import Field
 
 from aioheleket.enums import Priority
-from aioheleket.types.aliases import (
+from aioheleket.typings.aliases import (
     CourseSourceStr,
     CryptoCurrencyStr,
     Currency,
     NetworkStr,
     PriorityStr,
 )
-from aioheleket.types.base import HeleketMethodWithOrderId32OrUuid, PayoutHeleketMethod
+from aioheleket.typings.base import HeleketMethodWithOrderId32OrUuid, PayoutHeleketMethod
 from aioheleket.validation.fields import Amount, HttpUrl255, OrderID100
 from aioheleket.validation.schemas import Service
 

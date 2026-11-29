@@ -4,7 +4,7 @@ from typing import Any, Dict, List, Optional, Union
 from uuid import UUID
 
 from aioheleket.request_builder import RequestBuilder
-from aioheleket.types.aliases import (
+from aioheleket.typings.aliases import (
     CourseSourceStr,
     CryptoCurrencyStr,
     Currency,

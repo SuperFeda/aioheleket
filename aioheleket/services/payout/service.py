@@ -4,7 +4,7 @@ from uuid import UUID
 
 from aioheleket.enums import Priority
 from aioheleket.request_builder import RequestBuilder
-from aioheleket.types.aliases import (
+from aioheleket.typings.aliases import (
     CourseSourceStr,
     CryptoCurrencyStr,
     Currency,

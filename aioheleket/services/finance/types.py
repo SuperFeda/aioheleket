@@ -3,7 +3,7 @@ from typing import List, Optional
 
 from pydantic import Field
 
-from aioheleket.types.base import AioheleketObject
+from aioheleket.typings.base import AioheleketObject
 
 
 class CurrencyBalance(AioheleketObject):

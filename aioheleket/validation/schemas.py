@@ -6,8 +6,8 @@ from typing import Optional, Union
 from pydantic import UUID4, Field, HttpUrl
 
 from aioheleket.enums import PaymentStatus, PayoutStatus, StaticWalletStatus
-from aioheleket.types.aliases import CryptoCurrencyStr, NetworkStr
-from aioheleket.types.base import AioheleketObject
+from aioheleket.typings.aliases import CryptoCurrencyStr, NetworkStr
+from aioheleket.typings.base import AioheleketObject
 from aioheleket.validation.fields import OrderID32
 
 

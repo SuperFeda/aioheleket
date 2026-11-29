@@ -1,6 +1,6 @@
 from typing import Optional
 
-from aioheleket.types.base import BaseSession, HeleketMethod, HeleketResponse
+from aioheleket.typings.base import BaseSession, HeleketMethod, HeleketResponse
 
 
 class RequestBuilder:
