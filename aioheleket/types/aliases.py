@@ -1,7 +1,7 @@
 from typing import Any, Dict, List, Literal, Union
 
 from aioheleket.enums import (
-    AMLLinkStatus,
+    AmlLinkStatus,
     CourseSource,
     CryptoCurrency,
     FiatCurrency,
@@ -10,13 +10,14 @@ from aioheleket.enums import (
     PayoutStatus,
     Priority,
     StaticWalletStatus,
+    Theme,
 )
 
 __all__ = [
     "JsonResult",
     "JsonObject",
     "JsonList",
-    "AMLLinkStatusStr",
+    "AmlLinkStatusStr",
     "HttpMethod",
     "Currency",
     "FiatCurrencyStr",
@@ -27,12 +28,15 @@ __all__ = [
     "StaticWalletStatusStr",
     "CourseSourceStr",
     "CryptoCurrencyStr",
+    "HeleketKeyType",
+    "ThemeStr",
 ]
 
 JsonObject = Dict[str, Any]
 JsonList = List[JsonObject]
 JsonResult = Union[JsonObject, JsonList]
 HttpMethod = Literal["POST", "GET"]
+HeleketKeyType = Literal["payment", "payout"]
 Currency = Union[FiatCurrency, CryptoCurrency, str]
 CryptoCurrencyStr = Union[CryptoCurrency, str]
 FiatCurrencyStr = Union[FiatCurrency, str]
@@ -42,4 +46,5 @@ PayoutStatusStr = Union[PayoutStatus, str]
 StaticWalletStatusStr = Union[StaticWalletStatus, str]
 CourseSourceStr = Union[CourseSource, str]
 PriorityStr = Union[Priority, str]
-AMLLinkStatusStr = Union[AMLLinkStatus, str]
+AmlLinkStatusStr = Union[AmlLinkStatus, str]
+ThemeStr = Union[Theme, str]

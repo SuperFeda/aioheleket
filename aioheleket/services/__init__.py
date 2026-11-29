@@ -1,6 +1,11 @@
-from .finance_service import FinanceService
-from .payment_service import PaymentService
-from .payout_service import PayoutService
-from .wallet_service import StaticWalletService
+from .finance.service import FinanceService
+from .static_wallet.service import StaticWalletService
+from .payment.service import PaymentService
+from .payout.service import PayoutService
 
-__all__ = ["PaymentService", "PayoutService", "FinanceService", "StaticWalletService"]
+__all__ = [
+    "PayoutService",
+    "PaymentService",
+    "StaticWalletService",
+    "FinanceService",
+]

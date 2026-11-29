@@ -1,7 +1,11 @@
 from enum import Enum, IntEnum
 
 
-class CryptoCurrency(Enum):
+class StrEnum(str, Enum):
+    pass
+
+
+class CryptoCurrency(StrEnum):
     """
     Cryptocurrency codes supported by Heleket
 
@@ -10,6 +14,7 @@ class CryptoCurrency(Enum):
 
     VERSE = "VERSE"
     HMSTR = "HMSTR"
+    GRAM = "GRAM"
     CGPT = "CGPT"
     AVAX = "AVAX"
     DASH = "DASH"
@@ -30,7 +35,7 @@ class CryptoCurrency(Enum):
     XMR = "XMR"
 
 
-class FiatCurrency(Enum):
+class FiatCurrency(StrEnum):
     """
     Codes of some fiat currencies supported by Heleket
     """
@@ -70,7 +75,7 @@ class FiatCurrency(Enum):
     VND = "VND"
 
 
-class Network(Enum):
+class Network(StrEnum):
     """
     Blockchain network codes
 
@@ -93,7 +98,7 @@ class Network(Enum):
     XMR = "XMR"
 
 
-class CourseSource(Enum):
+class CourseSource(StrEnum):
     """
     Enum of services from which the exchange rates for invoice recalculation are taken
     """
@@ -102,10 +107,9 @@ class CourseSource(Enum):
     KUCOIN = "Kucoin"
     BINANCE = "Binance"
     BINANCEP2P = "BinanceP2P"
-    GARANTEXIO = "Garantexio"
 
 
-class PaymentStatus(Enum):
+class PaymentStatus(StrEnum):
     """
     Payment statuses
 
@@ -124,9 +128,11 @@ class PaymentStatus(Enum):
     REFUND_FAIL = "refund_fail"
     REFUND_PAID = "refund_paid"
     LOCKED = "locked"
+    CONFIRM_CHECK = "confirm_check"
+    WRONG_AMOUNT_WAITING = "wrong_amount_waiting"
 
 
-class AMLLinkStatus(Enum):
+class AmlLinkStatus(StrEnum):
     """
     AML Link statuses
 
@@ -139,7 +145,7 @@ class AMLLinkStatus(Enum):
     EXPIRED = "expired"
 
 
-class PayoutStatus(Enum):
+class PayoutStatus(StrEnum):
     """
     Payout statuses
 
@@ -154,7 +160,7 @@ class PayoutStatus(Enum):
     FAIL = "fail"
 
 
-class StaticWalletStatus(Enum):
+class StaticWalletStatus(StrEnum):
     """
     Static wallet statuses
 
@@ -178,7 +184,7 @@ class StaticWalletStatus(Enum):
     LOCKED = "locked"
 
 
-class Priority(Enum):
+class Priority(StrEnum):
     RECOMMENDED = "recommended"
     ECONOMY = "economy"
     HIGH = "high"
@@ -213,3 +219,8 @@ class Lifetime(IntEnum):
     HOUR_10 = 36000
     HOUR_11 = 39600
     HOUR_12 = 43200  # max value for lifetime
+
+
+class Theme(StrEnum):
+    DARK = "dark"
+    LIGHT = "light"
