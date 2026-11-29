@@ -5,7 +5,7 @@ from typing import Any, ClassVar, Final, Generic, Optional, TypeVar, Union
 
 from pydantic import UUID4, BaseModel, ConfigDict, model_validator
 
-from aioheleket.validation.fields import OrderID32, OrderID100, OrderID128
+from aioheleket.typings.fields import OrderID32, OrderID100, OrderID128
 
 from .aliases import HeleketKeyType, HttpMethod
 

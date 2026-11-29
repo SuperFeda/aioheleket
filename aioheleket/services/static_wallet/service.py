@@ -6,7 +6,7 @@ from aioheleket.typings.aliases import (
     CryptoCurrencyStr,
     NetworkStr,
 )
-from aioheleket.validation.schemas import QrCodeImage
+from aioheleket.typings.schemas import QrCodeImage
 
 from ..base_service import BaseService
 from .methods import (

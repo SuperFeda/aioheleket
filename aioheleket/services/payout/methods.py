@@ -11,8 +11,8 @@ from aioheleket.typings.aliases import (
     PriorityStr,
 )
 from aioheleket.typings.base import HeleketMethodWithOrderId32OrUuid, PayoutHeleketMethod
-from aioheleket.validation.fields import Amount, HttpUrl255, OrderID100
-from aioheleket.validation.schemas import Service
+from aioheleket.typings.fields import Amount, HttpUrl255, OrderID100
+from aioheleket.typings.schemas import Service
 
 from .types import Payout, PayoutHistory, PayoutWithdrawalAmount, Transfer
 

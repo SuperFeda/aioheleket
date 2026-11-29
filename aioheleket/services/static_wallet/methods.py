@@ -4,8 +4,8 @@ from pydantic import UUID4, Field
 
 from aioheleket.typings.aliases import CryptoCurrencyStr, NetworkStr
 from aioheleket.typings.base import HeleketMethodWithOrderId32OrUuid, PaymentHeleketMethod
-from aioheleket.validation.fields import HttpUrl255, OrderID100
-from aioheleket.validation.schemas import QrCodeImage
+from aioheleket.typings.fields import HttpUrl255, OrderID100
+from aioheleket.typings.schemas import QrCodeImage
 
 from .types import BlockWalletResult, RefundOnBlockedAddressResult, StaticWallet
 

@@ -11,7 +11,7 @@ from aioheleket.typings.aliases import (
     NetworkStr,
     ThemeStr,
 )
-from aioheleket.validation.schemas import QrCodeImage, Service
+from aioheleket.typings.schemas import QrCodeImage, Service
 
 from ..base_service import BaseService
 from .methods import (

@@ -15,8 +15,8 @@ from aioheleket.typings.base import (
     PaymentHeleketMethod,
     PayoutHeleketMethod,
 )
-from aioheleket.validation.fields import Amount, HttpUrl255, OrderID128
-from aioheleket.validation.schemas import QrCodeImage, Service
+from aioheleket.typings.fields import Amount, HttpUrl255, OrderID128
+from aioheleket.typings.schemas import QrCodeImage, Service
 
 from .types import (
     AmlLink,

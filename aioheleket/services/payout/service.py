@@ -11,7 +11,7 @@ from aioheleket.typings.aliases import (
     NetworkStr,
     PriorityStr,
 )
-from aioheleket.validation.schemas import Service
+from aioheleket.typings.schemas import Service
 
 from ..base_service import BaseService
 from .methods import (

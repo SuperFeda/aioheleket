@@ -8,7 +8,7 @@ from pydantic import AliasChoices, Field
 
 from aioheleket.typings.aliases import AmlLinkStatusStr, CryptoCurrencyStr, NetworkStr
 from aioheleket.typings.base import AioheleketObject
-from aioheleket.validation.schemas import Pagination
+from aioheleket.typings.schemas import Pagination
 
 
 class Payment(AioheleketObject):

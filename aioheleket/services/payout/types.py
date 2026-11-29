@@ -7,7 +7,7 @@ from typing import List, Optional
 from pydantic import Field
 
 from aioheleket.typings.base import AioheleketObject
-from aioheleket.validation.schemas import Pagination
+from aioheleket.typings.schemas import Pagination
 
 
 class Payout(AioheleketObject):

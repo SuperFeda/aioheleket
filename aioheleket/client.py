@@ -10,7 +10,7 @@ from aioheleket.services import (
 )
 from aioheleket.session import AiohttpSession, SessionConfig
 
-from .base import API_URL, BaseSession
+from aioheleket.typings.base import API_URL, BaseSession
 
 PaymentKeyServices = TypeVar("PaymentKeyServices", PaymentService, FinanceService, StaticWalletService)
 PayoutKeyServices = TypeVar("PayoutKeyServices", bound=PayoutService)
