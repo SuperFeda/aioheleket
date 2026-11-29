@@ -1,11 +1,11 @@
+from typing import List
+
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.types.aliases import CryptoCurrencyStr
 
-from .types import Balance, BalanceResult, Course
-from .methods import GetBalance, GetExchangeRate
 from ..base_service import BaseService
-
-from typing import List
+from .methods import GetBalance, GetExchangeRate
+from .types import Balance, BalanceResult, Course
 
 
 class FinanceService(BaseService):

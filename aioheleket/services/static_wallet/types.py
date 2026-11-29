@@ -35,18 +35,14 @@ class StaticWallet(AioheleketObject):
 
 
 class BlockWalletResult(AioheleketObject):
-    """
-
-    """
+    """ """
 
     uuid: str
     status: str
 
 
 class RefundOnBlockedAddressResult(AioheleketObject):
-    """
-
-    """
+    """ """
 
     commission: Decimal
     amount: Decimal

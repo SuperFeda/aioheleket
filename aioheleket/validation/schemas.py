@@ -6,8 +6,8 @@ from typing import Optional, Union
 from pydantic import UUID4, Field, HttpUrl
 
 from aioheleket.enums import PaymentStatus, PayoutStatus, StaticWalletStatus
-from aioheleket.types.base import AioheleketObject
 from aioheleket.types.aliases import CryptoCurrencyStr, NetworkStr
+from aioheleket.types.base import AioheleketObject
 from aioheleket.validation.fields import OrderID32
 
 
@@ -17,6 +17,7 @@ class QrCodeImage(AioheleketObject):
     Attributes:
         image (str): Base64 encode QR-code image
     """
+
     image: str
 
 

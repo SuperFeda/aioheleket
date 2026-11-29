@@ -8,18 +8,18 @@ from aioheleket.types.aliases import (
 )
 from aioheleket.validation.schemas import QrCodeImage
 
-from .types import (
-    StaticWallet,
-    RefundOnBlockedAddressResult,
-    BlockWalletResult,
-)
+from ..base_service import BaseService
 from .methods import (
-    RefundOnBlockedAddress,
+    BlockWallet,
     CreateWallet,
     GenerateQrCode,
-    BlockWallet,
+    RefundOnBlockedAddress,
 )
-from ..base_service import BaseService
+from .types import (
+    BlockWalletResult,
+    RefundOnBlockedAddressResult,
+    StaticWallet,
+)
 
 
 class StaticWalletService(BaseService):
@@ -129,9 +129,7 @@ class StaticWalletService(BaseService):
         Returns:
             A tuple where the first element is the wallet UUID and the second is its status.
         """
-        method = BlockWallet(
-            is_force_refund=is_force_refund, uuid=uuid, order_id=order_id
-        )
+        method = BlockWallet(is_force_refund=is_force_refund, uuid=uuid, order_id=order_id)
         return await self._request_builder.send_request(method)
 
     async def generate_qr_code(self, wallet_uuid: Union[str, UUID]) -> QrCodeImage:
@@ -170,7 +168,5 @@ class StaticWalletService(BaseService):
 
         :return: A tuple where the first element is the refund commission and the second is its amount of refund.
         """
-        method = RefundOnBlockedAddress(
-            address=refund_address, uuid=uuid, order_id=order_id
-        )
+        method = RefundOnBlockedAddress(address=refund_address, uuid=uuid, order_id=order_id)
         return await self._request_builder.send_request(method)

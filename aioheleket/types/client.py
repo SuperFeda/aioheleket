@@ -2,18 +2,17 @@ from types import TracebackType
 from typing import Optional, Type, TypeVar, Union
 
 from aioheleket.request_builder import RequestBuilder
-from aioheleket.session import AiohttpSession, SessionConfig
 from aioheleket.services import (
-    PaymentService,
-    StaticWalletService,
     FinanceService,
+    PaymentService,
     PayoutService,
+    StaticWalletService,
 )
-from .base import BaseSession, API_URL
+from aioheleket.session import AiohttpSession, SessionConfig
 
-PaymentKeyServices = TypeVar(
-    "PaymentKeyServices", PaymentService, FinanceService, StaticWalletService
-)
+from .base import API_URL, BaseSession
+
+PaymentKeyServices = TypeVar("PaymentKeyServices", PaymentService, FinanceService, StaticWalletService)
 PayoutKeyServices = TypeVar("PayoutKeyServices", bound=PayoutService)
 
 

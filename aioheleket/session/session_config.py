@@ -1,6 +1,7 @@
+from importlib.metadata import PackageNotFoundError, version
+from typing import Dict, Optional
+
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
-from importlib.metadata import version, PackageNotFoundError
-from typing import Optional, Dict
 
 
 def _get_aioheleket_user_agent() -> str:

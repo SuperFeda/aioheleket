@@ -5,27 +5,27 @@ from uuid import UUID
 
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.types.aliases import (
-    Currency,
     CourseSourceStr,
     CryptoCurrencyStr,
+    Currency,
     NetworkStr,
     ThemeStr,
 )
-from aioheleket.validation.schemas import Service, QrCodeImage
+from aioheleket.validation.schemas import QrCodeImage, Service
 
-from .types import Payment, AmlLink, PaymentHistory, Discount
+from ..base_service import BaseService
 from .methods import (
     CreatePayment,
     CreatePaymentRefund,
-    GetAmlLinks,
     GenerateQrCode,
-    GetPaymentInfo,
-    GetPaymentHistory,
+    GetAmlLinks,
     GetDiscountListInfo,
+    GetPaymentHistory,
+    GetPaymentInfo,
     GetServicesInfo,
     SetDiscount,
 )
-from ..base_service import BaseService
+from .types import AmlLink, Discount, Payment, PaymentHistory
 
 
 class PaymentService(BaseService):
@@ -313,14 +313,8 @@ class PaymentService(BaseService):
         :return: History object
         """
         date_format = "%Y-%m-%d %H:%M:%S"
-        date_from_str = (
-            date_from.strftime(date_format)
-            if isinstance(date_from, datetime)
-            else date_from
-        )
-        date_to_str = (
-            date_to.strftime(date_format) if isinstance(date_to, datetime) else date_to
-        )
+        date_from_str = date_from.strftime(date_format) if isinstance(date_from, datetime) else date_from
+        date_to_str = date_to.strftime(date_format) if isinstance(date_to, datetime) else date_to
 
         method = GetPaymentHistory(date_from=date_from_str, date_to=date_to_str)
         return await self._request_builder.send_request(method)
@@ -368,9 +362,5 @@ class PaymentService(BaseService):
 
         :return: Discount object
         """
-        method = SetDiscount(
-            network=network,
-            currency=currency,
-            discount_percent=discount_percent,
-        )
+        method = SetDiscount(network=network, currency=currency, discount_percent=discount_percent)
         return await self._request_builder.send_request(method)

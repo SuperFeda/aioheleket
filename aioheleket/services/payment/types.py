@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from pydantic import Field, AliasChoices
-from decimal import Decimal
-from typing import Optional, List
 from datetime import datetime
+from decimal import Decimal
+from typing import List, Optional
 
-from aioheleket.types.aliases import CryptoCurrencyStr, NetworkStr, AmlLinkStatusStr
+from pydantic import AliasChoices, Field
+
+from aioheleket.types.aliases import AmlLinkStatusStr, CryptoCurrencyStr, NetworkStr
 from aioheleket.types.base import AioheleketObject
 from aioheleket.validation.schemas import Pagination
 
@@ -191,6 +192,4 @@ class Discount(AioheleketObject):
 
     currency: CryptoCurrencyStr
     network: NetworkStr
-    discount: int = Field(
-        0, ge=-99, le=100, validation_alias=AliasChoices("discount", "discount_percent")
-    )
+    discount: int = Field(0, ge=-99, le=100, validation_alias=AliasChoices("discount", "discount_percent"))

@@ -1,22 +1,20 @@
-from typing import Optional, List
+from typing import List, Optional
 
 from pydantic import Field
 
 from aioheleket.enums import Priority
 from aioheleket.types.aliases import (
-    PriorityStr,
     CourseSourceStr,
     CryptoCurrencyStr,
-    NetworkStr,
     Currency,
+    NetworkStr,
+    PriorityStr,
 )
-from aioheleket.types.base import (
-    PayoutHeleketMethod,
-    HeleketMethodWithOrderId32OrUuid,
-)
-from aioheleket.validation.fields import HttpUrl255, OrderID100, Amount
+from aioheleket.types.base import HeleketMethodWithOrderId32OrUuid, PayoutHeleketMethod
+from aioheleket.validation.fields import Amount, HttpUrl255, OrderID100
 from aioheleket.validation.schemas import Service
-from .types import Payout, Transfer, PayoutWithdrawalAmount, PayoutHistory
+
+from .types import Payout, PayoutHistory, PayoutWithdrawalAmount, Transfer
 
 
 class CreatePayout(PayoutHeleketMethod[Payout]):

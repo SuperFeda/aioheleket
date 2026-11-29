@@ -2,17 +2,12 @@ from typing import Optional
 
 from pydantic import UUID4, Field
 
-from aioheleket.types.base import (
-    PaymentHeleketMethod,
-    HeleketMethodWithOrderId32OrUuid,
-)
-from aioheleket.types.aliases import (
-    CryptoCurrencyStr,
-    NetworkStr,
-)
+from aioheleket.types.aliases import CryptoCurrencyStr, NetworkStr
+from aioheleket.types.base import HeleketMethodWithOrderId32OrUuid, PaymentHeleketMethod
 from aioheleket.validation.fields import HttpUrl255, OrderID100
 from aioheleket.validation.schemas import QrCodeImage
-from .types import StaticWallet, BlockWalletResult, RefundOnBlockedAddressResult
+
+from .types import BlockWalletResult, RefundOnBlockedAddressResult, StaticWallet
 
 
 class CreateWallet(PaymentHeleketMethod[StaticWallet]):

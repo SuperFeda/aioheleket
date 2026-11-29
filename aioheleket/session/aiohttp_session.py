@@ -1,25 +1,27 @@
+import asyncio
 import base64
 import hashlib
 import json
-import asyncio
-
-from typing import Any, cast, Dict, Tuple, FrozenSet
+from typing import Any, Dict, Final, FrozenSet, Optional, Tuple, Union, cast
 from urllib.parse import quote
 
+from aiohttp import ClientError, ClientSession, ClientTimeout, TCPConnector
 from pydantic import TypeAdapter
-from aiohttp import ClientSession, TCPConnector, ClientTimeout, ClientError
-from typing import Optional, Union
 
-from aioheleket.types.aliases import JsonObject
-from aioheleket.types.base import BaseSession, API_URL, HeleketMethod, HeleketResponse
 from aioheleket.exceptions import (
-    NetworkError,
     ClientDecodeError,
     HeleketAPIError,
     HeleketServerError,
     HeleketValidationError,
+    NetworkError,
 )
+from aioheleket.types.aliases import JsonObject
+from aioheleket.types.base import API_URL, BaseSession, HeleketMethod, HeleketResponse
+
 from .session_config import SessionConfig
+
+CLIENT_ERROR_CODE: Final[int] = 400
+SERVER_ERROR_CODE: Final[int] = 500
 
 
 class AiohttpSession(BaseSession):
@@ -103,9 +105,7 @@ class AiohttpSession(BaseSession):
             "sign": self._gen_sign(api_key=api_key, data=formatted_payload),
         }
 
-        proxy = (
-            str(self._config.proxy_url) if self._config.proxy_url is not None else None
-        )
+        proxy = str(self._config.proxy_url) if self._config.proxy_url is not None else None
 
         try:
             if method.__http_method__ == "POST":
@@ -220,7 +220,7 @@ class AiohttpSession(BaseSession):
             body = await response.json()
         except Exception as decode_exc:
             text = await response.text()
-            if status >= 400:
+            if status >= CLIENT_ERROR_CODE:
                 raise HeleketAPIError(
                     message=text,
                     method=api_method,
@@ -234,7 +234,7 @@ class AiohttpSession(BaseSession):
         errors = body.get("errors", None)
         has_errors = isinstance(errors, dict)
 
-        if status >= 500:
+        if status >= SERVER_ERROR_CODE:
             raise HeleketServerError(
                 message=body.get("message", "Heleket server error"),
                 json_response=body,
@@ -243,7 +243,7 @@ class AiohttpSession(BaseSession):
                 errors=errors if has_errors else None,
             )
 
-        if status >= 400 or body.get("state") != 0:
+        if status >= CLIENT_ERROR_CODE or body.get("state") != 0:
             if has_errors:
                 raise HeleketValidationError(
                     message=body.get("message", "Heleket validation error"),
@@ -271,9 +271,7 @@ class AiohttpSession(BaseSession):
             )
 
         try:
-            validated_response = TypeAdapter(method.__returning__).validate_python(
-                result
-            )
+            validated_response = TypeAdapter(method.__returning__).validate_python(result)
             return cast(HeleketResponse, validated_response)
         except Exception as exc:
             raise ClientDecodeError(

@@ -1,6 +1,7 @@
-from pydantic import Field
 from decimal import Decimal
 from typing import List, Optional
+
+from pydantic import Field
 
 from aioheleket.types.base import AioheleketObject
 

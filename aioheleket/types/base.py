@@ -1,11 +1,13 @@
 from __future__ import annotations
 
-from typing import ClassVar, Any, Optional, Union, Final, TypeVar, Generic
 from abc import ABC, abstractmethod
-from pydantic import BaseModel, ConfigDict, UUID4, model_validator
+from typing import Any, ClassVar, Final, Generic, Optional, TypeVar, Union
 
-from aioheleket.validation.fields import OrderID128, OrderID100, OrderID32
-from .aliases import HttpMethod, HeleketKeyType
+from pydantic import UUID4, BaseModel, ConfigDict, model_validator
+
+from aioheleket.validation.fields import OrderID32, OrderID100, OrderID128
+
+from .aliases import HeleketKeyType, HttpMethod
 
 HeleketResponse = TypeVar("HeleketResponse")
 

@@ -13,22 +13,22 @@ from aioheleket.types.aliases import (
 )
 from aioheleket.validation.schemas import Service
 
-from .types import (
-    Payout,
-    PayoutHistory,
-    Transfer,
-    PayoutWithdrawalAmount,
-)
+from ..base_service import BaseService
 from .methods import (
     CreatePayout,
     CreatePayoutWithdrawalAmount,
     GetPayoutHistory,
-    TransferToBusiness,
-    TransferToPersonal,
     GetPayoutInfo,
     GetServicesInfo,
+    TransferToBusiness,
+    TransferToPersonal,
 )
-from ..base_service import BaseService
+from .types import (
+    Payout,
+    PayoutHistory,
+    PayoutWithdrawalAmount,
+    Transfer,
+)
 
 
 class PayoutService(BaseService):
@@ -209,9 +209,7 @@ class PayoutService(BaseService):
         )
         return await self._request_builder.send_request(method)
 
-    async def transfer_to_personal_wallet(
-        self, amount: str, currency: CryptoCurrencyStr
-    ) -> Transfer:
+    async def transfer_to_personal_wallet(self, amount: str, currency: CryptoCurrencyStr) -> Transfer:
         """
         Transfer to personal wallet.
 
@@ -225,9 +223,7 @@ class PayoutService(BaseService):
         method = TransferToPersonal(amount=amount, currency=currency)
         return await self._request_builder.send_request(method)
 
-    async def transfer_to_business_wallet(
-        self, amount: str, currency: CryptoCurrencyStr
-    ) -> Transfer:
+    async def transfer_to_business_wallet(self, amount: str, currency: CryptoCurrencyStr) -> Transfer:
         """
         Transfer to business wallet.
 
@@ -263,7 +259,9 @@ class PayoutService(BaseService):
         return await self._request_builder.send_request(method)
 
     async def payout_history(
-        self, date_from: Optional[datetime] = None, date_to: Optional[datetime] = None
+        self,
+        date_from: Optional[datetime] = None,
+        date_to: Optional[datetime] = None,
     ) -> PayoutHistory:
         """
         Getting a payout history.
@@ -276,14 +274,8 @@ class PayoutService(BaseService):
         :return: History object
         """
         date_format = "%Y-%m-%d %H:%M:%S"
-        date_from_str = (
-            date_from.strftime(date_format)
-            if isinstance(date_from, datetime)
-            else date_from
-        )
-        date_to_str = (
-            date_to.strftime(date_format) if isinstance(date_to, datetime) else date_to
-        )
+        date_from_str = date_from.strftime(date_format) if isinstance(date_from, datetime) else date_from
+        date_to_str = date_to.strftime(date_format) if isinstance(date_to, datetime) else date_to
 
         method = GetPayoutHistory(date_from=date_from_str, date_to=date_to_str)
         return await self._request_builder.send_request(method)
