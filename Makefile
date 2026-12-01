@@ -9,6 +9,7 @@ examples_dir := examples
 .PHONY: install
 install:
 	uv sync --locked --all-extras --group dev
+	uv run pre-commit install
 
 # ---------------------------------
 # Code quality

@@ -67,6 +67,7 @@ docs = [
 dev = [
     { include-group = "lint" },
     { include-group = "docs" },
+    "pre-commit>=4.6",
 ]
 
 
