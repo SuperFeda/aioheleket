@@ -301,6 +301,7 @@ class PaymentService(BaseService):
         self,
         date_from: Optional[datetime] = None,
         date_to: Optional[datetime] = None,
+        cursor: Optional[str] = None,
     ) -> PaymentHistory:
         """
         Getting a payment history.
@@ -316,7 +317,7 @@ class PaymentService(BaseService):
         date_from_str = date_from.strftime(date_format) if isinstance(date_from, datetime) else date_from
         date_to_str = date_to.strftime(date_format) if isinstance(date_to, datetime) else date_to
 
-        method = GetPaymentHistory(date_from=date_from_str, date_to=date_to_str)
+        method = GetPaymentHistory(date_from=date_from_str, date_to=date_to_str, cursor=cursor)
         return await self._request_builder.send_request(method)
 
     async def services_info(self) -> List[Service]:

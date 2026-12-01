@@ -71,9 +71,11 @@ class GetPayoutHistory(PayoutHeleketMethod[PayoutHistory]):
     __api_method__ = "/payout/list"
     __http_method__ = "POST"
     __returning__ = PayoutHistory
+    __query_fields__ = frozenset({"cursor"})
 
     date_from: Optional[str] = None
     date_to: Optional[str] = None
+    cursor: Optional[str] = None
 
 
 class GetPayoutInfo(
