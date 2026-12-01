@@ -10,6 +10,7 @@ class GetExchangeRate(PaymentHeleketMethod[List[Course]]):
     __api_method__ = "/exchange-rate/{currency}/list"
     __http_method__ = "GET"
     __returning__ = List[Course]
+    __path_fields__ = frozenset({"currency"})
 
     currency: CryptoCurrencyStr
 
