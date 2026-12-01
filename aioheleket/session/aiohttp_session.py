@@ -2,7 +2,7 @@ import asyncio
 import base64
 import hashlib
 import json
-from typing import Any, Dict, Final, FrozenSet, Optional, Tuple, Union, cast
+from typing import Any, Dict, Final, Optional, Union, cast
 from urllib.parse import quote
 
 from aiohttp import ClientError, ClientSession, ClientTimeout, TCPConnector
@@ -91,13 +91,13 @@ class AiohttpSession(BaseSession):
         Returns:
             An instance of the method's ``__returning__`` model.
         """
-        session = self._get_session()
-
         api_key = payment_key if method.__api_key_type__ == "payment" else payout_key
         if not api_key:
             raise ValueError(f"Method {method.__api_method__} is required {method.__api_key_type__} API key.")
-        url, path_fields = self._build_url(method)
-        payload = self._build_payload(method, path_fields)
+
+        url = self._build_url(method)
+        payload = self._build_payload(method)
+        query = self._build_query(method) or None
         formatted_payload = self._format_json(payload) if payload else ""
 
         headers = {
@@ -107,30 +107,42 @@ class AiohttpSession(BaseSession):
 
         proxy = str(self._config.proxy_url) if self._config.proxy_url is not None else None
 
+        return await self._request(
+            method=method,
+            url=url,
+            headers=headers,
+            data=formatted_payload,
+            query=query,
+            proxy=proxy,
+        )
+
+    async def _request(
+        self,
+        method: HeleketMethod[HeleketResponse],
+        url: str,
+        headers: Dict[str, Any],
+        data: Optional[str] = None,
+        query: Optional[Dict[str, Any]] = None,
+        proxy: Optional[str] = None,
+    ) -> HeleketResponse:
         try:
-            if method.__http_method__ == "POST":
-                response = await session.post(
-                    url,
-                    data=formatted_payload,
-                    headers=headers,
-                    proxy=proxy,
-                )
-            else:
-                response = await session.get(
-                    url,
-                    params=self._to_query(payload),
-                    headers=headers,
-                    proxy=proxy,
-                )
+            session = self._get_session()
+            async with session.request(
+                method=method.__http_method__,
+                url=url,
+                headers=headers,
+                data=data,
+                params=query,
+                proxy=proxy,
+            ) as response:
+                return await self._handle_response(response, method)
         except (asyncio.TimeoutError, ClientError, OSError) as exc:
             raise NetworkError(
                 message="Failed to get response",
                 method=method.__api_method__,
             ) from exc
 
-        return await self._handle_response(response, method)
-
-    def _build_url(self, method: HeleketMethod[Any]) -> Tuple[str, FrozenSet[str]]:
+    def _build_url(self, method: HeleketMethod[Any]) -> str:
         """
         Substitute ``{field}`` placeholders into the path.
 
@@ -141,27 +153,21 @@ class AiohttpSession(BaseSession):
             The full URL, and the field names the path consumed so the caller
             can keep them out of the query string or body.
         """
-        path = method.__api_method__
-        consumed = set()
+        endpoint = method.__api_method__
         for key, value in method.model_dump(by_alias=False, exclude_none=True).items():
             placeholder = f"{{{key}}}"
-            if placeholder in path:
-                path = path.replace(placeholder, quote(str(value), safe=""))
-                consumed.add(key)
+            if placeholder in endpoint:
+                endpoint = endpoint.replace(placeholder, quote(str(value), safe=""))
 
-        return f"{self._api_url}{path}", frozenset(consumed)
+        return f'{self._api_url.rstrip("/")}/{endpoint.lstrip("/")}'
 
     @staticmethod
-    def _build_payload(
-        method: HeleketMethod[Any],
-        path_fields: FrozenSet[str],
-    ) -> JsonObject:
+    def _build_payload(method: HeleketMethod[Any]) -> JsonObject:
         """
         Serialize a method to JSON-primitive values, minus the path fields.
 
         Args:
             method: The method object to serialize.
-            path_fields: Field names already consumed by the URL path.
 
         Returns:
             Alias-keyed values ready for a query string or JSON body.
@@ -172,31 +178,32 @@ class AiohttpSession(BaseSession):
             UUID becomes its 128-bit integer -- and which ``json.dumps``
             rejects outright.
         """
+        exclude_fields = set(method.__path_fields__) | set(method.__query_fields__)
         return method.model_dump(
             mode="json",
             by_alias=True,
             exclude_none=True,
-            exclude=set(path_fields),
+            exclude=exclude_fields,
         )
 
     @staticmethod
-    def _to_query(payload: JsonObject) -> Dict[str, str]:
+    def _build_query(method: HeleketMethod[Any]) -> Dict[str, str]:
         """
-        Render a payload as query parameters.
+        Build URL query parameters.
 
-        Args:
-            payload: Alias-keyed values from :meth:`_build_payload`.
+        For POST requests, only explicitly declared query fields
+        are included.
 
-        Returns:
-            The same mapping with every value rendered as a string, which is
-            what aiohttp accepts.
+        For GET requests, all fields except path fields
+        are included.
         """
-        query = {}
-        for key, value in payload.items():
-            if value is None:
-                continue
-            query[key] = str(value).lower() if isinstance(value, bool) else str(value)
-        return query
+        return method.model_dump(
+            mode="json",
+            by_alias=True,
+            exclude_none=True,
+            include=set(method.__query_fields__),
+            exclude=set(method.__path_fields__),
+        )
 
     @staticmethod
     async def _handle_response(

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any, ClassVar, Final, Generic, Optional, TypeVar, Union
+from typing import Any, ClassVar, Final, FrozenSet, Generic, Optional, TypeVar, Union
 
 from pydantic import UUID4, BaseModel, ConfigDict, model_validator
 
@@ -51,6 +51,8 @@ class HeleketMethod(AioheleketObject, Generic[HeleketResponse]):
     __http_method__: ClassVar[HttpMethod]
     __returning__: ClassVar[Any]
     __api_key_type__: ClassVar[HeleketKeyType]
+    __query_fields__: ClassVar[FrozenSet[str]] = frozenset()
+    __path_fields__: ClassVar[FrozenSet[str]] = frozenset()
 
 
 class PaymentHeleketMethod(HeleketMethod[HeleketResponse], Generic[HeleketResponse]):
