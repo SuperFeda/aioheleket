@@ -1,7 +1,7 @@
 from decimal import Decimal
 from typing import Any, List, Optional
 
-from pydantic import UUID4, EmailStr, Field
+from pydantic import UUID4, EmailStr, HttpUrl
 
 from aioheleket.typings.aliases import (
     CourseSourceStr,
@@ -11,11 +11,11 @@ from aioheleket.typings.aliases import (
     ThemeStr,
 )
 from aioheleket.typings.base import (
-    HeleketMethodWithOrderId128OrUuid,
+    HeleketMethodWithOrderIdOrUuid,
     PaymentHeleketMethod,
     PayoutHeleketMethod,
 )
-from aioheleket.typings.fields import Amount, HttpUrl255, OrderID128
+from aioheleket.typings.fields import Amount, OrderID
 from aioheleket.typings.schemas import QrCodeImage, Service
 
 from .types import (
@@ -34,22 +34,22 @@ class CreatePayment(PaymentHeleketMethod[Payment]):
 
     amount: Amount
     currency: Currency
-    order_id: OrderID128
+    order_id: OrderID
     network: Optional[NetworkStr] = None
-    url_return: Optional[HttpUrl255] = None
-    url_success: Optional[HttpUrl255] = None
-    url_callback: Optional[HttpUrl255] = None
+    url_return: Optional[HttpUrl] = None
+    url_success: Optional[HttpUrl] = None
+    url_callback: Optional[HttpUrl] = None
     is_payment_multiple: bool = True
-    lifetime: int = Field(3600, ge=300, le=43200)
+    lifetime: int = 3600
     to_currency: Optional[CryptoCurrencyStr] = None
-    subtract: int = Field(0, ge=0, le=100)
-    accuracy_payment_percent: Decimal = Field(Decimal("0"), ge=0, le=5)
-    additional_data: Optional[str] = Field(None, max_length=255)
+    subtract: int = 0
+    accuracy_payment_percent: Decimal = Decimal("0")
+    additional_data: Optional[str] = None
     currencies: Optional[List[ShortCurrencyInfo]] = None
     except_currencies: Optional[List[ShortCurrencyInfo]] = None
     course_source: Optional[CourseSourceStr] = None
     from_referral_code: Optional[str] = None
-    discount_percent: Optional[int] = Field(None, ge=-99, le=100)
+    discount_percent: Optional[int] = None
     is_refresh: bool = False
     payer_email: Optional[EmailStr] = None
     theme: Optional[ThemeStr] = None
@@ -57,7 +57,7 @@ class CreatePayment(PaymentHeleketMethod[Payment]):
 
 class CreatePaymentRefund(
     PayoutHeleketMethod[List[Any]],
-    HeleketMethodWithOrderId128OrUuid,
+    HeleketMethodWithOrderIdOrUuid,
 ):
     """
     Attributes:
@@ -76,12 +76,12 @@ class CreatePaymentRefund(
 
     address: str
     is_subtract: bool
-    amount: Optional[Amount] = Field(None, max_length=40)
+    amount: Optional[Amount] = None
 
 
 class GetAmlLinks(
     PaymentHeleketMethod[List[AmlLink]],
-    HeleketMethodWithOrderId128OrUuid,
+    HeleketMethodWithOrderIdOrUuid,
 ):
     __api_method__ = "/payment/aml-links"
     __http_method__ = "POST"
@@ -90,7 +90,7 @@ class GetAmlLinks(
 
 class GetPaymentInfo(
     PaymentHeleketMethod[Payment],
-    HeleketMethodWithOrderId128OrUuid,
+    HeleketMethodWithOrderIdOrUuid,
 ):
     __api_method__ = "/payment/info"
     __http_method__ = "POST"
@@ -135,4 +135,4 @@ class SetDiscount(PaymentHeleketMethod[Discount]):
 
     network: NetworkStr
     currency: CryptoCurrencyStr
-    discount_percent: int = Field(0, ge=-99, le=100)
+    discount_percent: int = 0

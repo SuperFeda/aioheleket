@@ -6,7 +6,7 @@ from typing import List, Optional
 
 from pydantic import AliasChoices, Field
 
-from aioheleket.typings.aliases import AmlLinkStatusStr, CryptoCurrencyStr, NetworkStr
+from aioheleket.typings.aliases import CryptoCurrencyStr, NetworkStr
 from aioheleket.typings.base import AioheleketObject
 from aioheleket.typings.schemas import Pagination
 
@@ -127,19 +127,19 @@ class AmlLink(AioheleketObject):
     Attributes:
         link (str): URL of the AML questionnaire to be provided to the payer.
         expired_at (datetime): Date and time when the link expires in UTC.
-        status (AMLLinkStatusStr): Current status of the AML questionnaire.
+        status (str): Current status of the AML questionnaire.
     """
 
     link: str
     expired_at: datetime
-    status: AmlLinkStatusStr
+    status: str
 
 
 class PaymentDataInHistory(AioheleketObject):
     uuid: str
     order_id: str
     amount: Decimal
-    payment_amount_usd: Decimal
+    payment_amount_usd: Optional[Decimal] = None
     payment_amount: Optional[Decimal] = None
     payer_amount: Decimal
     payer_amount_exchange_rate: Optional[Decimal] = None
@@ -192,4 +192,4 @@ class Discount(AioheleketObject):
 
     currency: CryptoCurrencyStr
     network: NetworkStr
-    discount: int = Field(0, ge=-99, le=100, validation_alias=AliasChoices("discount", "discount_percent"))
+    discount: int = Field(0, validation_alias=AliasChoices("discount", "discount_percent"))

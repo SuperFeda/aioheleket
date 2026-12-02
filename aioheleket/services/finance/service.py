@@ -1,5 +1,6 @@
 from typing import List
 
+from aioheleket.exceptions import HeleketAPIError
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.typings.aliases import CryptoCurrencyStr
 
@@ -33,4 +34,8 @@ class FinanceService(BaseService):
         """
         method = GetBalance()
         response: List[BalanceResult] = await self._request_builder.send_request(method)
-        return response[0].balance
+        try:
+            balance_ = response[0].balance
+        except Exception as exc:
+            raise HeleketAPIError("Failed to get balance", method=method.__api_method__) from exc
+        return balance_

@@ -8,7 +8,7 @@ from pydantic import UUID4, Field, HttpUrl
 from aioheleket.enums import PaymentStatus, PayoutStatus, StaticWalletStatus
 from aioheleket.typings.aliases import CryptoCurrencyStr, NetworkStr
 from aioheleket.typings.base import AioheleketObject
-from aioheleket.typings.fields import OrderID32
+from aioheleket.typings.fields import OrderID
 
 
 class QrCodeImage(AioheleketObject):
@@ -28,7 +28,7 @@ class TestWebhook(AioheleketObject):
     status: Union[str, PaymentStatus, PayoutStatus, StaticWalletStatus] = Field(
         PaymentStatus.PAID, validate_default=True
     )
-    order_id: Optional[OrderID32] = None
+    order_id: Optional[OrderID] = None
     uuid: Optional[UUID4] = None
 
 

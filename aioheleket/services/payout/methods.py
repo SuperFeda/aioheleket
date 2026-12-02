@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from pydantic import Field
+from pydantic import Field, HttpUrl
 
 from aioheleket.enums import Priority
 from aioheleket.typings.aliases import (
@@ -10,8 +10,8 @@ from aioheleket.typings.aliases import (
     NetworkStr,
     PriorityStr,
 )
-from aioheleket.typings.base import HeleketMethodWithOrderId32OrUuid, PayoutHeleketMethod
-from aioheleket.typings.fields import Amount, HttpUrl255, OrderID100
+from aioheleket.typings.base import HeleketMethodWithOrderIdOrUuid, PayoutHeleketMethod
+from aioheleket.typings.fields import Amount, OrderID
 from aioheleket.typings.schemas import Service
 
 from .types import Payout, PayoutHistory, PayoutWithdrawalAmount, Transfer
@@ -26,14 +26,14 @@ class CreatePayout(PayoutHeleketMethod[Payout]):
     currency: Currency
     address: str
     is_subtract: bool
-    order_id: OrderID100
+    order_id: OrderID
     network: Optional[NetworkStr] = None
-    url_callback: Optional[HttpUrl255] = None
+    url_callback: Optional[HttpUrl] = None
     to_currency: Optional[CryptoCurrencyStr] = None
     course_source: Optional[CourseSourceStr] = None
     from_currency: Optional[str] = None
     priority: PriorityStr = Field(Priority.RECOMMENDED, validate_default=True)
-    memo: Optional[str] = Field(None, min_length=1, max_length=30)
+    memo: Optional[str] = None
 
 
 class CreatePayoutWithdrawalAmount(PayoutHeleketMethod[PayoutWithdrawalAmount]):
@@ -80,7 +80,7 @@ class GetPayoutHistory(PayoutHeleketMethod[PayoutHistory]):
 
 class GetPayoutInfo(
     PayoutHeleketMethod[Payout],
-    HeleketMethodWithOrderId32OrUuid,
+    HeleketMethodWithOrderIdOrUuid,
 ):
     __api_method__ = "/payout/info"
     __http_method__ = "POST"

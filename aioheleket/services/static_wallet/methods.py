@@ -1,10 +1,10 @@
 from typing import Optional
 
-from pydantic import UUID4, Field
+from pydantic import UUID4, Field, HttpUrl
 
 from aioheleket.typings.aliases import CryptoCurrencyStr, NetworkStr
-from aioheleket.typings.base import HeleketMethodWithOrderId32OrUuid, PaymentHeleketMethod
-from aioheleket.typings.fields import HttpUrl255, OrderID100
+from aioheleket.typings.base import HeleketMethodWithOrderIdOrUuid, PaymentHeleketMethod
+from aioheleket.typings.fields import OrderID
 from aioheleket.typings.schemas import QrCodeImage
 
 from .types import BlockWalletResult, RefundOnBlockedAddressResult, StaticWallet
@@ -17,14 +17,14 @@ class CreateWallet(PaymentHeleketMethod[StaticWallet]):
 
     currency: CryptoCurrencyStr
     network: NetworkStr
-    order_id: OrderID100
-    url_callback: Optional[HttpUrl255] = None
+    order_id: OrderID
+    url_callback: Optional[HttpUrl] = None
     from_referral_code: Optional[str] = None
 
 
 class BlockWallet(
     PaymentHeleketMethod[BlockWalletResult],
-    HeleketMethodWithOrderId32OrUuid,
+    HeleketMethodWithOrderIdOrUuid,
 ):
     __api_method__ = "/wallet/block-address"
     __http_method__ = "POST"
@@ -43,10 +43,10 @@ class GenerateQrCode(PaymentHeleketMethod[QrCodeImage]):
 
 class RefundOnBlockedAddress(
     PaymentHeleketMethod[RefundOnBlockedAddressResult],
-    HeleketMethodWithOrderId32OrUuid,
+    HeleketMethodWithOrderIdOrUuid,
 ):
     __api_method__ = "/wallet/blocked-address-refund"
     __http_method__ = "POST"
     __returning__ = RefundOnBlockedAddressResult
 
-    address: str = Field(min_length=10, max_length=128, pattern=r"^[a-zA-Z0-9_-]+$")
+    address: str = Field(pattern=r"^[a-zA-Z0-9_-]+$")

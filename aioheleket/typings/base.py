@@ -5,7 +5,7 @@ from typing import Any, ClassVar, Final, FrozenSet, Generic, Optional, TypeVar, 
 
 from pydantic import UUID4, BaseModel, ConfigDict, model_validator
 
-from aioheleket.typings.fields import OrderID32, OrderID100, OrderID128
+from aioheleket.typings.fields import OrderID
 
 from .aliases import HeleketKeyType, HttpMethod
 
@@ -63,34 +63,12 @@ class PayoutHeleketMethod(HeleketMethod[HeleketResponse], Generic[HeleketRespons
     __api_key_type__ = "payout"
 
 
-class HeleketMethodWithOrderId100OrUuid:
-    order_id: Optional[OrderID100] = None
+class HeleketMethodWithOrderIdOrUuid:
+    order_id: Optional[OrderID] = None
     uuid: Optional[UUID4] = None
 
     @model_validator(mode="after")
-    def validate_ids(self) -> "HeleketMethodWithOrderId100OrUuid":
-        if not self.order_id and not self.uuid:
-            raise ValueError("Required parameter not passed: uuid or order_id")
-        return self
-
-
-class HeleketMethodWithOrderId128OrUuid:
-    order_id: Optional[OrderID128] = None
-    uuid: Optional[UUID4] = None
-
-    @model_validator(mode="after")
-    def validate_ids(self) -> "HeleketMethodWithOrderId128OrUuid":
-        if not self.order_id and not self.uuid:
-            raise ValueError("Required parameter not passed: uuid or order_id")
-        return self
-
-
-class HeleketMethodWithOrderId32OrUuid:
-    order_id: Optional[OrderID32] = None
-    uuid: Optional[UUID4] = None
-
-    @model_validator(mode="after")
-    def validate_ids(self) -> "HeleketMethodWithOrderId32OrUuid":
+    def validate_ids(self) -> "HeleketMethodWithOrderIdOrUuid":
         if not self.order_id and not self.uuid:
             raise ValueError("Required parameter not passed: uuid or order_id")
         return self
