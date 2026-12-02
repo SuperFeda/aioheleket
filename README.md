@@ -1,33 +1,29 @@
+<div align="center">
+
 # aioheleket
 
-Asynchronous Python library for the [Heleket](https://heleket.com) crypto payment API.
+Asyncio Python SDK for the [Heleket](https://heleket.hk) cryptocurrency payment API.
 
-[Usage examples](https://github.com/SuperFeda/aioheleket/tree/master/examples)
+[RU](https://github.com/SuperFeda/aioheleket/blob/v2.0.0dev/locales/ru/README.md) · [EN](https://github.com/SuperFeda/aioheleket/blob/v2.0.0dev/README.md)
 
-- [RU README](https://github.com/SuperFeda/aioheleket/blob/master/readme/ru-readme.md)
+[PyPI](https://pypi.org/project/aioheleket/) · [Examples](https://github.com/SuperFeda/aioheleket/tree/v2.0.0dev/examples) · [Heleket API Documentation](https://doc.heleket.hk)
 
-### pip
+</div>
+
 ```shell
 pip install aioheleket
 ```
 
-### uv
 ```shell
-uv pip install aioheleket
+uv add aioheleket
 ```
 
-# Documentation
-[Official Heleket documentation](https://doc.heleket.com).
+## Features
 
-A quick start guide is provided at the bottom of this README, and the library also includes docstrings.
-
-# Features
-
-## Creating a payment
+### Creating a payment
 
 ```python
 import asyncio
-
 from aioheleket import HeleketClient, CryptoCurrency, Network, Lifetime
 
 
@@ -36,8 +32,8 @@ async def main() -> None:
         merchant_id="<merchant_id>",
         payment_api_key="<payment_api_key>"
     )
-    payment_service = await client.payment_service()
-    
+    payment_service = client.payment_service()
+
     payment = await payment_service.create_invoice(
         currency=CryptoCurrency.USDT,
         network=Network.ETH,
@@ -54,11 +50,10 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## Transferring funds from a business wallet to a personal wallet
+### Transferring funds from a business wallet to a personal wallet
 
 ```python
 import asyncio
-
 from aioheleket import HeleketClient, CryptoCurrency
 
 
@@ -67,8 +62,8 @@ async def main() -> None:
         merchant_id="<merchant_id>",
         payout_api_key="<payout_api_key>"
     )
-    payout_service = await client.payout_service()
-    
+    payout_service = client.payout_service()
+
     transfer = await payout_service.transfer_to_personal_wallet(
         currency=CryptoCurrency.USDT,
         amount="4"
@@ -82,11 +77,10 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## Creating a static wallet
+### Creating a static wallet
 
 ```python
 import asyncio
-
 from aioheleket import HeleketClient, Network, CryptoCurrency
 
 
@@ -95,8 +89,8 @@ async def main() -> None:
         merchant_id="<merchant_id>",
         payment_api_key="<payment_api_key>"
     )
-    wallet_service = await client.static_wallet_service()
-    
+    wallet_service = client.static_wallet_service()
+
     wallet = await wallet_service.create_wallet(
         currency=CryptoCurrency.USDT,
         network=Network.ETH,
@@ -111,11 +105,10 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## Viewing balance
+### Checking the balance
 
 ```python
 import asyncio
-
 from aioheleket import HeleketClient
 
 
@@ -124,7 +117,7 @@ async def main() -> None:
         merchant_id="<merchant_id>",
         payment_api_key="<payment_api_key>"
     )
-    finance_service = await client.finance_service()
+    finance_service = client.finance_service()
 
     balance = await finance_service.balance()
 
@@ -143,12 +136,11 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## Getting exchange rates
+### Getting exchange rates
 
 ```python
 import asyncio
-
-from aioheleket import HeleketClient, CryptoCurrency, FiatCurrency
+from aioheleket import HeleketClient, CryptoCurrency
 
 
 async def main() -> None:
@@ -156,17 +148,11 @@ async def main() -> None:
         merchant_id="<merchant_id>",
         payment_api_key="<payment_api_key>"
     )
-    finance_service = await client.finance_service()
-    
-    print("--- BTC exchange rates for RUB, KZT, and TRX")
-    target_currencies = (FiatCurrency.RUB, CryptoCurrency.TRX, FiatCurrency.KZT)
-    btc_rate = await finance_service.exchange_rate(CryptoCurrency.BTC, target_currencies)
-    for i, rate in enumerate(btc_rate, 1):
-        print(f"{i}) {rate.to}: {rate.course}")
-    
+    finance_service = client.finance_service()
+
     print("\n--- All BTC exchange rates")
     all_btc_rates = await finance_service.exchange_rate(CryptoCurrency.BTC)
-    for i, rate in enumerate(all_btc_rates, 1):  # output all rates for BTC
+    for i, rate in enumerate(all_btc_rates, 1):
         print(f"{i}) {rate.to}: {rate.course}")
 
     await client.close_session()  # <!>
@@ -176,20 +162,19 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-## The `async with` usage
+### Using an asynchronous context manager
 
 ```python
 import asyncio
-
-from aioheleket import HeleketClient, CryptoCurrency, FiatCurrency
+from aioheleket import HeleketClient
 
 
 async def main() -> None:
     async with HeleketClient(
-            merchant_id="<merchant_id>", 
+            merchant_id="<merchant_id>",
             payment_api_key="<payment_api_key>"
     ) as client:
-        finance_service = await client.finance_service()
+        finance_service = client.finance_service()
         ...
 
 
@@ -197,15 +182,19 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-# Quick start
+## Quick Start
 
-To create a client instance, you must pass `merchant_id` and API keys: `payout_api_key`, `payment_api_key` to `aioheleket.HeleketClient`.
+To create a client, use the `aioheleket.HeleketClient` class. It accepts the following arguments:
 
-If you need to customize request handling within the library, you can use `aioheleket.RequestConfig`, [more details](https://github.com/SuperFeda/aioheleket/tree/master/examples/request_config_usage.py).
+- `merchant_id` - Merchant ID;
+- `payout_api_key` - Payout API key;
+- `payment_api_key` - Payment API key;
+- `api_url` - Heleket API URL (`https://api.heleket.hk/v1`);
+- `session_config` - Session configuration (`aioheleket.session.SessionConfig`);
+- `session` - A custom request-handling implementation based on the `aioheleket.typings.base.BaseSession` abstract class. If you provide your own implementation, you do not need to pass `api_url` or `session_config`.
 
 ```python
 import asyncio
-
 from aioheleket import HeleketClient
 
 
@@ -224,18 +213,17 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Before starting to work with the Heleket API, you need to create a service that will interact with a <u>specific</u> Heleket entity. To do this, access the client instance and call the corresponding method:
+To work with the Heleket API, you need to create a service that provides access to a specific Heleket entity. To do this, call the corresponding method on the client instance:
 
-- `payment_service() -> PaymentService` - service for working with payments. (`payment_api_key` is required)
-- `payout_service() -> PayoutService` - service for working with payouts. (`payout_api_key` is required)
-- `static_wallet_service() -> StaticWalletService` - service for interacting with a static wallet. (`payment_api_key` is required)
-- `finance_service() -> FinanceService` - service for retrieving balance and exchange rate data. (`payment_api_key` is required)
+- `payment_service()` - A service for working with payments. (`payment_api_key` is required.)
+- `payout_service()` - A service for working with payouts. (`payout_api_key` is required.)
+- `static_wallet_service()` - A service for managing static wallets. (`payment_api_key` is required.)
+- `finance_service()` - A service for retrieving balance and exchange rate information. (`payment_api_key` is required.)
 
-Example with `payment_service` and [creating a new invoice](https://doc.heleket.com/en/methods/payments/creating-invoice):
+Here is an example of using `payment_service` to [create a new payment](https://doc.heleket.hk/ru/methods/payments/creating-invoice):
 
 ```python
 import asyncio
-
 from aioheleket import HeleketClient
 
 
@@ -244,8 +232,8 @@ async def main() -> None:
         merchant_id="<merchant_id>",
         payment_api_key="<payment_api_key>"
     )
-    payment_service = await client.payment_service()
-    
+    payment_service = client.payment_service()
+
     payment = await payment_service.create_invoice(
         amount="2",
         currency="USDT",
@@ -254,7 +242,7 @@ async def main() -> None:
         lifetime=5_000
     )
     print(payment)
-    
+
     await client.close_session()  # <!>
 
 
@@ -263,11 +251,7 @@ if __name__ == "__main__":
 ```
 
 > [!NOTE]
-> Keep in mind that when accessing the same client and repeatedly creating the same service, you will be returned the service instance that was created the very first time.
+> Please note that when creating the same service multiple times, the client returns the instance that was created first.
 
 > [!IMPORTANT]
-> All returned objects are immutable Pydantic models. You cannot modify their attributes or create instances with incomplete data.
-
-By the way, you don't have to create all services at once, nor do you have to pass all API keys to `HeleketClient`. If you only need to work with one specific entity, for example payouts, then you can pass only `payout_api_key` to `HeleketClient` and create only `payout_service`. (Similar to the example above, but there it's payment instead of payout.)
-
-Which API key is required for a specific service was described just above, before the payment creation example.
+> All returned objects are immutable Pydantic models.
