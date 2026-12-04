@@ -15,8 +15,6 @@ def _get_aioheleket_user_agent() -> str:
 class SessionConfig(BaseModel):
     """
     Attributes:
-        max_retries (int): retry count for network errors
-        retry_backoff_s (float): base backoff delay (exponential)
         timeout_s (float): total request timeout
         connector_limit (int): total TCPConnector connections
         connector_limit_per_host (int): per-host connection limit
@@ -29,8 +27,6 @@ class SessionConfig(BaseModel):
 
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    max_retries: int = Field(default=2, ge=0)
-    retry_backoff_s: float = Field(default=0.25, ge=0)
     timeout_s: float = Field(default=20.0, gt=0)
     connector_limit: int = Field(default=10, ge=1)
     connector_limit_per_host: int = Field(default=5, ge=1)
