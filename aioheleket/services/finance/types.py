@@ -1,3 +1,5 @@
+"""Response models for the finance service."""
+
 from decimal import Decimal
 from typing import List, Optional
 
@@ -8,13 +10,13 @@ from aioheleket.typings.base import AioheleketObject
 
 class CurrencyBalance(AioheleketObject):
     """
-    The class that stores information about the amount of any currency in a balance.
+    Balance of a single currency.
 
     Attributes:
-        currency_code (str): code of cryptocurrency
-        crypto_balance (Decimal): amount in cryptocurrency
-        usd_balance (Decimal): amount in USD
-        uuid (str): Wallet UUID
+        currency_code: Cryptocurrency code.
+        crypto_balance: Amount in cryptocurrency.
+        usd_balance: Amount in USD.
+        uuid: Wallet UUID.
     """
 
     currency_code: str
@@ -28,8 +30,8 @@ class Balance(AioheleketObject):
     The class contains balance information for the merchant and the user.
 
     Attributes:
-        merchant (List[CurrencyBalance]): Balance on the merchant.
-        user (List[CurrencyBalance]): Balance on the user.
+        merchant: Balance on the merchant.
+        user: Balance on the user.
     """
 
     merchant: List[CurrencyBalance]
@@ -37,6 +39,13 @@ class Balance(AioheleketObject):
 
 
 class BalanceResult(AioheleketObject):
+    """
+    Wrapper returned by the balance endpoint.
+
+    Attributes:
+        balance: Merchant and user balances.
+    """
+
     balance: Balance
 
 
@@ -48,9 +57,9 @@ class Course(AioheleketObject):
     to another currency (which could be a cryptocurrency or fiat currency).
 
     Attributes:
-        from_ (str): The source currency code from which the exchange is made.
-        to (str): The target currency code to which the exchange is made.
-        course (Decimal): The exchange rate for converting from the source to target currency.
+        from_: The source currency code from which the exchange is made.
+        to: The target currency code to which the exchange is made.
+        course: The exchange rate for converting from the source to target currency.
     """
 
     from_: str = Field(alias="from")

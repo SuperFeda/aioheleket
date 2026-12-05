@@ -1,3 +1,5 @@
+"""Response models for the payment service."""
+
 from __future__ import annotations
 
 from datetime import datetime
@@ -13,55 +15,52 @@ from aioheleket.typings.schemas import Pagination
 
 class Payment(AioheleketObject):
     """
-    Represents an invoice/payment object in the payment system.
+    Represents an invoice/payment object.
 
-    Contains all information about a payment invoice including amounts, currencies,
-    payment details, status, and timestamps.
+    Contains all information about a payment invoice, including amounts,
+    currencies, payment details, status and timestamps.
 
-    Notes:
-        - All timestamps use UTC+3 timezone.
+    Note:
+        - Timestamps are returned in ISO 8601 format and may include a UTC offset.
         - The ``txid`` field may be absent in certain P2P payment scenarios.
 
     Attributes:
-        uuid (str): Unique identifier of the invoice.
-        order_id (str): Order identifier in the merchant's system.
-        amount (Decimal): Invoice amount.
-        status (str): Payment status.
-        commission (str): Heleket commission amount.
-        payment_amount (Optional[Decimal]): Amount actually paid by the customer.
-        payment_amount_usd (Optional[Decimal]): Amount actually paid by the customer in USD.
-        discount_percent (Decimal): Percentage of discount or additional fee passed in request parameters.
-        discount (Decimal): Actual discount or additional fee amount in cryptocurrency.
+        uuid: Unique identifier of the invoice.
+        order_id: Order identifier in the merchant's system.
+        amount: Invoice amount.
+        status: Payment status.
+        commission: Heleket commission amount.
+        payment_amount: Amount actually paid by the customer.
+        payment_amount_usd: Amount actually paid by the customer in USD.
+        discount_percent: Percentage of discount or additional fee passed in request parameters.
+        discount: Actual discount or additional fee amount in cryptocurrency.
             Example: If invoice amount is 15 USD and discount_percent is -5,
             discount value will be -0.75. Formula: amount + discount = payer_amount.
-        payer_amount (Decimal): Amount in ``payer_currency`` that the customer must pay,
-            including discount or additional fee.
-        payer_currency (Optional[str]): Currency in which the customer must make payment.
-            If null, customer can choose specific currency on payment page.
-        currency (str): Invoice currency code.
-        merchant_amount (Optional[Decimal]): Amount in cryptocurrency that will be credited to merchant's balance.
+        payer_amount: Amount in ``payer_currency`` that the customer must pay, including discount or additional fee.
+        payer_currency: Currency in which the customer must make payment. If null, customer can choose specific currency on payment page.
+        payer_amount_exchange_rate: Exchange rate used for ``payer_amount``.
+        currency: Invoice currency code.
+        merchant_amount: Amount in cryptocurrency that will be credited to merchant's balance.
             If ``payer_currency`` parameter is not specified in invoice, value will be null.
-        network (str): Blockchain network code.
-        address (str): Wallet address for payment.
-        from_ (Optional[str]): Wallet address from which payment was made.
-        txid (Optional[str]): Transaction hash in blockchain.
+        network: Blockchain network code.
+        address: Wallet address for payment.
+        from_: Wallet address from which payment was made.
+        txid: Transaction hash in blockchain.
             This field won't exist if:
             1) Payment was made via P2P (customer withdrew from their Heleket account to the invoice address)
             2) Payment hasn't been made
             3) Payment had issues or customer made an error and it was marked as "paid" manually
-        payment_status (str): Payment status (string representation).
-        url (str): URL of the payment page.
-        expired_at (int): Invoice expiration timestamp.
-        is_final (bool): Whether the invoice is finalized.
-            When invoice is finalized, it cannot be paid (either paid or expired).
-        additional_data (Optional[str]): Additional information.
-        created_at (datetime): Invoice creation date (UTC+3 timezone).
-        updated_at (datetime): Last invoice update date (UTC+3 timezone).
-        comments (Optional[str]): Comments or notes.
-        address_qr_code (str): QR code with wallet address for payment.
-        convert (Optional[PaymentConvert]): Information about automatic currency conversion.
-            Present only when automatic conversion is enabled for the payer_currency.
-            If not enabled, this field will be None.
+        payment_status: Payment status (string representation).
+        url: URL of the payment page.
+        expired_at: Invoice expiration timestamp.
+        is_final: Whether the invoice is finalized. When invoice is finalized, it cannot be paid (either paid or expired).
+        additional_data: Additional information.
+        created_at: Invoice creation date.
+        updated_at: Last invoice update date.
+        comments: Comments or notes.
+        address_qr_code: QR code with wallet address for payment.
+        convert: Information about automatic currency conversion. Present only when automatic conversion
+            is enabled for the ``payer_currency``. If not enabled, this field will be None.
     """
 
     uuid: str
@@ -102,10 +101,10 @@ class PaymentConvert(AioheleketObject):
     (e.g., automatic conversion from BTC to USDT).
 
     Attributes:
-        to_currency (str): The currency code that the payment will be converted to.
-        commission (Decimal): Conversion commission amount.
-        rate (str): Conversion rate applied.
-        amount (Decimal): Converted amount in `to_currency` that was added to the merchant's balance,
+        to_currency: The currency code that the payment will be converted to.
+        commission: Conversion commission amount.
+        rate: Conversion rate applied.
+        amount: Converted amount in `to_currency` that was added to the merchant's balance,
             after deducting all commissions. This amount equals `merchant_amount * rate`.
     """
 
@@ -116,6 +115,14 @@ class PaymentConvert(AioheleketObject):
 
 
 class ShortCurrencyInfo(AioheleketObject):
+    """
+    Currency/network pair used in invoice currency filters.
+
+    Attributes:
+        currency: Currency code.
+        network: Blockchain network code. When omitted, all networks of the currency are allowed.
+    """
+
     currency: CryptoCurrencyStr
     network: Optional[NetworkStr] = None
 
@@ -125,9 +132,9 @@ class AmlLink(AioheleketObject):
     AML questionnaire link information.
 
     Attributes:
-        link (str): URL of the AML questionnaire to be provided to the payer.
-        expired_at (datetime): Date and time when the link expires in UTC.
-        status (str): Current status of the AML questionnaire.
+        link: URL of the AML questionnaire to be provided to the payer.
+        expired_at: Date and time when the link expires in UTC.
+        status: Current status of the AML questionnaire.
     """
 
     link: str
@@ -136,6 +143,39 @@ class AmlLink(AioheleketObject):
 
 
 class PaymentDataInHistory(AioheleketObject):
+    """
+    Invoice entry returned by the payment history endpoint.
+
+    Attributes:
+        uuid: Unique identifier of the invoice.
+        order_id: Order identifier in the merchant's system.
+        amount: Invoice amount.
+        payment_amount_usd: Amount actually paid in USD.
+        payment_amount: Amount actually paid by the customer.
+        payer_amount: Amount the customer must pay in ``payer_currency``.
+        payer_amount_exchange_rate: Exchange rate used for ``payer_amount``.
+        discount_percent: Percentage of discount or additional fee.
+        discount: Discount or additional fee amount in cryptocurrency.
+        payer_currency: Currency in which the customer paid.
+        currency: Invoice currency code.
+        comments: Comments or notes.
+        merchant_amount: Amount credited to the merchant's balance.
+        network: Blockchain network code.
+        address: Wallet address for payment.
+        from_: Wallet address from which the payment was made.
+        txid: Transaction hash in the blockchain.
+        additional_data: Additional merchant information.
+        commission: Heleket commission amount.
+        address_qr_code: QR code with the wallet address.
+        payment_status: Payment status.
+        status: Invoice status.
+        url: URL of the payment page.
+        expired_at: Invoice expiration timestamp.
+        is_final: Whether the invoice is finalized.
+        created_at: Invoice creation date.
+        updated_at: Last invoice update date.
+    """
+
     uuid: str
     order_id: str
     amount: Decimal
@@ -167,9 +207,11 @@ class PaymentDataInHistory(AioheleketObject):
 
 class PaymentHistory(AioheleketObject):
     """
+    Payment history page.
+
     Attributes:
-        items (List[PaymentDataInHistory]): List of operations.
-        paginate (Pagination): Pagination object containing information about the number of
+        items: List of operations.
+        paginate: Pagination object containing information about the number of
             elements on the current page and cursors to the previous and next pages.
     """
 
@@ -185,9 +227,9 @@ class Discount(AioheleketObject):
     using a particular cryptocurrency on a specific blockchain network.
 
     Attributes:
-        currency (CryptoCurrencyStr): Currency code to which the discount applies.
-        network (NetworkStr): Blockchain network code to which the discount applies.
-        discount (int): Discount percentage applied to transactions.
+        currency: Currency code to which the discount applies.
+        network: Blockchain network code to which the discount applies.
+        discount: Discount percentage applied to transactions.
     """
 
     currency: CryptoCurrencyStr

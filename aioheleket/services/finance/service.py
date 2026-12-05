@@ -1,3 +1,5 @@
+"""Finance endpoints: balances and exchange rates."""
+
 from typing import List
 
 from aioheleket.exceptions import HeleketAPIError
@@ -10,27 +12,41 @@ from .types import Balance, BalanceResult, Course
 
 
 class FinanceService(BaseService):
+    """
+    Service for exchange rates and merchant/user balances.
+
+    Requires the payment API key.
+    """
+
     def __init__(self, request_builder: RequestBuilder):
         super().__init__(request_builder=request_builder)
 
     async def exchange_rate(self, currency: CryptoCurrencyStr) -> List[Course]:
         """
-        Retrieves current exchange rates for the specified currency.
+        Retrieve current exchange rates for a currency.
 
-        doc https://doc.heleket.com/en/other/list-of-exchange-rates
+        doc https://doc.heleket.hk/other/list-of-exchange-rates
 
-        :param currency: The base currency for which exchange rates are requested.
+        Args:
+            currency: Base currency code.
 
-        :return: List of Course objects containing exchange rate information.
+        Returns:
+            Exchange rates from ``currency`` to other currencies.
         """
         method = GetExchangeRate(currency=currency)
         return await self._request_builder.send_request(method)
 
     async def balance(self) -> Balance:
         """
-        Get user and merchant balance
+        Retrieve merchant and user balances.
 
-        doc https://doc.heleket.com/en/other/balance
+        doc https://doc.heleket.hk/other/balance
+
+        Returns:
+            Merchant and user balances grouped by currency.
+
+        Raises:
+            HeleketAPIError: If the response does not contain balance data.
         """
         method = GetBalance()
         response: List[BalanceResult] = await self._request_builder.send_request(method)

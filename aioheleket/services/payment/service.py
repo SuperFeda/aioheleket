@@ -1,3 +1,5 @@
+"""Payment endpoints: invoices, refunds, history and discounts."""
+
 from datetime import datetime
 from decimal import Decimal
 from typing import Any, Dict, List, Optional, Union
@@ -30,7 +32,10 @@ from .types import AmlLink, Discount, Payment, PaymentHistory
 
 class PaymentService(BaseService):
     """
-    Service for interacting with payments.
+    Service for creating and managing invoices.
+
+    Requires the payment API key. Refunds additionally require the payout API
+    key, because the refund endpoint is authenticated as a payout operation.
     """
 
     def __init__(self, request_builder: RequestBuilder):
@@ -45,20 +50,23 @@ class PaymentService(BaseService):
     #     uuid: Optional[str] = None,
     #     order_id: Optional[str] = None,
     # ) -> List[Any]:
-    #     """
-    #     To ensure that you are correctly receiving webhooks and can validate the signature,
-    #     you should use this method to test webhooks for payment.
-    #
-    #     doc https://doc.heleket.com/methods/payments/testing-webhook#testing_payment
-    #
-    #     :param url_callback: URL to which webhooks with payment status will be sent (*)
-    #     :param currency: Invoice crypro currency code (*)
-    #     :param network: Invoice network code (*)
-    #     :param status: Payment status (*)
-    #     :param uuid: UUID of the invoice
-    #     :param order_id: Order ID of the invoice
-    #
-    #     :return: Empty list on successful processing
+    #     """Test webhooks for payments.
+
+    #     Use this method to verify that you receive webhooks and can validate
+    #     their signature.
+
+    #     doc https://doc.heleket.hk/methods/payments/testing-webhook#testing_payment
+
+    #     Args:
+    #         url_callback: URL to which webhooks with payment status are sent.
+    #         currency: Invoice cryptocurrency code.
+    #         network: Invoice network code.
+    #         status: Payment status.
+    #         uuid: Invoice UUID.
+    #         order_id: Invoice order ID.
+
+    #     Returns:
+    #         Empty list on successful processing.
     #     """
     #     return await self._create_test_webhook(
     #         "/test-webhook/payment",
@@ -75,20 +83,22 @@ class PaymentService(BaseService):
     #     uuid: Union[str, None] = None,
     #     order_id: Union[str, None] = None,
     # ) -> List[Any]:
-    #     """
-    #     Resend the webhook by invoice. You can resend the webhook only for finalized invoices,
-    #     that is, invoices in statuses: ``wrong_amount``, ``paid``, ``paid_over``.
-    #
-    #     To resend the webhook on the invoice, the url_callback must be specified at the time of invoice creation.
-    #
-    #     (You need to pass one of the required parameters, if you pass both, the account will be identified by ``order_id``)
-    #
-    #     doc https://doc.heleket.com/ru/methods/payments/resend-webhook
-    #
-    #     :param uuid: Invoice uuid
-    #     :param order_id: Invoice order ID
-    #
-    #     :return: Empty list on successful processing
+    #     """Resend the webhook for an invoice.
+
+    #     Only finalized invoices can be resent: ``wrong_amount``, ``paid`` or
+    #     ``paid_over``. The invoice must have ``url_callback`` set at creation.
+
+    #     Provide either ``uuid`` or ``order_id``. If both are provided, ``order_id``
+    #     takes precedence.
+
+    #     doc https://doc.heleket.hk/methods/payments/resend-webhook
+
+    #     Args:
+    #         uuid: Invoice UUID.
+    #         order_id: Invoice order ID.
+
+    #     Returns:
+    #         Empty list on successful processing.
     #     """
     #     if uuid is None and order_id is None:
     #         raise ValueError("Required parameter not passed: uuid or order_id")
@@ -124,59 +134,32 @@ class PaymentService(BaseService):
         theme: Optional[ThemeStr] = None,
     ) -> Payment:
         """
-        Create new payment.
+        Create an invoice.
 
-        doc https://doc.heleket.com/methods/payments/creating-invoice
+        doc https://doc.heleket.hk/methods/payments/creating-invoice
 
         Args:
-            amount (str): Amount to be paid. If there are pennies in the amount, then send
-                them with a separator "``.``". Example: ``10.28``. (*)
-            currency (CryptoCurrencyStr): Currency code. (*)
-            order_id (str): Order ID in your system. The parameter should be a string consisting of alphabetic characters,
-                numbers, underscores, and dashes. It should not contain any spaces or special characters. (*)
-            lifetime (Optional[int]): The lifespan of the issued invoice (in seconds).
-            network (Optional[NetworkStr]): Blockchain network code.
-            url_callback (Optional[str]): URL to which webhooks with payment status will be sent.
-            url_return (Optional[str]): Before paying, the user can click on the button on the payment form and
-                return to the store page at this URL.
-            url_success (Optional[str]): After successful payment, the user can click on the button on
-                the payment form and return to this URL.
-            is_payment_multiple (bool): Whether the user is allowed to pay the remaining amount.
-                This is useful when the user has not paid the entire amount of the invoice for one transaction,
-                and you want to allow him to pay up to the full amount. If you disable this feature, the invoice will
-                finalize after receiving the first payment and you will receive funds to your balance.
-            to_currency (Optional[CryptoCurrencyStr]): The parameter is used to specify the target currency
-                for converting the invoice amount. When creating an invoice, you provide an amount and currency,
-                and the API will convert that amount to the equivalent value in the ``to_currency``.
-                (!! The ``to_currency`` should always be the cryptocurrency code, not a fiat currency code.)
-            subtract (int): Percentage of the payment commission charged to the client. If you have a rate of 1%,
-                then if you create an invoice for 100 USDT with subtract = 100 (the client pays 100% commission),
-                the client will have to pay 101 USDT.
-            accuracy_payment_percent (str): Acceptable inaccuracy in payment. For example, if you pass the value 5,
-                the invoice will be marked as Paid even if the client has paid only 95% of the amount.
-                The actual payment amount will be credited to the balance.
-            additional_data (Optional[str]): Additional information for you (not shown to the client).
-            currencies (Optional[List[Dict[str, str]]]): List of allowed currencies for payment.
-                (Format: [{"currency": "USDT", "network": "ETH"}, {"currency": "USDC", "network": "POLYGON"}, ...]. Network is optional param.)
-            except_currencies (Optional[List[Dict[str, str]]]): List of excluded currencies for payment.
-                (Format: [{"currency": "USDT", "network": "ETH"}, {"currency": "USDC", "network": "POLYGON"}, ...]. Network is optional param.)
-            course_source (Optional[CourseSourceStr]): The service from which the exchange rates are taken for
-                conversion in the invoice. If not passed, Heleket exchange rates are used.
-            from_referral_code (Optional[str]): The merchant who makes the request connects to a referrer by code.
-                For example, you are an application that generates invoices via the Heleket API and your customers
-                are other stores. They enter their api key and merchant id in your application, and you send requests
-                with their credentials and passing your referral code. Thus, your clients become referrals on your
-                Heleket account and you will receive income from their turnover.
-            discount_percent (Optional[int]): Positive numbers: Allows you to set a discount.
-                To set a 5% discount for the payment, you should pass a value: 5;
-                Negative numbers: Allows you to set custom additional commission.
-                To set an additional commission of 10% for the payment, you should pass a value: -10.
-            is_refresh (bool): Using this parameter, you can update the lifetime and get a new address for
-                the invoice if the lifetime has expired. To do that, you need to pass all required parameters,
-                and the invoice with passed order_id will be refreshed.
-                (!! Only address, payment_status and expired_at are changed. No other fields are changed, regardless of the parameters passed.)
-            payer_email (Optional[str]): Payer's email.
-            theme (Optional[ThemeStr]): UI Theme.
+            amount: Amount to be paid. Use ``.`` as the decimal separator, for example ``10.28``.
+            currency: Currency code.
+            order_id: Order ID in your system. Only letters, digits, underscores and dashes are allowed.
+            lifetime: Invoice lifetime in seconds. Must be between 300 and 43200. Defaults to 3600.
+            network: Blockchain network code.
+            url_callback: URL to which webhooks with payment status are sent.
+            url_return: URL to return to before payment.
+            url_success: URL to return to after successful payment.
+            is_payment_multiple: Whether the user may pay the remaining amount in several transactions.
+            to_currency: Target cryptocurrency for conversion. Must be a cryptocurrency code, not fiat.
+            subtract: Percentage of the payment commission charged to the client.
+            accuracy_payment_percent: Acceptable payment inaccuracy percentage.
+            additional_data: Additional information for you, not shown to the client.
+            currencies: Allowed currencies, for example ``[{"currency": "USDT", "network": "ETH"}]``.
+            except_currencies: Excluded currencies, in the same format as ``currencies``.
+            course_source: Exchange rate source. Defaults to Heleket rates.
+            from_referral_code: Referral code of the merchant who makes the request.
+            discount_percent: Positive values set a discount, negative values add a commission.
+            is_refresh: Refresh an expired invoice. Only ``address``, ``payment_status`` and ``expired_at`` change.
+            payer_email: Payer email.
+            theme: Payment form UI theme.
 
         Returns:
             Payment object.
@@ -213,17 +196,18 @@ class PaymentService(BaseService):
         order_id: Union[str, None] = None,
     ) -> Payment:
         """
-        Get a payment info.
+        Get payment information.
 
-        To get the invoice status you need to pass one of the required parameters, if you pass both,
-        the account will be identified by ``order_id``.
+        Provide either ``uuid`` or ``order_id``. If both are provided, ``order_id`` takes precedence.
 
-        doc https://doc.heleket.com/methods/payments/payment-information
+        doc https://doc.heleket.hk/methods/payments/payment-information
 
-        :param uuid: Invoice uuid
-        :param order_id: Invoice order ID
+        Args:
+            uuid: Invoice UUID.
+            order_id: Invoice order ID.
 
-        :return: payment object
+        Returns:
+            Invoice details.
         """
         method = GetPaymentInfo(order_id=order_id, uuid=uuid)
         return await self._request_builder.send_request(method)
@@ -238,29 +222,33 @@ class PaymentService(BaseService):
         Get AML links.
 
         A payment can fall under AML verification and move to the locked status. To unlock the funds,
-        the payer must complete a AML questionnaire — KYC or SoF (Source of Funds).
+        the payer must complete an AML questionnaire — KYC or SoF (Source of Funds).
 
-        (You must provide either ``uuid`` or ``order_id``. If both are provided, identification is performed by ``order_id``.)
+        Provide either ``uuid`` or ``order_id``. If both are provided, ``order_id`` takes precedence.
 
-        doc https://doc.heleket.com/methods/payments/aml-links
+        doc https://doc.heleket.hk/methods/payments/aml-links
 
-        :param uuid: Invoice uuid
-        :param order_id: Invoice order ID
+        Args:
+            uuid: Invoice UUID.
+            order_id: Invoice order ID.
 
-        :return: AML link object
+        Returns:
+            AML questionnaire links for the invoice.
         """
         method = GetAmlLinks(uuid=uuid, order_id=order_id)
         return await self._request_builder.send_request(method)
 
     async def generate_qr_code(self, payment_uuid: Union[str, UUID]) -> QrCodeImage:
         """
-        Generate a QR-code for the invoice
+        Generate a QR code for an invoice.
 
-        doc https://doc.heleket.com/methods/payments/qr-code-pay-form
+        doc https://doc.heleket.hk/methods/payments/qr-code-pay-form
 
-        :param payment_uuid: Invoice uuid
+        Args:
+            payment_uuid: Invoice UUID.
 
-        :return: QrCodeImage object
+        Returns:
+            Base64-encoded QR code image.
         """
         method = GenerateQrCode(merchant_payment_uuid=payment_uuid)
         return await self._request_builder.send_request(method)
@@ -274,19 +262,26 @@ class PaymentService(BaseService):
         amount: Optional[str] = None,
     ) -> List[Any]:
         """
-        Refund a payment
+        Refund a payment.
 
-        (You must provide either ``uuid`` or ``order_id``. If both are provided, identification is performed by ``uuid``.)
+        Provide either ``uuid`` or ``order_id``. If both are provided, ``uuid`` takes precedence.
 
-        doc https://doc.heleket.com/methods/payments/refund
+        doc https://doc.heleket.hk/methods/payouts/refund
 
-        :param refund_address: The address to which the refund should be made (*)
-        :param is_subtract: (*)
-        :param uuid: Invoice uuid (*)
-        :param order_id: Invoice order ID (*)
-        :param amount: Refund amount
+        The refund endpoint is authenticated with the payout API key, so the
+        client must be configured with ``payout_api_key``.
 
-        :return: Empty list on successful processing
+        Args:
+            refund_address: Address to which the refund is made.
+            is_subtract: Where the commission is deducted from:
+                ``True`` - merchant balance;
+                ``False`` - refund amount.
+            uuid: Invoice UUID.
+            order_id: Invoice order ID.
+            amount: Refund amount. Defaults to the full invoice amount.
+
+        Returns:
+            Empty list on successful processing.
         """
         method = CreatePaymentRefund(
             address=refund_address,
@@ -304,14 +299,17 @@ class PaymentService(BaseService):
         cursor: Optional[str] = None,
     ) -> PaymentHistory:
         """
-        Getting a payment history.
+        Get payment history.
 
-        doc https://doc.heleket.com/methods/payments/payment-history
+        doc https://doc.heleket.hk/methods/payments/payment-history
 
-        :param date_from: Filtering by creation date, from.
-        :param date_to: Filtering by creation date, to.
+        Args:
+            date_from: Filter by creation date, from.
+            date_to: Filter by creation date, to.
+            cursor: Pagination cursor from a previous response.
 
-        :return: History object
+        Returns:
+            Invoice history page.
         """
         date_format = "%Y-%m-%d %H:%M:%S"
         date_from_str = date_from.strftime(date_format) if isinstance(date_from, datetime) else date_from
@@ -322,20 +320,27 @@ class PaymentService(BaseService):
 
     async def services_info(self) -> List[Service]:
         """
-        Returns a list of available payment services.
-        Payment services store settings that are taken into account when creating an invoice.
-        For example. currencies, networks, minimum and maximum limits, commissions.
+        Get available payment services.
 
-        doc https://doc.heleket.com/methods/payments/list-of-services
+        Payment services store settings used when creating an invoice: currencies,
+        networks, limits and commissions.
+
+        doc https://doc.heleket.hk/methods/payments/list-of-services
+
+        Returns:
+            Available payment services with limits and commissions.
         """
         method = GetServicesInfo()
         return await self._request_builder.send_request(method)
 
     async def discount_list(self) -> List[Discount]:
         """
-        Getting discount data as a list
+        Retrieve configured payment discounts.
 
-        doc https://doc.heleket.com/other/discount-payment/list-of-discounts
+        doc https://doc.heleket.hk/other/discount-payment/list-of-discounts
+
+        Returns:
+            Discounts configured per currency and network.
         """
         method = GetDiscountListInfo()
         return await self._request_builder.send_request(method)
@@ -347,21 +352,21 @@ class PaymentService(BaseService):
         discount_percent: int,
     ) -> Discount:
         """
-        Set discount to payment method.
+        Set a discount for a payment method.
 
-        Positive Numbers (>0). Gives buyers a discount for paying with a coin.
-        Good promotional tool if you want to give extra support to a particular coin.
+        Positive values give buyers a discount. Negative values add a commission
+        that can cover conversion costs or match a local exchange rate.
 
-        Negative Numbers (<0). Adds a certain percentage (padding) for paying with a coin. This could be used to
-        cover your crypto/fiat conversion costs, make adjustments to match your local exchange, etc.
+        doc https://doc.heleket.hk/other/discount-payment/set-discount-to-payment-method
 
-        doc https://doc.heleket.com/other/discount-payment/set-discount-to-payment-method
+        Args:
+            currency: Currency code.
+            network: Blockchain network code.
+            discount_percent: Discount percentage. Positive values give buyers a
+                discount, negative values add a commission.
 
-        :param currency: Currency code (*)
-        :param network: Blockchain network code (*)
-        :param discount_percent: Discount percent (*)
-
-        :return: Discount object
+        Returns:
+            Applied discount configuration.
         """
         method = SetDiscount(network=network, currency=currency, discount_percent=discount_percent)
         return await self._request_builder.send_request(method)

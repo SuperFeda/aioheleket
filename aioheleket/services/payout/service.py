@@ -1,3 +1,5 @@
+"""Payout endpoints: withdrawals, transfers, history and services."""
+
 from datetime import datetime
 from typing import List, Optional, Union
 from uuid import UUID
@@ -33,7 +35,9 @@ from .types import (
 
 class PayoutService(BaseService):
     """
-    Service for managing payouts
+    Service for creating and managing payouts.
+
+    Requires the payout API key.
     """
 
     def __init__(self, request_builder: RequestBuilder):
@@ -48,20 +52,23 @@ class PayoutService(BaseService):
     #     uuid: Optional[str] = None,
     #     order_id: Optional[str] = None,
     # ) -> List[Any]:
-    #     """
-    #     To ensure that you are correctly receiving webhooks and can validate the signature,
-    #     you should use this method to test webhooks for payout.
-    #
-    #     doc https://doc.heleket.com/methods/payments/testing-webhook#testing_payout
-    #
-    #     :param url_callback: URL to which webhooks with payment status will be sent (*)
-    #     :param currency: Invoice crypro currency code (*)
-    #     :param network: Invoice network code (*)
-    #     :param status: payout status (*)
-    #     :param uuid: UUID of the invoice
-    #     :param order_id: Order ID of the invoice
-    #
-    #     :return: Empty list on successful processing
+    #     """Test webhooks for payouts.
+
+    #     Use this method to verify that you receive webhooks and can validate
+    #     their signature.
+
+    #     doc https://doc.heleket.hk/methods/payments/testing-webhook#testing_payout
+
+    #     Args:
+    #         url_callback: URL to which webhooks with payment status are sent.
+    #         currency: Invoice cryptocurrency code.
+    #         network: Invoice network code.
+    #         status: Payout status.
+    #         uuid: Invoice UUID.
+    #         order_id: Invoice order ID.
+
+    #     Returns:
+    #         Empty list on successful processing.
     #     """
     #     return await self._create_test_webhook(
     #         "/test-webhook/payout",
@@ -89,59 +96,28 @@ class PayoutService(BaseService):
         memo: Optional[str] = None,
     ) -> Payout:
         """
-        Creating a payout.
+        Create a payout.
 
-        The payouts through API are made only from your business wallets balances.
-
-        Payouts can be made in different ways:
-
-        1) You can choose to receive the payout in a specific cryptocurrency and the payout will then be
-        automatically processed in that specific cryptocurrency. To do so, ensure that
-        you have sufficient balance in that particular currency to cover all associated fees.
-
-        2) Alternatively, you have the option to specify the payout amount in a fiat currency. In this case,
-        the amount will be automatically converted to a specific cryptocurrency from your available balance. For instance,
-        if you request a payout of 20 USD in LTC, the equivalent value will be deducted from your LTC balance.
-        It is important to have enough funds in the corresponding cryptocurrency to cover all applicable fees.
-
-        3) Another possibility is to specify the payout amount in a fiat currency, which will be automatically converted
-        to a specific cryptocurrency using your USDT balance. This option is particularly useful when you have
-        autoconvert enabled, as funds from your invoices are automatically converted to USDT. For example,
-        if you want to make a payout of 20 USD in LTC but only have a balance in USDT, make sure you have
-        sufficient USDT funds to cover all fees.
-
-        4) Additionally, you can choose to specify the payout amount in any cryptocurrency of your preference.
-        The payout will then be automatically processed in that specific cryptocurrency,
-        utilizing your available USDT balance. It is crucial to have enough USDT balance to cover all associated fees.
-
-        doc https://doc.heleket.com/methods/payouts/creating-payout
+        doc https://doc.heleket.hk/methods/payouts/creating-payout
 
         Args:
-            amount (str): Payout amount
-            currency (Currency): Currency code for the payout. If Currency if fiat, the to_currency parameter is required.
-            network (Union[Network, str]): Blockchain network code. Not required when the currency/to_currency is a cryptocurrency
-                and has only one network, for example BTC
-            order_id (str): Order ID in your system. The parameter should be a string consisting of alphabetic characters,
-                numbers, underscores, and dashes. It should not contain any spaces or special characters.
-            address: The address of the wallet to which the withdrawal will be made
-            is_subtract (bool): Defines where the withdrawal fee will be deducted:
+            amount: Payout amount.
+            currency: Currency code for the payout. If the currency is fiat, ``to_currency`` is required.
+            order_id: Order ID in your system. Only letters, digits, underscores and dashes are allowed.
+            address: Wallet address to which the withdrawal is made.
+            is_subtract: Where the withdrawal fee is deducted from:
                 ``True`` - from your balance;
-                ``False`` - from payout amount, the payout amount will be decreased
-            url_callback (Optional[str]): URL to which webhooks with payout status will be sent
-            course_source (Optional[CourseSource]): The service from which the exchange rates are taken for
-                conversion in the invoice. The parameter is applied only if the currency is fiat,
-                otherwise the default value is taken from the merchant's settings.
-            priority (Optional[Priority]): The parameter for selecting the withdrawal priority.
-                The cost of the withdrawal fee  depends on the selected parameter.
-                This parameter is applied only in case of using the BTC, ETH, POLYGON, and BSC networks.
-            to_currency (Optional[CryptoCurrency]): Cryptocurrency code in which the payout will be made.
-                It is used when the currency parameter is fiat.
-            from_currency (Optional[str]): Allows to automatically convert the withdrawal amount and
-                use the from_currency balance. Only USDT is available.
-            memo (Optional[str]): Additional identifier for TON, used to specify a particular recipient or target
+                ``False`` - from the payout amount.
+            network: Blockchain network code. Not required when the currency has only one network.
+            url_callback: URL to which webhooks with payout status are sent.
+            to_currency: Cryptocurrency code in which the payout is made. Used when ``currency`` is fiat.
+            course_source: Exchange rate source. Applied only when ``currency`` is fiat.
+            from_currency: Currency to convert from. Only USDT is supported.
+            priority: Withdrawal priority. Applied only for BTC, ETH, POLYGON and BSC.
+            memo: Additional identifier for TON.
 
         Returns:
-            Payout object
+            Created payout.
         """
         method = CreatePayout(
             amount=amount,
@@ -171,31 +147,24 @@ class PayoutService(BaseService):
         priority: PriorityStr = Priority.RECOMMENDED,
     ) -> PayoutWithdrawalAmount:
         """
-        Calculation of the withdrawal amount.
+        Calculate a payout amount.
 
-        doc https://doc.heleket.com/methods/payouts/calculate-sum-output
+        doc https://doc.heleket.hk/methods/payouts/calculate-sum-output
 
         Args:
-            amount (str): Payout amount. (*)
-            currency (Currency): Currency code for the payout. If Currency if fiat, the to_currency parameter is required. (*)
-            address (str): The address of the wallet to which the withdrawal will be made. (*)
-            is_subtract (bool): Defines where the withdrawal fee will be deducted:
+            amount: Payout amount.
+            currency: Currency code for the payout. If the currency is fiat, ``to_currency`` is required.
+            address: Wallet address to which the withdrawal is made.
+            is_subtract: Where the withdrawal fee is deducted from:
                 ``True`` - from your balance;
-                ``False`` - from payout amount, the payout amount will be decreased; (*)
-            network (Optional[Union[Network, str]]): Blockchain network code.
-                Not required when the currency/to_currency is a cryptocurrency and has only one network,
-                for example BTC.
-            to_currency (Optional[str]): Cryptocurrency code in which the payout will be made.
-                It is used when the currency parameter is fiat.
-            course_source (Optional[Union[CourseSource, str]]): The service from which the exchange rates are taken for conversion in the invoice.
-                The parameter is applied only if the currency is fiat,
-                otherwise the default value is taken from the merchant's settings.
-            priority (Optional[Union[Priority, str]]): The parameter for selecting the withdrawal priority. The cost of the withdrawal fee depends
-                on the selected parameter. This parameter is applied only in case of using
-                the BTC, ETH, POLYGON, and BSC networks.
+                ``False`` - from the payout amount.
+            network: Blockchain network code. Not required when the currency has only one network.
+            to_currency: Cryptocurrency code in which the payout is made. Used when ``currency`` is fiat.
+            course_source: Exchange rate source. Applied only when ``currency`` is fiat.
+            priority: Withdrawal priority. Applied only for BTC, ETH, POLYGON and BSC.
 
         Returns:
-            PayoutWithdrawalAmount object
+            Calculated commission and payout amounts.
         """
         method = CreatePayoutWithdrawalAmount(
             amount=amount,
@@ -211,28 +180,32 @@ class PayoutService(BaseService):
 
     async def transfer_to_personal_wallet(self, amount: str, currency: CryptoCurrencyStr) -> Transfer:
         """
-        Transfer to personal wallet.
+        Transfer funds to the personal wallet.
 
-        doc https://doc.heleket.com/methods/payouts/transfer-to-personal
+        doc https://doc.heleket.hk/methods/payouts/transfer-to-personal
 
-        :param amount: Amount to transfer
-        :param currency: Currency code. **Only cryptocurrency code is allowed**.
+        Args:
+            amount: Amount to transfer.
+            currency: Currency code. Only a cryptocurrency code is allowed.
 
-        :return: Transfer object
+        Returns:
+            Transaction identifiers and resulting balances.
         """
         method = TransferToPersonal(amount=amount, currency=currency)
         return await self._request_builder.send_request(method)
 
     async def transfer_to_business_wallet(self, amount: str, currency: CryptoCurrencyStr) -> Transfer:
         """
-        Transfer to business wallet.
+        Transfer funds to the business wallet.
 
-        doc https://doc.heleket.com/methods/payouts/transfer-to-business
+        doc https://doc.heleket.hk/methods/payouts/transfer-to-business
 
-        :param amount: Amount to transfer
-        :param currency: Currency code. **Only cryptocurrency code is allowed**.
+        Args:
+            amount: Amount to transfer.
+            currency: Currency code. Only a cryptocurrency code is allowed.
 
-        :return: Transfer object
+        Returns:
+            Transaction identifiers and resulting balances.
         """
         method = TransferToBusiness(amount=amount, currency=currency)
         return await self._request_builder.send_request(method)
@@ -244,16 +217,18 @@ class PayoutService(BaseService):
         order_id: Union[str, None] = None,
     ) -> Payout:
         """
-        Get a payout info.
+        Get payout information.
 
-        (To get the payout information you need to pass one of the parameters, if you pass both, the payout will be identified by ``order_id``)
+        Provide either ``uuid`` or ``order_id``. If both are provided, ``order_id`` takes precedence.
 
-        doc https://doc.heleket.com/methods/payouts/payout-information
+        doc https://doc.heleket.hk/methods/payouts/payout-information
 
-        :param uuid: Invoice uuid
-        :param order_id: Invoice order ID
+        Args:
+            uuid: Payout UUID.
+            order_id: Payout order ID.
 
-        :return: payout object
+        Returns:
+            Payout details.
         """
         method = GetPayoutInfo(uuid=uuid, order_id=order_id)
         return await self._request_builder.send_request(method)
@@ -265,14 +240,17 @@ class PayoutService(BaseService):
         cursor: Optional[str] = None,
     ) -> PayoutHistory:
         """
-        Getting a payout history.
+        Get payout history.
 
-        doc https://doc.heleket.com/methods/payouts/payout-history
+        doc https://doc.heleket.hk/methods/payouts/payout-history
 
-        :param date_from: Filtering by creation date, from.
-        :param date_to: Filtering by creation date, to.
+        Args:
+            date_from: Filter by creation date, from.
+            date_to: Filter by creation date, to.
+            cursor: Pagination cursor from a previous response.
 
-        :return: History object
+        Returns:
+            Payout history page.
         """
         date_format = "%Y-%m-%d %H:%M:%S"
         date_from_str = date_from.strftime(date_format) if isinstance(date_from, datetime) else date_from
@@ -283,11 +261,14 @@ class PayoutService(BaseService):
 
     async def services_info(self) -> List[Service]:
         """
-        Returns a list of available payout services.
-        Payout services store settings that are taken into account when creating a payout.
-        For example. currencies, networks, minimum and maximum limits, commissions.
+        Get available payout services.
 
-        doc https://doc.heleket.com/methods/payouts/list-of-services
+        Payout services store settings used when creating a payout: currencies, networks, limits and commissions.
+
+        doc https://doc.heleket.hk/methods/payouts/list-of-services
+
+        Returns:
+            Available payout services with limits and commissions.
         """
         method = GetServicesInfo()
         return await self._request_builder.send_request(method)

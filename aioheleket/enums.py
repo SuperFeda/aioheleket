@@ -1,15 +1,19 @@
+"""Enumerations used by the Heleket API."""
+
 from enum import Enum, IntEnum
 
 
 class StrEnum(str, Enum):
+    """Base class for string enums whose members serialize to their value."""
+
     pass
 
 
 class CryptoCurrency(StrEnum):
     """
-    Cryptocurrency codes supported by Heleket
+    Cryptocurrency codes supported by Heleket.
 
-    doc https://doc.heleket.com/other/reference
+    doc https://doc.heleket.hk/other/reference
     """
 
     VERSE = "VERSE"
@@ -36,9 +40,7 @@ class CryptoCurrency(StrEnum):
 
 
 class FiatCurrency(StrEnum):
-    """
-    Codes of some fiat currencies supported by Heleket
-    """
+    """Codes of some fiat currencies supported by Heleket."""
 
     RUB = "RUB"
     BYN = "BYN"
@@ -77,9 +79,9 @@ class FiatCurrency(StrEnum):
 
 class Network(StrEnum):
     """
-    Blockchain network codes
+    Blockchain network codes.
 
-    doc https://doc.heleket.com/ru/other/reference
+    doc https://doc.heleket.hk/other/reference
     """
 
     AVALANCHE = "AVALANCHE"
@@ -100,7 +102,9 @@ class Network(StrEnum):
 
 class CourseSource(StrEnum):
     """
-    Enum of services from which the exchange rates for invoice recalculation are taken
+    Services from which exchange rates for invoice recalculation are taken.
+
+    doc https://doc.heleket.hk/methods/payments/creating-invoice
     """
 
     EXMO = "Exmo"
@@ -111,9 +115,9 @@ class CourseSource(StrEnum):
 
 class PaymentStatus(StrEnum):
     """
-    Payment statuses
+    Payment statuses.
 
-    doc https://doc.heleket.com/ru/methods/payments/payment-statuses
+    doc https://doc.heleket.hk/methods/payments/payment-statuses
     """
 
     PROCESS = "process"
@@ -134,9 +138,9 @@ class PaymentStatus(StrEnum):
 
 class AmlLinkStatus(StrEnum):
     """
-    AML Link statuses
+    AML link statuses.
 
-    doc https://doc.heleket.com/ru/methods/payments/aml-links
+    doc https://doc.heleket.hk/methods/payments/aml-links
     """
 
     INIT = "init"
@@ -147,9 +151,9 @@ class AmlLinkStatus(StrEnum):
 
 class PayoutStatus(StrEnum):
     """
-    Payout statuses
+    Payout statuses.
 
-    doc https://doc.heleket.com/methods/payouts/payout-statuses
+    doc https://doc.heleket.hk/methods/payouts/payout-statuses
     """
 
     SYSTEM_FAIL = "system_fail"
@@ -162,9 +166,9 @@ class PayoutStatus(StrEnum):
 
 class StaticWalletStatus(StrEnum):
     """
-    Static wallet statuses
+    Static wallet statuses.
 
-    doc https://doc.heleket.com/methods/payments/testing-webhook#testing_wallet
+    doc https://doc.heleket.hk/methods/payments/testing-webhook#testing_wallet
     """
 
     BLOCKED = "blocked"
@@ -185,6 +189,14 @@ class StaticWalletStatus(StrEnum):
 
 
 class Priority(StrEnum):
+    """
+    Payout priority.
+
+    The priority affects the withdrawal fee and is only applied to the BTC, ETH, POLYGON and BSC networks.
+
+    doc https://doc.heleket.hk/methods/payouts/creating-payout
+    """
+
     RECOMMENDED = "recommended"
     ECONOMY = "economy"
     HIGH = "high"
@@ -193,7 +205,12 @@ class Priority(StrEnum):
 
 class Lifetime(IntEnum):
     """
-    Payment time to live in seconds
+    Payment time to live in seconds.
+
+    The allowed range is from 5 minutes (300 seconds) to 12 hours
+    (43200 seconds). The default is one hour.
+
+    doc https://doc.heleket.hk/methods/payments/creating-invoice
     """
 
     MINUTE_5 = 300  # min value for lifetime
@@ -222,5 +239,7 @@ class Lifetime(IntEnum):
 
 
 class Theme(StrEnum):
+    """Payment form UI theme."""
+
     DARK = "dark"
     LIGHT = "light"

@@ -1,3 +1,5 @@
+"""Configuration for the default aiohttp session."""
+
 from importlib.metadata import PackageNotFoundError, version
 from typing import Dict, Optional
 
@@ -5,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
 
 def _get_aioheleket_user_agent() -> str:
+    """Build the default ``User-Agent`` header value."""
     try:
         package_version = version("aioheleket")
     except PackageNotFoundError:
@@ -14,15 +17,17 @@ def _get_aioheleket_user_agent() -> str:
 
 class SessionConfig(BaseModel):
     """
+    Connection, timeout and header settings for ``AiohttpSession``.
+
     Attributes:
-        timeout_s (float): total request timeout
-        connector_limit (int): total TCPConnector connections
-        connector_limit_per_host (int): per-host connection limit
-        ttl_dns_cache (int): controls the Time-To-Live of DNS cache entries when making HTTP requests
-        proxy_url (str): Proxy server URL for traffic routing.
-        verify_ssl (bool): Whether to verify SSL certificates (disable only for local debugging).
-        user_agent (str): User-Agent header for all requests.
-        custom_headers (dict[str, str]): Dictionary of additional HTTP headers.
+        timeout_s: Total request timeout in seconds.
+        connector_limit: Total number of connections in the pool.
+        connector_limit_per_host: Maximum number of connections per host.
+        ttl_dns_cache: DNS cache TTL in seconds.
+        proxy_url: Proxy server URL.
+        verify_ssl: Whether to verify SSL certificates.
+        user_agent: ``User-Agent`` header for all requests.
+        custom_headers: Additional HTTP headers.
     """
 
     model_config = ConfigDict(frozen=True, extra="forbid")

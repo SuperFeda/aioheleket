@@ -1,3 +1,5 @@
+"""API methods for the payout service."""
+
 from typing import List, Optional
 
 from pydantic import Field, HttpUrl
@@ -18,6 +20,12 @@ from .types import Payout, PayoutHistory, PayoutWithdrawalAmount, Transfer
 
 
 class CreatePayout(PayoutHeleketMethod[Payout]):
+    """
+    Create a payout.
+
+    ``POST /payout``
+    """
+
     __api_method__ = "/payout"
     __http_method__ = "POST"
     __returning__ = Payout
@@ -37,6 +45,12 @@ class CreatePayout(PayoutHeleketMethod[Payout]):
 
 
 class CreatePayoutWithdrawalAmount(PayoutHeleketMethod[PayoutWithdrawalAmount]):
+    """
+    Calculate a payout amount before creating it.
+
+    ``POST /payout/calc``
+    """
+
     __api_method__ = "/payout/calc"
     __http_method__ = "POST"
     __returning__ = PayoutWithdrawalAmount
@@ -52,6 +66,8 @@ class CreatePayoutWithdrawalAmount(PayoutHeleketMethod[PayoutWithdrawalAmount]):
 
 
 class _Transfer(PayoutHeleketMethod[Transfer]):
+    """Base class for transfers between business and personal wallets."""
+
     __http_method__ = "POST"
     __returning__ = Transfer
 
@@ -60,14 +76,32 @@ class _Transfer(PayoutHeleketMethod[Transfer]):
 
 
 class TransferToPersonal(_Transfer):
+    """
+    Transfer funds from the business wallet to the personal wallet.
+
+    ``POST /transfer/to-personal``
+    """
+
     __api_method__ = "/transfer/to-personal"
 
 
 class TransferToBusiness(_Transfer):
+    """
+    Transfer funds from the personal wallet to the business wallet.
+
+    ``POST /transfer/to-business``
+    """
+
     __api_method__ = "/transfer/to-business"
 
 
 class GetPayoutHistory(PayoutHeleketMethod[PayoutHistory]):
+    """
+    Get payout history.
+
+    ``POST /payout/list``
+    """
+
     __api_method__ = "/payout/list"
     __http_method__ = "POST"
     __returning__ = PayoutHistory
@@ -82,12 +116,24 @@ class GetPayoutInfo(
     PayoutHeleketMethod[Payout],
     HeleketMethodWithOrderIdOrUuid,
 ):
+    """
+    Get payout information.
+
+    ``POST /payout/info``
+    """
+
     __api_method__ = "/payout/info"
     __http_method__ = "POST"
     __returning__ = Payout
 
 
 class GetServicesInfo(PayoutHeleketMethod[List[Service]]):
+    """
+    Get available payout services.
+
+    ``POST /payout/services``
+    """
+
     __api_method__ = "/payout/services"
     __http_method__ = "POST"
     __returning__ = List[Service]

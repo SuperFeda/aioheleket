@@ -1,3 +1,10 @@
+"""
+High-level client for the Heleket API.
+
+The client owns a single HTTP session (unless a custom session is supplied),
+builds a request builder lazily and exposes one service per Heleket entity.
+"""
+
 from types import TracebackType
 from typing import Optional, Type, TypeVar, Union
 
@@ -9,7 +16,6 @@ from aioheleket.services import (
     StaticWalletService,
 )
 from aioheleket.session import AiohttpSession, SessionConfig
-
 from aioheleket.typings.base import API_URL, BaseSession
 
 PaymentKeyServices = TypeVar("PaymentKeyServices", PaymentService, FinanceService, StaticWalletService)
@@ -18,14 +24,18 @@ PayoutKeyServices = TypeVar("PayoutKeyServices", bound=PayoutService)
 
 class HeleketClient:
     """
-    Base client for interacting with the Heleket API.
+    Client for interacting with the Heleket API.
 
-    This class provides access to specialized services, each handling a specific Heleket entity.
-    Available services include payments, payouts, static wallets, and finance (for exchange rates and balances).
+    The client provides access to specialized services, each handling a specific Heleket entity: payments, payouts,
+    static wallets and finance (balances and exchange rates).
 
-    Initialize the class with a mandatory merchant_id. Note that each service requires its corresponding API key:
-        - payment(), static_wallet_service(), finance() => payment_api_key
-        - payout() => payout_api_key
+    Each service requires its own API key:
+
+    - ``payment_service()``, ``static_wallet_service()`` and ``finance_service()`` use ``payment_api_key``;
+    - ``payout_service()`` uses ``payout_api_key``.
+
+    The HTTP session is created lazily the first time a service is requested.
+    Close it with ``close_session`` or use the client as an async context manager.
     """
 
     def __init__(
@@ -37,6 +47,21 @@ class HeleketClient:
         session_config: Optional[SessionConfig] = None,
         api_url: Optional[str] = None,
     ) -> None:
+        """
+        Initialize the client.
+
+        Args:
+            merchant_id: Merchant UUID. Required and must not be empty.
+            payment_api_key: API key used by payment, static wallet and finance services.
+            payout_api_key: API key used by the payout service.
+            session: Custom session implementation. When provided, the client does not create or close an HTTP
+                session, and ``session_config``/``api_url`` are ignored.
+            session_config: Configuration for the default ``AiohttpSession``.
+            api_url: Base API URL. Defaults to ``https://api.heleket.hk/v1``.
+
+        Raises:
+            ValueError: If ``merchant_id`` is empty.
+        """
         if not merchant_id:
             raise ValueError("Merchant ID is empty")
 
@@ -57,6 +82,7 @@ class HeleketClient:
         self._request_builder: Optional[RequestBuilder] = None
 
     async def __aenter__(self) -> "HeleketClient":
+        """Enter the async context manager and create the HTTP session."""
         self._get_session()
         return self
 
@@ -66,10 +92,15 @@ class HeleketClient:
         exc_val: Optional[BaseException],
         exc_tb: Optional[TracebackType],
     ) -> None:
+        """Leave the async context manager and close the owned HTTP session."""
         await self.close_session()
 
     def payment_service(self) -> PaymentService:
-        """Getting payment service"""
+        """Return the payment service.
+
+        Raises:
+            ValueError: If ``payment_api_key`` was not provided.
+        """
         if not self.__payment_api_key:
             raise ValueError("To get payment service, you need an payment API key.")
         if self._payment_service is None:
@@ -77,7 +108,11 @@ class HeleketClient:
         return self._payment_service
 
     def finance_service(self) -> FinanceService:
-        """Getting finance service"""
+        """Return the finance service.
+
+        Raises:
+            ValueError: If ``payment_api_key`` was not provided.
+        """
         if not self.__payment_api_key:
             raise ValueError("To get finance service, you need an payment API key.")
         if self._finance_service is None:
@@ -85,7 +120,11 @@ class HeleketClient:
         return self._finance_service
 
     def static_wallet_service(self) -> StaticWalletService:
-        """Getting static wallet service"""
+        """Return the static wallet service.
+
+        Raises:
+            ValueError: If ``payment_api_key`` was not provided.
+        """
         if not self.__payment_api_key:
             raise ValueError("To get static wallet service, you need an payment API key.")
         if self._static_wallet_service is None:
@@ -93,7 +132,11 @@ class HeleketClient:
         return self._static_wallet_service
 
     def payout_service(self) -> PayoutService:
-        """Getting payout service"""
+        """Return the payout service.
+
+        Raises:
+            ValueError: If ``payout_api_key`` was not provided.
+        """
         if not self.__payout_api_key:
             raise ValueError("To get payout service, you need an payout API key.")
         if self._payout_service is None:
@@ -101,6 +144,7 @@ class HeleketClient:
         return self._payout_service
 
     def _get_request_builder(self) -> RequestBuilder:
+        """Return the shared request builder, creating it on first use."""
         if self._request_builder is None:
             rb = RequestBuilder(
                 session=self._get_session(),
@@ -112,11 +156,13 @@ class HeleketClient:
         return self._request_builder
 
     def _get_session(self) -> BaseSession:
+        """Return the HTTP session, creating the default one on first use."""
         if self._session is None:
             self._session = AiohttpSession(config=self._config, api_url=self._api_url)
         return self._session
 
     async def close_session(self) -> None:
+        """Close the HTTP session owned by the client."""
         if self._session is not None and self._owns_session is True:
             await self._session.close()
             self._session = None

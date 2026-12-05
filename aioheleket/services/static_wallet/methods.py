@@ -1,3 +1,5 @@
+"""API methods for the static wallet service."""
+
 from typing import Optional
 
 from pydantic import UUID4, Field, HttpUrl
@@ -11,6 +13,12 @@ from .types import BlockWalletResult, RefundOnBlockedAddressResult, StaticWallet
 
 
 class CreateWallet(PaymentHeleketMethod[StaticWallet]):
+    """
+    Create a static wallet.
+
+    ``POST /wallet``
+    """
+
     __api_method__ = "/wallet"
     __http_method__ = "POST"
     __returning__ = StaticWallet
@@ -26,6 +34,12 @@ class BlockWallet(
     PaymentHeleketMethod[BlockWalletResult],
     HeleketMethodWithOrderIdOrUuid,
 ):
+    """
+    Block a static wallet.
+
+    ``POST /wallet/block-address``
+    """
+
     __api_method__ = "/wallet/block-address"
     __http_method__ = "POST"
     __returning__ = BlockWalletResult
@@ -34,6 +48,12 @@ class BlockWallet(
 
 
 class GenerateQrCode(PaymentHeleketMethod[QrCodeImage]):
+    """
+    Generate a QR code for a static wallet address.
+
+    ``POST /wallet/qr``
+    """
+
     __api_method__ = "/wallet/qr"
     __http_method__ = "POST"
     __returning__ = QrCodeImage
@@ -45,6 +65,12 @@ class RefundOnBlockedAddress(
     PaymentHeleketMethod[RefundOnBlockedAddressResult],
     HeleketMethodWithOrderIdOrUuid,
 ):
+    """
+    Refund payments received on a blocked static wallet.
+
+    ``POST /wallet/blocked-address-refund``
+    """
+
     __api_method__ = "/wallet/blocked-address-refund"
     __http_method__ = "POST"
     __returning__ = RefundOnBlockedAddressResult

@@ -1,3 +1,11 @@
+"""
+Default aiohttp-based transport for the Heleket API.
+
+The session opens a pooled ``aiohttp.ClientSession`` on first use, signs every
+request with the appropriate API key and maps HTTP/API failures to the
+exceptions in ``aioheleket.exceptions``.
+"""
+
 import asyncio
 import base64
 import hashlib
@@ -25,11 +33,24 @@ SERVER_ERROR_CODE: Final[int] = 500
 
 
 class AiohttpSession(BaseSession):
+    """
+    HTTP session backed by ``aiohttp``.
+
+    The underlying ``ClientSession`` is created lazily and reused for all requests until ``close`` is called. Instances are not safe to share between event loops.
+    """
+
     def __init__(
         self,
         api_url: Optional[str] = None,
         config: Optional[SessionConfig] = None,
     ):
+        """
+        Initialize the session.
+
+        Args:
+            api_url: Base API URL. Defaults to ``https://api.heleket.hk/v1``.
+            config: Connection, timeout and header configuration. Defaults to ``SessionConfig``.
+        """
         self._session: Optional[ClientSession] = None
         self._api_url = api_url or API_URL
         self._config = config or SessionConfig()
@@ -64,10 +85,27 @@ class AiohttpSession(BaseSession):
 
     @staticmethod
     def _format_json(data: Optional[JsonObject]) -> str:
+        """Serialize a JSON object with compact separators.
+
+        Args:
+            data: JSON object to serialize.
+
+        Returns:
+            Compact JSON string.
+        """
         return json.dumps(data, separators=(",", ":"))
 
     @staticmethod
     def _gen_sign(api_key: str, data: str) -> str:
+        """Build the MD5 signature from the base64 payload and API key.
+
+        Args:
+            api_key: API key used for signing.
+            data: Serialized request payload.
+
+        Returns:
+            Hexadecimal MD5 signature.
+        """
         encoded_data = base64.b64encode(data.encode("utf-8"))
         encoded_api_key = api_key.encode("utf-8")
         return hashlib.md5(encoded_data + encoded_api_key).hexdigest()
@@ -90,6 +128,11 @@ class AiohttpSession(BaseSession):
 
         Returns:
             An instance of the method's ``__returning__`` model.
+
+        Raises:
+            ValueError: If the API key required by the method is missing.
+            NetworkError: If the HTTP request fails.
+            HeleketAPIError: If the API returns an error or an invalid response.
         """
         api_key = payment_key if method.__api_key_type__ == "payment" else payout_key
         if not api_key:
@@ -125,6 +168,23 @@ class AiohttpSession(BaseSession):
         query: Optional[Dict[str, Any]] = None,
         proxy: Optional[str] = None,
     ) -> HeleketResponse:
+        """
+        Send the HTTP request and parse the response.
+
+        Args:
+            method: Method being executed.
+            url: Full request URL.
+            headers: Request headers, including credentials.
+            data: Serialized JSON body.
+            query: URL query parameters.
+            proxy: Proxy URL.
+
+        Returns:
+            Parsed response of the method's ``__returning__`` type.
+
+        Raises:
+            NetworkError: If the request fails before a response is received.
+        """
         try:
             session = self._get_session()
             async with session.request(
@@ -150,8 +210,7 @@ class AiohttpSession(BaseSession):
             method: The method object supplying the field values.
 
         Returns:
-            The full URL, and the field names the path consumed so the caller
-            can keep them out of the query string or body.
+            The full request URL with path placeholders replaced.
         """
         endpoint = method.__api_method__
         for key, value in method.model_dump(by_alias=False, exclude_none=True).items():
@@ -159,7 +218,7 @@ class AiohttpSession(BaseSession):
             if placeholder in endpoint:
                 endpoint = endpoint.replace(placeholder, quote(str(value), safe=""))
 
-        return f'{self._api_url.rstrip("/")}/{endpoint.lstrip("/")}'
+        return f"{self._api_url.rstrip('/')}/{endpoint.lstrip('/')}"
 
     @staticmethod
     def _build_payload(method: HeleketMethod[Any]) -> JsonObject:
@@ -173,9 +232,8 @@ class AiohttpSession(BaseSession):
             Alias-keyed values ready for a query string or JSON body.
 
         Note:
-            Serializing in JSON mode matters. A plain dump leaves ``UUID`` and
-            ``datetime`` objects in place, which yarl silently coerces -- a
-            UUID becomes its 128-bit integer -- and which ``json.dumps``
+            Serializing in JSON mode matters. A plain dump leaves ``UUID`` and ``datetime`` objects in place,
+            which yarl silently coerces -- a UUID becomes its 128-bit integer -- and which ``json.dumps``
             rejects outright.
         """
         exclude_fields = set(method.__path_fields__) | set(method.__query_fields__)
@@ -191,11 +249,11 @@ class AiohttpSession(BaseSession):
         """
         Build URL query parameters.
 
-        For POST requests, only explicitly declared query fields
-        are included.
+        Args:
+            method: Method object to serialize.
 
-        For GET requests, all fields except path fields
-        are included.
+        Returns:
+            Query parameters keyed by alias.
         """
         return method.model_dump(
             mode="json",
@@ -219,6 +277,12 @@ class AiohttpSession(BaseSession):
 
         Returns:
             An instance of the method's ``__returning__`` model.
+
+        Raises:
+            HeleketAPIError: If the response contains an API error.
+            HeleketServerError: If the response status is 5xx.
+            HeleketValidationError: If the response contains validation errors.
+            ClientDecodeError: If the body cannot be decoded or validated.
         """
         status = response.status
         api_method = method.__api_method__

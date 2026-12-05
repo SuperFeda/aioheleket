@@ -1,3 +1,5 @@
+"""API methods for the payment service."""
+
 from decimal import Decimal
 from typing import Any, List, Optional
 
@@ -28,6 +30,12 @@ from .types import (
 
 
 class CreatePayment(PaymentHeleketMethod[Payment]):
+    """
+    Create an invoice.
+
+    ``POST /payment``
+    """
+
     __api_method__ = "/payment"
     __http_method__ = "POST"
     __returning__ = Payment
@@ -60,14 +68,9 @@ class CreatePaymentRefund(
     HeleketMethodWithOrderIdOrUuid,
 ):
     """
-    Attributes:
-        address (str): The address to which the refund should be made
-        is_subtract (bool): Whether to take a commission from the merchant's balance or from the refund amount:
-            true - take the commission from merchant balance.
-            false - reduce the refundable amount by the commission amount.
-        uuid (str): Invoice uuid
-        order_id (str): Invoice order ID
-        amount (str): Refund amount
+    Refund a payment using the payout API key.
+
+    ``POST /payment/refund``
     """
 
     __api_method__ = "/payment/refund"
@@ -83,6 +86,12 @@ class GetAmlLinks(
     PaymentHeleketMethod[List[AmlLink]],
     HeleketMethodWithOrderIdOrUuid,
 ):
+    """
+    Get AML questionnaire links for an invoice.
+
+    ``POST /payment/aml-links``
+    """
+
     __api_method__ = "/payment/aml-links"
     __http_method__ = "POST"
     __returning__ = List[AmlLink]
@@ -92,12 +101,23 @@ class GetPaymentInfo(
     PaymentHeleketMethod[Payment],
     HeleketMethodWithOrderIdOrUuid,
 ):
+    """
+    Get invoice information.
+
+    ``POST /payment/info``
+    """
+
     __api_method__ = "/payment/info"
     __http_method__ = "POST"
     __returning__ = Payment
 
 
 class GenerateQrCode(PaymentHeleketMethod[QrCodeImage]):
+    """Generate a QR code for an invoice address.
+
+    ``POST /payment/qr``
+    """
+
     __api_method__ = "/payment/qr"
     __http_method__ = "POST"
     __returning__ = QrCodeImage
@@ -106,6 +126,11 @@ class GenerateQrCode(PaymentHeleketMethod[QrCodeImage]):
 
 
 class GetPaymentHistory(PaymentHeleketMethod[PaymentHistory]):
+    """Get invoice history.
+
+    ``POST /payment/list``
+    """
+
     __api_method__ = "/payment/list"
     __http_method__ = "POST"
     __returning__ = PaymentHistory
@@ -117,18 +142,36 @@ class GetPaymentHistory(PaymentHeleketMethod[PaymentHistory]):
 
 
 class GetServicesInfo(PaymentHeleketMethod[List[Service]]):
+    """
+    Get available payment services.
+
+    ``POST /payment/services``
+    """
+
     __api_method__ = "/payment/services"
     __http_method__ = "POST"
     __returning__ = List[Service]
 
 
 class GetDiscountListInfo(PaymentHeleketMethod[List[Discount]]):
+    """
+    Get configured payment discounts.
+
+    ``POST /payment/discount/list``
+    """
+
     __api_method__ = "/payment/discount/list"
     __http_method__ = "POST"
     __returning__ = List[Discount]
 
 
 class SetDiscount(PaymentHeleketMethod[Discount]):
+    """
+    Set a discount for a payment method.
+
+    ``POST /payment/discount/set``
+    """
+
     __api_method__ = "/payment/discount/set"
     __http_method__ = "POST"
     __returning__ = Discount

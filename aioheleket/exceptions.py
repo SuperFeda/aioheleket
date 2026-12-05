@@ -1,3 +1,5 @@
+"""Exceptions raised by the Heleket client."""
+
 from dataclasses import dataclass
 from typing import Optional
 
@@ -6,6 +8,17 @@ from aioheleket.typings.aliases import JsonObject
 
 @dataclass(eq=False)
 class HeleketAPIError(Exception):
+    """
+    Base exception for all Heleket API errors.
+
+    Attributes:
+        message: Human-readable error message.
+        status_code: HTTP status code, when available.
+        method: API path of the failed request.
+        json_response: Decoded response body, when available.
+        errors: Validation errors returned by the API.
+    """
+
     message: str
     status_code: Optional[int] = None
     method: Optional[str] = None
@@ -13,6 +26,7 @@ class HeleketAPIError(Exception):
     errors: Optional[JsonObject] = None
 
     def __str__(self) -> str:
+        """Return a readable representation including response details."""
         parts = [self.message]
 
         if self.status_code is not None:
@@ -29,19 +43,27 @@ class HeleketAPIError(Exception):
 
 @dataclass(eq=False)
 class HeleketServerError(HeleketAPIError):
+    """Raised when the API responds with a 5xx status code."""
+
     pass
 
 
 @dataclass(eq=False)
 class HeleketValidationError(HeleketAPIError):
+    """Raised when the API rejects request parameters."""
+
     pass
 
 
 @dataclass(eq=False)
 class ClientDecodeError(HeleketAPIError):
+    """Raised when a successful response cannot be decoded into the expected model."""
+
     pass
 
 
 @dataclass(eq=False)
 class NetworkError(HeleketAPIError):
+    """Raised when the HTTP request fails before a response is received."""
+
     pass

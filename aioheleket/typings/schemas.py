@@ -1,3 +1,5 @@
+"""Response schemas shared by several Heleket endpoints."""
+
 from __future__ import annotations
 
 from decimal import Decimal
@@ -13,15 +15,31 @@ from aioheleket.typings.fields import OrderID
 
 class QrCodeImage(AioheleketObject):
     """
+    QR code image returned by the API.
 
     Attributes:
-        image (str): Base64 encode QR-code image
+        image: Base64-encoded QR code image.
     """
 
     image: str
 
 
 class TestWebhook(AioheleketObject):
+    """
+    Payload used to trigger a test webhook.
+
+    This model is not used by the current client methods; it is kept for
+    compatibility with the webhook testing endpoint.
+
+    Attributes:
+        url_callback: URL that receives the test webhook.
+        currency: Invoice currency code.
+        network: Blockchain network code.
+        status: Status to send in the test webhook.
+        order_id: Invoice order ID.
+        uuid: Invoice UUID.
+    """
+
     url_callback: HttpUrl = Field(min_length=6, max_length=150)
     currency: CryptoCurrencyStr
     network: NetworkStr
@@ -39,8 +57,8 @@ class ServiceLimit(AioheleketObject):
     This class defines the minimum and maximum amounts that can be paid using a particular payment method or currency.
 
     Attributes:
-        min_amount (Decimal): The minimum amount available for payment.
-        max_amount (Decimal): The maximum amount available for payment.
+        min_amount: The minimum amount available for payment.
+        max_amount: The maximum amount available for payment.
     """
 
     min_amount: Decimal
@@ -51,12 +69,9 @@ class ServiceCommission(AioheleketObject):
     """
     Represents the commission structure for a payment service.
 
-    This class defines the fee structure applied to transactions, including
-    both fixed and percentage-based fees.
-
     Attributes:
-        fee_amount (Decimal): Fixed commission amount.
-        percent (Decimal): Percentage commission fee for Heleket payment.
+        fee_amount: Fixed commission amount.
+        percent: Percentage commission fee for Heleket payment.
     """
 
     fee_amount: Decimal
@@ -65,17 +80,15 @@ class ServiceCommission(AioheleketObject):
 
 class Service(AioheleketObject):
     """
-    This class contains comprehensive information about a payment method including
-    blockchain network details, currency specifications, availability status,
-    transaction limits, and commission fees.
+    Information about a payment service.
 
     Attributes:
-        network (str): Blockchain network code.
-        currency (str): Currency code.
-        contract_address (str):
-        is_available (bool): Indicates whether the payment method is available (true) or not (false).
-        limit (ServiceLimit): Payment amount limits for this service.
-        commission (ServiceCommission): Commission fees applied to transactions using this service.
+        network: Blockchain network code.
+        currency: Currency code.
+        contract_address: Token contract address, when applicable.
+        is_available: Indicates whether the payment method is available (true) or not (false).
+        limit: Payment amount limits for this service.
+        commission: Commission fees applied to transactions using this service.
     """
 
     network: str
@@ -88,14 +101,14 @@ class Service(AioheleketObject):
 
 class Pagination(AioheleketObject):
     """
-    This class contains information about the current page, navigation cursors, and pagination limits.
+    Pagination metadata.
 
     Attributes:
-        count (int): Number of items on the current page.
-        hasPages (bool): Whether there are enough items to split into multiple pages.
-        nextCursor (Optional[str]): Cursor for retrieving the next page. ``None`` if this is the last page.
-        previousCursor (Optional[str]): Cursor for retrieving the previous page. ``None`` if this is the first page.
-        perPage (int): Maximum number of items that can be returned per page.
+        count: Number of items on the current page.
+        hasPages: Whether there are enough items to split into multiple pages.
+        nextCursor: Cursor for retrieving the next page. ``None`` if this is the last page.
+        previousCursor: Cursor for retrieving the previous page. ``None`` if this is the first page.
+        perPage: Maximum number of items that can be returned per page.
     """
 
     count: int

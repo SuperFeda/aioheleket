@@ -1,3 +1,5 @@
+"""Response models for the payout service."""
+
 from __future__ import annotations
 
 from datetime import datetime
@@ -18,24 +20,24 @@ class Payout(AioheleketObject):
     transaction details, status, and conversion information if applicable.
 
     Attributes:
-        uuid (str): Unique identifier of the payout.
-        amount (Decimal): The payout amount in ``currency``.
-        currency (str): The currency code for the payout.
-        commission (Optional[Decimal]): The service commission amount.
-        merchant_amount (Optional[Decimal]): The amount deducted from the merchant's balance, including all commissions.
-        network (Network): The blockchain network code in which the payment is made.
-        address (str): The wallet address to which the payment is made.
-        txid (Optional[str]): The transaction identifier in the blockchain.
-        status (str): The status of the payout (see all available statuses).
-        is_final (bool): Whether the payout is finalized.
+        uuid: Unique identifier of the payout.
+        amount: The payout amount in ``currency``.
+        currency: The currency code for the payout.
+        commission: The service commission amount.
+        merchant_amount: The amount deducted from the merchant's balance, including all commissions.
+        network: The blockchain network code in which the payment is made.
+        address: The wallet address to which the payment is made.
+        txid: The transaction identifier in the blockchain.
+        status: The status of the payout (see all available statuses).
+        is_final: Whether the payout is finalized.
             The payout process is considered finalized once it has been successfully paid
             or if it has failed. In case of a failed payout, the funds will be returned
             to the merchant's balance, requiring a restart of the payout process.
-        balance (Decimal): The remaining funds on the merchant's balance.
-        payer_currency (str): The cryptocurrency code in which the payout is actually made.
+        balance: The remaining funds on the merchant's balance.
+        payer_currency: The cryptocurrency code in which the payout is actually made.
             The payout currency will be sent to the payout address.
-        payer_amount (Decimal): The payout amount in the payer's currency.
-        convert (Optional[PayoutConvert]): Conversion information.
+        payer_amount: The payout amount in the payer's currency.
+        convert: Conversion information.
             Conversion is performed from ``from_currency`` to ``to_currency``.
             This field will not exist (None) if ``from_currency`` was not provided,
             or if it matches ``to_currency``.
@@ -65,11 +67,11 @@ class PayoutConvert(AioheleketObject):
     It is only present when the payout involves converting from one currency to another.
 
     Attributes:
-        to_currency (str): The target currency code to which the payment is converted.
-        from_currency (str): The source currency code from which the payment is converted.
-        from_amount (Decimal): The amount in ``from_currency`` that was deducted from the balance, after deducting all commissions.
-        commission (Decimal): The conversion commission amount.
-        rate (str): The conversion rate applied.
+        to_currency: The target currency code to which the payment is converted.
+        from_currency: The source currency code from which the payment is converted.
+        from_amount: The amount in ``from_currency`` that was deducted from the balance, after deducting all commissions.
+        commission: The conversion commission amount.
+        rate: The conversion rate applied.
     """
 
     to_currency: str
@@ -81,10 +83,12 @@ class PayoutConvert(AioheleketObject):
 
 class PayoutWithdrawalAmount(AioheleketObject):
     """
+    Calculated payout amounts.
+
     Attributes:
-        commission (Decimal): Heleket commission amount
-        merchant_amount (Decimal): The amount to be removed from the merchant's balance
-        payout_amount (Decimal): The amount that was sent to the address.
+        commission: Heleket commission amount.
+        merchant_amount: The amount to be removed from the merchant's balance.
+        payout_amount: The amount that was sent to the address.
     """
 
     commission: Decimal
@@ -93,6 +97,25 @@ class PayoutWithdrawalAmount(AioheleketObject):
 
 
 class PayoutDataInHistory(AioheleketObject):
+    """
+    Payout entry returned by the payout history endpoint.
+
+    Attributes:
+        uuid: Unique identifier of the payout.
+        amount: Payout amount in ``currency``.
+        currency: Currency code for the payout.
+        network: Blockchain network code.
+        address: Wallet address to which the payout was made.
+        txid: Transaction hash in the blockchain.
+        status: Payout status.
+        payment_status: Payment status, when available.
+        order_id: Order identifier in the merchant's system.
+        is_final: Whether the payout is finalized.
+        balance: Remaining merchant balance.
+        created_at: Payout creation date.
+        updated_at: Last payout update date.
+    """
+
     uuid: str
     amount: Decimal
     currency: str
@@ -110,10 +133,12 @@ class PayoutDataInHistory(AioheleketObject):
 
 class PayoutHistory(AioheleketObject):
     """
+    Payout history page.
+
     Attributes:
-        merchant_uuid (str): UUID of merchant.
-        items (List[PayoutDataInHistory]): List of operations.
-        paginate (Pagination): Pagination object containing information about the number of
+        merchant_uuid: UUID of merchant.
+        items: List of operations.
+        paginate: Pagination object containing information about the number of
             elements on the current page and cursors to the previous and next pages.
     """
 
@@ -130,10 +155,10 @@ class Transfer(AioheleketObject):
     and resulting balances for both personal and business wallets.
 
     Attributes:
-        user_wallet_transaction_uuid (str): Unique identifier of the transaction in the personal wallet.
-        user_wallet_balance (Decimal): Balance of the personal wallet after the transfer.
-        merchant_transaction_uuid (str): Unique identifier of the transaction in the business wallet.
-        merchant_balance (Decimal): Balance of the business wallet after the transfer.
+        user_wallet_transaction_uuid: Unique identifier of the transaction in the personal wallet.
+        user_wallet_balance: Balance of the personal wallet after the transfer.
+        merchant_transaction_uuid: Unique identifier of the transaction in the business wallet.
+        merchant_balance: Balance of the business wallet after the transfer.
     """
 
     user_wallet_transaction_uuid: str
