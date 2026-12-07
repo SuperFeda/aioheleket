@@ -20,6 +20,7 @@ All returned objects are immutable Pydantic models. Close the HTTP session with 
 use the client as an async context manager.
 """
 
+from .__meta__ import __version__
 from .client import HeleketClient
 from .enums import (
     AmlLinkStatus,
@@ -52,4 +53,5 @@ __all__ = [
     "Priority",
     "Lifetime",
     "Theme",
+    "__version__",
 ]
