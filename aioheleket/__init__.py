@@ -34,9 +34,13 @@ from .enums import (
     StaticWalletStatus,
     Theme,
 )
+from .session.aiohttp_session import AiohttpSession
+from .session.session_config import SessionConfig
 
 __all__ = [
     "HeleketClient",
+    "SessionConfig",
+    "AiohttpSession",
     "CryptoCurrency",
     "FiatCurrency",
     "Network",
