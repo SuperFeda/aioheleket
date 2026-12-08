@@ -7,9 +7,18 @@ from aioheleket.typings.aliases import JsonObject
 
 
 @dataclass(eq=False)
-class HeleketAPIError(Exception):
+class HeleketError(Exception):
     """
-    Base exception for all Heleket API errors.
+    Base exception for all Heleket errors.
+    """
+
+    pass
+
+
+@dataclass(eq=False)
+class HeleketAPIError(HeleketError):
+    """
+    Base exception for Heleket API errors.
 
     Attributes:
         message: Human-readable error message.
