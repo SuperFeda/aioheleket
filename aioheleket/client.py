@@ -6,7 +6,7 @@ builds a request builder lazily and exposes one service per Heleket entity.
 """
 
 from types import TracebackType
-from typing import Optional, Type, TypeVar, Union
+from typing import Mapping, Optional, Type, TypeVar, Union
 
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.services import (
@@ -17,6 +17,7 @@ from aioheleket.services import (
 )
 from aioheleket.session import AiohttpSession, SessionConfig
 from aioheleket.typings.base import API_URL, BaseSession
+from aioheleket.webhooks.verifier import WebhookVerifier
 
 PaymentKeyServices = TypeVar("PaymentKeyServices", PaymentService, FinanceService, StaticWalletService)
 PayoutKeyServices = TypeVar("PayoutKeyServices", bound=PayoutService)
@@ -94,6 +95,10 @@ class HeleketClient:
     ) -> None:
         """Leave the async context manager and close the owned HTTP session."""
         await self.close_session()
+
+    def webhook_verifier(self, webhook_keys: Optional[Mapping[str, str]] = None) -> WebhookVerifier:
+        """Create a verifier for incoming Heleket webhook requests."""
+        return WebhookVerifier(payment_api_key=self.__payment_api_key, webhook_keys=webhook_keys)
 
     def payment_service(self) -> PaymentService:
         """Return the payment service.

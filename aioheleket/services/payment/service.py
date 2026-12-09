@@ -5,12 +5,14 @@ from decimal import Decimal
 from typing import Any, Dict, List, Optional, Union
 from uuid import UUID
 
+from aioheleket.enums import PaymentStatus
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.typings.aliases import (
     CourseSourceStr,
     CryptoCurrencyStr,
     Currency,
     NetworkStr,
+    PaymentStatusStr,
     ThemeStr,
 )
 from aioheleket.typings.schemas import QrCodeImage, Service
@@ -25,7 +27,9 @@ from .methods import (
     GetPaymentHistory,
     GetPaymentInfo,
     GetServicesInfo,
+    ResendWebhook,
     SetDiscount,
+    TestWebhook,
 )
 from .types import AmlLink, Discount, Payment, PaymentHistory
 
@@ -41,73 +45,62 @@ class PaymentService(BaseService):
     def __init__(self, request_builder: RequestBuilder):
         super().__init__(request_builder=request_builder)
 
-    # async def test_webhook(
-    #     self,
-    #     url_callback: str,
-    #     currency: CryptoCurrencyStr,
-    #     network: NetworkStr,
-    #     status: PaymentStatusStr = PaymentStatus.PAID,
-    #     uuid: Optional[str] = None,
-    #     order_id: Optional[str] = None,
-    # ) -> List[Any]:
-    #     """Test webhooks for payments.
+    async def test_webhook(
+        self,
+        url_callback: str,
+        currency: CryptoCurrencyStr,
+        network: NetworkStr,
+        status: PaymentStatusStr = PaymentStatus.PAID,
+        uuid: Optional[str] = None,
+        order_id: Optional[str] = None,
+    ) -> List[Any]:
+        """Test webhooks for payments.
 
-    #     Use this method to verify that you receive webhooks and can validate
-    #     their signature.
+        Use this method to verify that you receive webhooks and can validate
+        their signature.
 
-    #     doc https://doc.heleket.hk/methods/payments/testing-webhook#testing_payment
+        doc https://doc.heleket.hk/methods/payments/testing-webhook#testing_payment
 
-    #     Args:
-    #         url_callback: URL to which webhooks with payment status are sent.
-    #         currency: Invoice cryptocurrency code.
-    #         network: Invoice network code.
-    #         status: Payment status.
-    #         uuid: Invoice UUID.
-    #         order_id: Invoice order ID.
+        Args:
+            url_callback: URL to which webhooks with payment status are sent.
+            currency: Invoice cryptocurrency code.
+            network: Invoice network code.
+            status: Payment status.
+            uuid: Invoice UUID.
+            order_id: Invoice order ID.
 
-    #     Returns:
-    #         Empty list on successful processing.
-    #     """
-    #     return await self._create_test_webhook(
-    #         "/test-webhook/payment",
-    #         url_callback=url_callback,
-    #         currency=currency,
-    #         network=network,
-    #         status=status,
-    #         uuid=uuid,
-    #         order_id=order_id,
-    #     )
-    #
-    # async def resend_webhook(
-    #     self,
-    #     uuid: Union[str, None] = None,
-    #     order_id: Union[str, None] = None,
-    # ) -> List[Any]:
-    #     """Resend the webhook for an invoice.
+        Returns:
+            Empty list on successful processing.
+        """
+        method = TestWebhook(
+            url_callback=url_callback,
+            currency=currency,
+            network=network,
+            status=status,
+            uuid=uuid,
+            order_id=order_id,
+        )
+        return await self._request_builder.send_request(method)
 
-    #     Only finalized invoices can be resent: ``wrong_amount``, ``paid`` or
-    #     ``paid_over``. The invoice must have ``url_callback`` set at creation.
+    async def resend_webhook(self, uuid: Union[str, None] = None, order_id: Union[str, None] = None) -> List[Any]:
+        """Resend the webhook for an invoice.
 
-    #     Provide either ``uuid`` or ``order_id``. If both are provided, ``order_id``
-    #     takes precedence.
+        Only finalized invoices can be resent: ``wrong_amount``, ``paid`` or
+        ``paid_over``. The invoice must have ``url_callback`` set at creation.
 
-    #     doc https://doc.heleket.hk/methods/payments/resend-webhook
+        Provide either ``uuid`` or ``order_id``. If both are provided, ``order_id`` takes precedence.
 
-    #     Args:
-    #         uuid: Invoice UUID.
-    #         order_id: Invoice order ID.
+        doc https://doc.heleket.hk/methods/payments/resend-webhook
 
-    #     Returns:
-    #         Empty list on successful processing.
-    #     """
-    #     if uuid is None and order_id is None:
-    #         raise ValueError("Required parameter not passed: uuid or order_id")
-    #
-    #     request_data = {"uuid": uuid, "order_id": order_id}
-    #     result = await self._get_list_result_data(
-    #         "POST", "/payment/resend", request_data
-    #     )
-    #     return result
+        Args:
+            uuid: Invoice UUID.
+            order_id: Invoice order ID.
+
+        Returns:
+            Empty list on successful processing.
+        """
+        method = ResendWebhook(uuid=uuid, order_id=order_id)
+        return await self._request_builder.send_request(method)
 
     async def create_invoice(
         self,

@@ -3,14 +3,9 @@
 from __future__ import annotations
 
 from decimal import Decimal
-from typing import Optional, Union
+from typing import Optional
 
-from pydantic import UUID4, Field, HttpUrl
-
-from aioheleket.enums import PaymentStatus, PayoutStatus, StaticWalletStatus
-from aioheleket.typings.aliases import CryptoCurrencyStr, NetworkStr
 from aioheleket.typings.base import AioheleketObject
-from aioheleket.typings.fields import OrderID
 
 
 class QrCodeImage(AioheleketObject):
@@ -22,32 +17,6 @@ class QrCodeImage(AioheleketObject):
     """
 
     image: str
-
-
-class TestWebhook(AioheleketObject):
-    """
-    Payload used to trigger a test webhook.
-
-    This model is not used by the current client methods; it is kept for
-    compatibility with the webhook testing endpoint.
-
-    Attributes:
-        url_callback: URL that receives the test webhook.
-        currency: Invoice currency code.
-        network: Blockchain network code.
-        status: Status to send in the test webhook.
-        order_id: Invoice order ID.
-        uuid: Invoice UUID.
-    """
-
-    url_callback: HttpUrl = Field(min_length=6, max_length=150)
-    currency: CryptoCurrencyStr
-    network: NetworkStr
-    status: Union[str, PaymentStatus, PayoutStatus, StaticWalletStatus] = Field(
-        PaymentStatus.PAID, validate_default=True
-    )
-    order_id: Optional[OrderID] = None
-    uuid: Optional[UUID4] = None
 
 
 class ServiceLimit(AioheleketObject):

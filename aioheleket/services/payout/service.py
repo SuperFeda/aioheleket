@@ -1,16 +1,17 @@
 """Payout endpoints: withdrawals, transfers, history and services."""
 
 from datetime import datetime
-from typing import List, Optional, Union
+from typing import Any, List, Optional, Union
 from uuid import UUID
 
-from aioheleket.enums import Priority
+from aioheleket.enums import PayoutStatus, Priority
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.typings.aliases import (
     CourseSourceStr,
     CryptoCurrencyStr,
     Currency,
     NetworkStr,
+    PayoutStatusStr,
     PriorityStr,
 )
 from aioheleket.typings.schemas import Service
@@ -22,6 +23,7 @@ from .methods import (
     GetPayoutHistory,
     GetPayoutInfo,
     GetServicesInfo,
+    TestWebhook,
     TransferToBusiness,
     TransferToPersonal,
 )
@@ -43,42 +45,41 @@ class PayoutService(BaseService):
     def __init__(self, request_builder: RequestBuilder):
         super().__init__(request_builder=request_builder)
 
-    # async def test_webhook(
-    #     self,
-    #     url_callback: str,
-    #     currency: CryptoCurrencyStr,
-    #     network: NetworkStr,
-    #     status: PayoutStatusStr = PayoutStatus.PAID,
-    #     uuid: Optional[str] = None,
-    #     order_id: Optional[str] = None,
-    # ) -> List[Any]:
-    #     """Test webhooks for payouts.
+    async def test_webhook(
+        self,
+        url_callback: str,
+        currency: CryptoCurrencyStr,
+        network: NetworkStr,
+        status: PayoutStatusStr = PayoutStatus.PAID,
+        uuid: Optional[str] = None,
+        order_id: Optional[str] = None,
+    ) -> List[Any]:
+        """Test webhooks for payouts.
 
-    #     Use this method to verify that you receive webhooks and can validate
-    #     their signature.
+        Use this method to verify that you receive webhooks and can validate their signature.
 
-    #     doc https://doc.heleket.hk/methods/payments/testing-webhook#testing_payout
+        doc https://doc.heleket.hk/methods/payments/testing-webhook#testing_payout
 
-    #     Args:
-    #         url_callback: URL to which webhooks with payment status are sent.
-    #         currency: Invoice cryptocurrency code.
-    #         network: Invoice network code.
-    #         status: Payout status.
-    #         uuid: Invoice UUID.
-    #         order_id: Invoice order ID.
+        Args:
+            url_callback: URL to which webhooks with payment status are sent.
+            currency: Invoice cryptocurrency code.
+            network: Invoice network code.
+            status: Payout status.
+            uuid: Invoice UUID.
+            order_id: Invoice order ID.
 
-    #     Returns:
-    #         Empty list on successful processing.
-    #     """
-    #     return await self._create_test_webhook(
-    #         "/test-webhook/payout",
-    #         url_callback=url_callback,
-    #         currency=currency,
-    #         network=network,
-    #         status=status,
-    #         uuid=uuid,
-    #         order_id=order_id,
-    #     )
+        Returns:
+            Empty list on successful processing.
+        """
+        method = TestWebhook(
+            url_callback=url_callback,
+            currency=currency,
+            network=network,
+            status=status,
+            uuid=uuid,
+            order_id=order_id,
+        )
+        return await self._request_builder.send_request(method)
 
     async def create_invoice(
         self,

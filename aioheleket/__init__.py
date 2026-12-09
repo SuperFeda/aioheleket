@@ -37,11 +37,13 @@ from .enums import (
 )
 from .session.aiohttp_session import AiohttpSession
 from .session.session_config import SessionConfig
+from .webhooks import WebhookVerifier
 
 __all__ = [
     "HeleketClient",
     "SessionConfig",
     "AiohttpSession",
+    "WebhookVerifier",
     "CryptoCurrency",
     "FiatCurrency",
     "Network",

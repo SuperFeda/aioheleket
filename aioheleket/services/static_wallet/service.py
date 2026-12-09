@@ -1,12 +1,14 @@
 """Static wallet endpoints: creation, blocking and refunds."""
 
-from typing import Optional, Union
+from typing import Any, List, Optional, Union
 from uuid import UUID
 
+from aioheleket.enums import StaticWalletStatus
 from aioheleket.request_builder import RequestBuilder
 from aioheleket.typings.aliases import (
     CryptoCurrencyStr,
     NetworkStr,
+    StaticWalletStatusStr,
 )
 from aioheleket.typings.schemas import QrCodeImage
 
@@ -16,6 +18,7 @@ from .methods import (
     CreateWallet,
     GenerateQrCode,
     RefundOnBlockedAddress,
+    TestWebhook,
 )
 from .types import (
     BlockWalletResult,
@@ -34,42 +37,42 @@ class StaticWalletService(BaseService):
     def __init__(self, request_builder: RequestBuilder):
         super().__init__(request_builder=request_builder)
 
-    # async def test_webhook(
-    #     self,
-    #     url_callback: str,
-    #     currency: CryptoCurrencyStr,
-    #     network: NetworkStr,
-    #     status: StaticWalletStatusStr = StaticWalletStatus.PAID,
-    #     uuid: Optional[str] = None,
-    #     order_id: Optional[str] = None,
-    # ) -> List[Any]:
-    #     """Test webhooks for static wallets.
+    async def test_webhook(
+        self,
+        url_callback: str,
+        currency: CryptoCurrencyStr,
+        network: NetworkStr,
+        status: StaticWalletStatusStr = StaticWalletStatus.PAID,
+        uuid: Optional[str] = None,
+        order_id: Optional[str] = None,
+    ) -> List[Any]:
+        """
+        Test webhooks for static wallets.
 
-    #     Use this method to verify that you receive webhooks and can validate
-    #     their signature.
+        Use this method to verify that you receive webhooks and can validate their signature.
 
-    #     doc https://doc.heleket.hk/methods/payments/testing-webhook#testing_wallet
+        doc https://doc.heleket.hk/methods/payments/testing-webhook#testing_wallet
 
-    #     Args:
-    #         url_callback: URL to which webhooks with payment status are sent.
-    #         currency: Invoice cryptocurrency code.
-    #         network: Invoice network code.
-    #         status: Static wallet status.
-    #         uuid: Invoice UUID.
-    #         order_id: Invoice order ID.
+        Args:
+            url_callback: URL to which webhooks with payment status are sent.
+            currency: Invoice cryptocurrency code.
+            network: Invoice network code.
+            status: Static wallet status.
+            uuid: Invoice UUID.
+            order_id: Invoice order ID.
 
-    #     Returns:
-    #         Empty list on successful processing.
-    #     """
-    #     return await self._create_test_webhook(
-    #         "/test-webhook/wallet",
-    #         url_callback=url_callback,
-    #         currency=currency,
-    #         network=network,
-    #         status=status,
-    #         uuid=uuid,
-    #         order_id=order_id,
-    #     )
+        Returns:
+            Empty list on successful processing.
+        """
+        method = TestWebhook(
+            url_callback=url_callback,
+            currency=currency,
+            network=network,
+            status=status,
+            uuid=uuid,
+            order_id=order_id,
+        )
+        return await self._request_builder.send_request(method)
 
     async def create_wallet(
         self,

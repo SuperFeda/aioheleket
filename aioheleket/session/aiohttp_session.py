@@ -7,8 +7,6 @@ exceptions in ``aioheleket.exceptions``.
 """
 
 import asyncio
-import base64
-import hashlib
 import json
 from typing import Any, Dict, Final, Optional, Union, cast
 from urllib.parse import quote
@@ -23,6 +21,7 @@ from aioheleket.exceptions import (
     HeleketValidationError,
     NetworkError,
 )
+from aioheleket.signature import create_signature
 from aioheleket.typings.aliases import JsonObject
 from aioheleket.typings.base import API_URL, BaseSession, HeleketMethod, HeleketResponse
 
@@ -83,33 +82,6 @@ class AiohttpSession(BaseSession):
             )
         return self._session
 
-    @staticmethod
-    def _format_json(data: Optional[JsonObject]) -> str:
-        """Serialize a JSON object with compact separators.
-
-        Args:
-            data: JSON object to serialize.
-
-        Returns:
-            Compact JSON string.
-        """
-        return json.dumps(data, separators=(",", ":"))
-
-    @staticmethod
-    def _gen_sign(api_key: str, data: str) -> str:
-        """Build the MD5 signature from the base64 payload and API key.
-
-        Args:
-            api_key: API key used for signing.
-            data: Serialized request payload.
-
-        Returns:
-            Hexadecimal MD5 signature.
-        """
-        encoded_data = base64.b64encode(data.encode("utf-8"))
-        encoded_api_key = api_key.encode("utf-8")
-        return hashlib.md5(encoded_data + encoded_api_key).hexdigest()
-
     async def send_request(
         self,
         merchant_id: str,
@@ -141,11 +113,11 @@ class AiohttpSession(BaseSession):
         url = self._build_url(method)
         payload = self._build_payload(method)
         query = self._build_query(method) or None
-        formatted_payload = self._format_json(payload) if payload else ""
+        formatted_payload = json.dumps(payload, separators=(",", ":")) if payload else ""
 
         headers = {
             "merchant": merchant_id,
-            "sign": self._gen_sign(api_key=api_key, data=formatted_payload),
+            "sign": create_signature(api_key=api_key, body=formatted_payload),
         }
 
         proxy = str(self._config.proxy_url) if self._config.proxy_url is not None else None

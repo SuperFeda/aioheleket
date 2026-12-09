@@ -12,7 +12,10 @@ class HeleketError(Exception):
     Base exception for all Heleket errors.
     """
 
-    pass
+    message: str
+
+    def __str__(self):
+        return self.message
 
 
 @dataclass(eq=False)
@@ -28,7 +31,6 @@ class HeleketAPIError(HeleketError):
         errors: Validation errors returned by the API.
     """
 
-    message: str
     status_code: Optional[int] = None
     method: Optional[str] = None
     json_response: Optional[JsonObject] = None
@@ -50,29 +52,47 @@ class HeleketAPIError(HeleketError):
         return "; ".join(parts)
 
 
-@dataclass(eq=False)
 class HeleketServerError(HeleketAPIError):
     """Raised when the API responds with a 5xx status code."""
 
-    pass
 
-
-@dataclass(eq=False)
 class HeleketValidationError(HeleketAPIError):
     """Raised when the API rejects request parameters."""
 
-    pass
 
-
-@dataclass(eq=False)
 class ClientDecodeError(HeleketAPIError):
     """Raised when a successful response cannot be decoded into the expected model."""
 
-    pass
 
-
-@dataclass(eq=False)
 class NetworkError(HeleketAPIError):
     """Raised when the HTTP request fails before a response is received."""
 
-    pass
+
+class WebhookError(HeleketError):
+    """Base exception for all webhook-related errors."""
+
+
+class WebhookPayloadError(WebhookError):
+    """Raised when the webhook payload is invalid."""
+
+
+class WebhookSignatureError(WebhookError):
+    """Raised when the webhook signature is missing or invalid."""
+
+
+class WebhookConfigurationError(WebhookError):
+    """Raised when the API key for a webhook type is not configured."""
+
+
+__all__ = [
+    "HeleketError",
+    "HeleketAPIError",
+    "HeleketServerError",
+    "HeleketValidationError",
+    "ClientDecodeError",
+    "NetworkError",
+    "WebhookError",
+    "WebhookPayloadError",
+    "WebhookConfigurationError",
+    "WebhookSignatureError",
+]

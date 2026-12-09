@@ -1,10 +1,11 @@
 """API methods for the static wallet service."""
 
-from typing import Optional
+from typing import Any, List, Optional
 
 from pydantic import UUID4, Field, HttpUrl
 
-from aioheleket.typings.aliases import CryptoCurrencyStr, NetworkStr
+from aioheleket.enums import StaticWalletStatus
+from aioheleket.typings.aliases import CryptoCurrencyStr, NetworkStr, StaticWalletStatusStr
 from aioheleket.typings.base import HeleketMethodWithOrderIdOrUuid, PaymentHeleketMethod
 from aioheleket.typings.fields import OrderID
 from aioheleket.typings.schemas import QrCodeImage
@@ -76,3 +77,17 @@ class RefundOnBlockedAddress(
     __returning__ = RefundOnBlockedAddressResult
 
     address: str = Field(pattern=r"^[a-zA-Z0-9_-]+$")
+
+
+class TestWebhook(
+    PaymentHeleketMethod[List[Any]],
+    HeleketMethodWithOrderIdOrUuid,
+):
+    __api_method__ = "/test-webhook/wallet"
+    __http_method__ = "POST"
+    __returning__ = List[Any]
+
+    url_callback: HttpUrl
+    currency: CryptoCurrencyStr
+    network: NetworkStr
+    status: StaticWalletStatusStr = Field(default=StaticWalletStatus.PAID, validate_default=True)

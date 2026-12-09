@@ -3,13 +3,15 @@
 from decimal import Decimal
 from typing import Any, List, Optional
 
-from pydantic import UUID4, EmailStr, HttpUrl
+from pydantic import UUID4, EmailStr, Field, HttpUrl
 
+from aioheleket.enums import PaymentStatus
 from aioheleket.typings.aliases import (
     CourseSourceStr,
     CryptoCurrencyStr,
     Currency,
     NetworkStr,
+    PaymentStatusStr,
     ThemeStr,
 )
 from aioheleket.typings.base import (
@@ -179,3 +181,25 @@ class SetDiscount(PaymentHeleketMethod[Discount]):
     network: NetworkStr
     currency: CryptoCurrencyStr
     discount_percent: int = 0
+
+
+class TestWebhook(PaymentHeleketMethod[List[Any]]):
+    __api_method__ = "/test-webhook/payment"
+    __http_method__ = "POST"
+    __returning__ = List[Any]
+
+    order_id: Optional[OrderID] = None
+    uuid: Optional[UUID4] = None
+    url_callback: HttpUrl
+    currency: CryptoCurrencyStr
+    network: NetworkStr
+    status: PaymentStatusStr = Field(default=PaymentStatus.PAID, validate_default=True)
+
+
+class ResendWebhook(PaymentHeleketMethod[List[Any]]):
+    __api_method__ = "/payment/resend"
+    __http_method__ = "POST"
+    __returning__ = List[Any]
+
+    order_id: Optional[OrderID] = None
+    uuid: Optional[UUID4] = None

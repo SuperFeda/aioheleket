@@ -1,18 +1,23 @@
 """API methods for the payout service."""
 
-from typing import List, Optional
+from typing import Any, List, Optional
 
-from pydantic import Field, HttpUrl
+from pydantic import UUID4, Field, HttpUrl
 
-from aioheleket.enums import Priority
+from aioheleket.enums import PayoutStatus, Priority
 from aioheleket.typings.aliases import (
     CourseSourceStr,
     CryptoCurrencyStr,
     Currency,
     NetworkStr,
+    PayoutStatusStr,
     PriorityStr,
 )
-from aioheleket.typings.base import HeleketMethodWithOrderIdOrUuid, PayoutHeleketMethod
+from aioheleket.typings.base import (
+    HeleketMethodWithOrderIdOrUuid,
+    PaymentHeleketMethod,
+    PayoutHeleketMethod,
+)
 from aioheleket.typings.fields import Amount, OrderID
 from aioheleket.typings.schemas import Service
 
@@ -137,3 +142,16 @@ class GetServicesInfo(PayoutHeleketMethod[List[Service]]):
     __api_method__ = "/payout/services"
     __http_method__ = "POST"
     __returning__ = List[Service]
+
+
+class TestWebhook(PaymentHeleketMethod[List[Any]]):
+    __api_method__ = "/test-webhook/payout"
+    __http_method__ = "POST"
+    __returning__ = List[Any]
+
+    order_id: Optional[OrderID] = None
+    uuid: Optional[UUID4] = None
+    url_callback: HttpUrl
+    currency: CryptoCurrencyStr
+    network: NetworkStr
+    status: PayoutStatusStr = Field(default=PayoutStatus.PAID, validate_default=True)
