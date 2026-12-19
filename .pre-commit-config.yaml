@@ -10,6 +10,7 @@ repos:
       - id: mixed-line-ending
       - id: detect-private-key
       - id: check-yaml
+        exclude: ^mkdocs\.yml$
       - id: check-toml
       - id: check-json
 
@@ -17,6 +18,6 @@ repos:
     rev: v0.16.0
     hooks:
       - id: ruff-check
-        files: &python_files '^(aioheleket)/.*\.py$'
+        files: &python_files '^(aioheleket|tests)/.*\.py$'
       - id: ruff-format
         files: *python_files
