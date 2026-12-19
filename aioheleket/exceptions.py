@@ -14,7 +14,7 @@ class HeleketError(Exception):
 
     message: str
 
-    def __str__(self):
+    def __str__(self) -> str:
         return self.message
 
 
@@ -60,6 +60,10 @@ class HeleketValidationError(HeleketAPIError):
     """Raised when the API rejects request parameters."""
 
 
+class InvalidCredentialsError(HeleketAPIError):
+    """Raised when the API rejects the merchant ID or API key (HTTP 401)."""
+
+
 class ClientDecodeError(HeleketAPIError):
     """Raised when a successful response cannot be decoded into the expected model."""
 
@@ -89,6 +93,7 @@ __all__ = [
     "HeleketAPIError",
     "HeleketServerError",
     "HeleketValidationError",
+    "InvalidCredentialsError",
     "ClientDecodeError",
     "NetworkError",
     "WebhookError",

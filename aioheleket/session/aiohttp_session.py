@@ -19,6 +19,7 @@ from aioheleket.exceptions import (
     HeleketAPIError,
     HeleketServerError,
     HeleketValidationError,
+    InvalidCredentialsError,
     NetworkError,
 )
 from aioheleket.signature import create_signature
@@ -29,6 +30,7 @@ from .session_config import SessionConfig
 
 CLIENT_ERROR_CODE: Final[int] = 400
 SERVER_ERROR_CODE: Final[int] = 500
+UNAUTHORIZED_CODE: Final[int] = 401
 
 
 class AiohttpSession(BaseSession):
@@ -103,8 +105,12 @@ class AiohttpSession(BaseSession):
 
         Raises:
             ValueError: If the API key required by the method is missing.
-            NetworkError: If the HTTP request fails.
-            HeleketAPIError: If the API returns an error or an invalid response.
+            NetworkError: If the HTTP request fails before a response is received.
+            InvalidCredentialsError: If the API rejects the credentials (HTTP 401).
+            HeleketServerError: If the API responds with a 5xx status code.
+            HeleketValidationError: If the API rejects request parameters.
+            HeleketAPIError: If the API returns another error or an invalid response.
+            ClientDecodeError: If the response cannot be decoded or parsed.
         """
         api_key = payment_key if method.__api_key_type__ == "payment" else payout_key
         if not api_key:
@@ -255,6 +261,7 @@ class AiohttpSession(BaseSession):
             HeleketServerError: If the response status is 5xx.
             HeleketValidationError: If the response contains validation errors.
             ClientDecodeError: If the body cannot be decoded or validated.
+            InvalidCredentialsError: If the response status is HTTP 401.
         """
         status = response.status
         api_method = method.__api_method__
@@ -274,6 +281,32 @@ class AiohttpSession(BaseSession):
                 method=api_method,
             ) from decode_exc
 
+        if not isinstance(body, dict):
+            message = f"Failed to get JSON data. Response = {body}"
+            if status >= SERVER_ERROR_CODE:
+                raise HeleketServerError(
+                    message=message,
+                    status_code=status,
+                    method=api_method,
+                )
+            if status == UNAUTHORIZED_CODE:
+                raise InvalidCredentialsError(
+                    message=message,
+                    status_code=status,
+                    method=api_method,
+                )
+            if status >= CLIENT_ERROR_CODE:
+                raise HeleketAPIError(
+                    message=message,
+                    status_code=status,
+                    method=api_method,
+                )
+            raise ClientDecodeError(
+                message=message,
+                status_code=status,
+                method=api_method,
+            )
+
         errors = body.get("errors", None)
         has_errors = isinstance(errors, dict)
 
@@ -284,6 +317,14 @@ class AiohttpSession(BaseSession):
                 status_code=status,
                 method=api_method,
                 errors=errors if has_errors else None,
+            )
+
+        if status == UNAUTHORIZED_CODE:
+            raise InvalidCredentialsError(
+                message=body.get("message", "Invalid credentials"),
+                method=api_method,
+                status_code=status,
+                json_response=body,
             )
 
         if status >= CLIENT_ERROR_CODE or body.get("state") != 0:
@@ -307,7 +348,7 @@ class AiohttpSession(BaseSession):
         has_result_in_body = "result" in body
         if not has_result_in_body:
             raise HeleketAPIError(
-                "Failed to get result",
+                message="Failed to get result",
                 status_code=status,
                 json_response=body,
                 method=api_method,
