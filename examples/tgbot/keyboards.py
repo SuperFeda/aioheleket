@@ -6,7 +6,7 @@ from aiogram.utils.keyboard import (
     InlineKeyboardBuilder
 )
 
-from handlers.products import products
+from products import products
 
 
 see_products_kb = InlineKeyboardMarkup(inline_keyboard=[[
@@ -30,4 +30,3 @@ async def payment_kb(url: str, order_id: str) -> InlineKeyboardMarkup:
     kb.button(text="back", callback_data="products")
 
     return kb.adjust(1).as_markup()
-

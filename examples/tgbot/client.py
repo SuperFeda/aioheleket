@@ -4,9 +4,9 @@ from aiogram.filters import CommandStart
 from aioheleket import Lifetime, PaymentStatus
 from datetime import datetime
 
-import handlers.keyboards as kb
+import keyboards as kb
 
-from handlers.products import products
+from products import products
 
 router = Router()
 
@@ -31,7 +31,7 @@ async def product_info(callback: CallbackQuery) -> None:
         currency=product_data.get("currency"),
         network=product_data.get("network"),
         order_id=order_id,
-        lifetime_sec=Lifetime.HOUR_3
+        lifetime=Lifetime.HOUR_3
     )
     await callback.message.edit_text(
         f"{product_data.get('name')}({product_data.get('price')} {product_data.get('currency')})\n\n{product_data.get('description')}",
@@ -47,4 +47,3 @@ async def check_payment(callback: CallbackQuery) -> None:
         await callback.message.answer("Paid!!!!")
     else:
         await callback.message.answer("Not paid")
-
