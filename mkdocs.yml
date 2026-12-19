@@ -1,0 +1,95 @@
+site_name: aioheleket
+site_description: Asyncio Python SDK for the Heleket API
+site_url: https://superfeda.github.io/aioheleket/
+repo_url: https://github.com/SuperFeda/aioheleket
+repo_name: SuperFeda/aioheleket
+edit_uri: edit/master/docs/
+
+theme:
+  name: material
+  language: en
+  palette:
+    - scheme: slate
+      primary: black
+      accent: red
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: white
+      accent: red
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  font:
+    text: Space Grotesk
+    code: JetBrains Mono
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - navigation.footer
+    - toc.follow
+    - content.code.copy
+    - content.tabs.link
+    - content.action.edit
+    - search.suggest
+    - search.highlight
+
+nav:
+  - Home: index.md
+  - Migration from v1.4: migration-v2.md
+  - Quick start: quick-start.md
+  - Sessions: sessions.md
+  - Webhooks: webhooks.md
+  - Services:
+      - Overview: services/index.md
+      - Payment Service: services/payment.md
+      - Payout Service: services/payout.md
+      - Static Wallet Service: services/static-wallet.md
+      - Finance Service: services/finance.md
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: ru
+          name: Русский
+          build: true
+          nav_translations:
+            Home: Главная
+            Quick start: Быстрый старт
+            Sessions: Сессии
+            Webhooks: Вебхуки
+            Services: Сервисы
+            Overview: Обзор
+            Payment Service: Payment Service
+            Payout Service: Payout Service
+            Static Wallet Service: Static Wallet Service
+            Finance Service: Finance Service
+            Migration from v1.4: Миграция с v1.4
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
