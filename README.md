@@ -4,9 +4,9 @@
 
 Asyncio Python SDK for the [Heleket](https://heleket.hk) cryptocurrency payment API.
 
-[RU](https://github.com/SuperFeda/aioheleket/blob/v2.0.0dev/locales/ru/README.md) · [EN](https://github.com/SuperFeda/aioheleket/blob/v2.0.0dev/README.md)
+[RU](https://github.com/SuperFeda/aioheleket/blob/v2.x/locales/ru/README.md) · [EN](https://github.com/SuperFeda/aioheleket/blob/v2.x/README.md)
 
-[PyPI](https://pypi.org/project/aioheleket/) · [Examples](https://github.com/SuperFeda/aioheleket/tree/v2.0.0dev/examples) · [Heleket API Documentation](https://doc.heleket.hk)
+[PyPI](https://pypi.org/project/aioheleket/) · [Examples](https://github.com/SuperFeda/aioheleket/tree/v2.x/examples) · [Heleket API Documentation](https://doc.heleket.hk) · [aioheleket Documentation](https://superfeda.github.io/aioheleket/)
 
 </div>
 

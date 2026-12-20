@@ -4,9 +4,9 @@
 
 Асинхронная Python-библиотека для API криптоплатежей [Heleket](https://heleket.hk).
 
-[RU](https://github.com/SuperFeda/aioheleket/blob/v2.0.0dev/locales/ru/README.md) · [EN](https://github.com/SuperFeda/aioheleket/blob/v2.0.0dev/README.md)
+[RU](https://github.com/SuperFeda/aioheleket/blob/v2.x/locales/ru/README.md) · [EN](https://github.com/SuperFeda/aioheleket/blob/v2.x/README.md)
 
-[PyPI](https://pypi.org/project/aioheleket/) · [Примеры](https://github.com/SuperFeda/aioheleket/tree/v2.0.0dev/examples) · [документация Heleket API](https://doc.heleket.hk)
+[PyPI](https://pypi.org/project/aioheleket/) · [Примеры](https://github.com/SuperFeda/aioheleket/tree/v2.x/examples) · [документация Heleket API](https://doc.heleket.hk) · [документация aioheleket](https://superfeda.github.io/aioheleket/)
 
 </div>
 
