@@ -1,0 +1,1986 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Asyncio Python SDK for the Heleket API">
+      
+      
+      
+        <link rel="canonical" href="https://superfeda.github.io/aioheleket/ru/migration-v2/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../quick-start/">
+      
+      
+        
+          <link rel="alternate" href="../../migration-v2/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="ru">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Миграция с v1.4 - aioheleket</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Space+Grotesk:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Space Grotesk";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="red">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#миграция-с-140-на-20" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../" title="aioheleket" class="md-header__button md-logo" aria-label="aioheleket" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            aioheleket
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Миграция с v1.4
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="red"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="red"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Выберите язык">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../migration-v2/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="ru" class="md-select__link">
+              Русский
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SuperFeda/aioheleket" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SuperFeda/aioheleket
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="aioheleket" class="md-nav__button md-logo" aria-label="aioheleket" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    aioheleket
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SuperFeda/aioheleket" title="Перейти к репозиторию" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SuperFeda/aioheleket
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Миграция с v1.4
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Миграция с v1.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#чек-лист" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Чек-лист
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-установка" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Установка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-структура-модулей" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Структура модулей
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-клиент-и-сервисы" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Клиент и сервисы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-requestconfig--sessionconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. RequestConfig → SessionConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-перечисления" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Перечисления
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-paymentservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. PaymentService
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-payoutservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. PayoutService
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-staticwalletservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. StaticWalletService
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-financeservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. FinanceService
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-модели-ответов" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Модели ответов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-история-и-пагинация" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. История и пагинация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ошибки" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Ошибки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-тестовые-вебхуки-повторная-отправка-и-проверка" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Тестовые вебхуки, повторная отправка и проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-полный-пример" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Полный пример
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-особенности-поведения" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Особенности поведения
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Быстрый старт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сессии
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../webhooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Вебхуки
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Сервисы
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Сервисы
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Обзор
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services/payment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payment Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services/payout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Payout Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services/static-wallet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Static Wallet Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../services/finance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finance Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#чек-лист" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Чек-лист
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-установка" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Установка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-структура-модулей" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Структура модулей
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-клиент-и-сервисы" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Клиент и сервисы
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-requestconfig--sessionconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. RequestConfig → SessionConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-перечисления" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Перечисления
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-paymentservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. PaymentService
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-payoutservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. PayoutService
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-staticwalletservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. StaticWalletService
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-financeservice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. FinanceService
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-модели-ответов" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Модели ответов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-история-и-пагинация" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. История и пагинация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-ошибки" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Ошибки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-тестовые-вебхуки-повторная-отправка-и-проверка" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Тестовые вебхуки, повторная отправка и проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-полный-пример" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        14. Полный пример
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-особенности-поведения" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        15. Особенности поведения
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SuperFeda/aioheleket/edit/master/docs/migration-v2.ru.md" title="Редактировать страницу" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="миграция-с-140-на-20">Миграция с 1.4.0 на 2.0<a class="headerlink" href="#миграция-с-140-на-20" title="Permanent link">&para;</a></h1>
+<p><code>aioheleket</code> 2.0 — ломающий релиз. Публичный API перестроен вокруг явных
+моделей запросов, сервисы стали синхронными фабриками, а HTTP-слой переписан.</p>
+<div class="admonition warning">
+<p class="admonition-title">Это не замена «один в один»</p>
+<p>Код, написанный для 1.4.0, не заработает с 2.0 без изменений. Пройдите
+чек-лист ниже, а затем прогоните свои тесты.</p>
+</div>
+<h2 id="чек-лист">Чек-лист<a class="headerlink" href="#чек-лист" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Замените <code>await client.payment_service()</code> (и остальные три геттера) на <code>client.payment_service()</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Замените <code>RequestConfig</code> на <code>SessionConfig</code> из <code>aioheleket.session</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Переименуйте <code>config=</code> в <code>session_config=</code> в <code>HeleketClient(...)</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Обновите импорты: <code>aioheleket.types</code> → <code>aioheleket.typings</code>; модели запросов теперь в <code>aioheleket.services.&lt;сервис&gt;.methods</code>, модели ответов конкретного сервиса — в <code>aioheleket.services.&lt;сервис&gt;.types</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Импортируйте модели ответов из <code>aioheleket.services.&lt;сервис&gt;.types</code>, а не из <code>aioheleket</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Переименуйте <code>AMLLinkStatus</code> → <code>AmlLinkStatus</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Замените <code>create_aml_link()</code> на <code>get_aml_links()</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Читайте <code>QrCodeImage.image</code> вместо «сырой» строки.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Обрабатывайте <code>BlockWalletResult</code> / <code>RefundOnBlockedAddressResult</code> вместо кортежей.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Замените <code>History</code> на <code>PaymentHistory</code> / <code>PayoutHistory</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Переименуйте классы исключений, а <code>validation_errors</code> → <code>errors</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Учтите маршрутизацию ключей для <code>refund_payment()</code>, <code>test_webhook()</code> и <code>webhook_verifier()</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Убедитесь, что там, где вызывается <code>refund_payment()</code>, задан <code>payout_api_key</code>.</li>
+</ul>
+<h2 id="1-установка">1. Установка<a class="headerlink" href="#1-установка" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-U<span class="w"> </span><span class="s2">"aioheleket&gt;=2.0"</span>
+</code></pre></div>
+<p>Поддерживается Python <strong>3.10+</strong>, зависимости не изменились
+(<code>aiohttp</code>, <code>pydantic</code>).</p>
+<h2 id="2-структура-модулей">2. Структура модулей<a class="headerlink" href="#2-структура-модулей" title="Permanent link">&para;</a></h2>
+<p>Пакетов <code>aioheleket.types</code> и <code>aioheleket.validation</code> больше нет. Общие алиасы
+и схемы находятся в <code>aioheleket.typings</code>. Модели принадлежат конкретному
+сервису: модели запросов (командные объекты) — в
+<code>aioheleket.services.&lt;сервис&gt;.methods</code>, модели ответов конкретного сервиса — в
+<code>aioheleket.services.&lt;сервис&gt;.types</code>. Общие схемы ответов (<code>Service</code>,
+<code>Pagination</code>, <code>QrCodeImage</code>) находятся в <code>aioheleket.typings.schemas</code>.</p>
+<table>
+<thead>
+<tr>
+<th>1.4.0</th>
+<th>2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aioheleket.types.client</code></td>
+<td><code>aioheleket.client</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.types.aliases</code></td>
+<td><code>aioheleket.typings.aliases</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.types.Currency</code></td>
+<td><code>aioheleket.typings.Currency</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.validation.schemas.RequestConfig</code></td>
+<td><code>aioheleket.session.SessionConfig</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.validation.schemas.&lt;RequestModel&gt;</code></td>
+<td><code>aioheleket.services.&lt;сервис&gt;.methods.&lt;RequestModel&gt;</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.validation.schemas.&lt;ResponseModel&gt;</code></td>
+<td><code>aioheleket.services.&lt;сервис&gt;.types.&lt;ResponseModel&gt;</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.services.payment_service</code></td>
+<td><code>aioheleket.services.payment.service</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.services.payout_service</code></td>
+<td><code>aioheleket.services.payout.service</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.services.wallet_service</code></td>
+<td><code>aioheleket.services.static_wallet.service</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.services.finance_service</code></td>
+<td><code>aioheleket.services.finance.service</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.services.base_service._BaseService</code></td>
+<td><code>aioheleket.services.base_service.BaseService</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.request_builder.Response</code></td>
+<td>удалён</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>aioheleket.session.AiohttpSession</code> / <code>SessionConfig</code></td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>aioheleket.webhooks.WebhookVerifier</code> / <code>PaymentWebhook</code> / <code>WalletWebhook</code> / <code>PayoutWebhook</code></td>
+</tr>
+</tbody>
+</table>
+<p>Пакет <code>aioheleket</code> верхнего уровня экспортирует <code>HeleketClient</code>, <code>SessionConfig</code>,
+<code>AiohttpSession</code>, <code>WebhookVerifier</code>, <code>__version__</code> и перечисления. Модели ответов
+импортируются из сервиса, который их возвращает:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket.services.payment.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Payment</span><span class="p">,</span> <span class="n">PaymentHistory</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket.services.payout.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Payout</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket.typings.schemas</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pagination</span><span class="p">,</span> <span class="n">Service</span>
+</code></pre></div>
+<h2 id="3-клиент-и-сервисы">3. Клиент и сервисы<a class="headerlink" href="#3-клиент-и-сервисы" title="Permanent link">&para;</a></h2>
+<p>Геттеры сервисов теперь <strong>синхронные</strong>. Они сразу проверяют API-ключ и не
+выполняют сетевых запросов; обёртка <code>AiohttpSession</code> по умолчанию и её пул
+соединений создаются лениво, а пул открывается при первом запросе.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">1.4.0</label><label for="__tabbed_1_2">2.0</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeleketClient</span><span class="p">,</span> <span class="n">RequestConfig</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">client</span> <span class="o">=</span> <span class="n">HeleketClient</span><span class="p">(</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">merchant_id</span><span class="o">=</span><span class="s2">"&lt;merchant_id&gt;"</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">payment_api_key</span><span class="o">=</span><span class="s2">"&lt;payment_api_key&gt;"</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">payout_api_key</span><span class="o">=</span><span class="s2">"&lt;payout_api_key&gt;"</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">config</span><span class="o">=</span><span class="n">RequestConfig</span><span class="p">(</span><span class="n">timeout_s</span><span class="o">=</span><span class="mf">30.0</span><span class="p">),</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">)</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">payment_service</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">payment_service</span><span class="p">()</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">payout_service</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">payout_service</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeleketClient</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionConfig</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">client</span> <span class="o">=</span> <span class="n">HeleketClient</span><span class="p">(</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">merchant_id</span><span class="o">=</span><span class="s2">"&lt;merchant_id&gt;"</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">payment_api_key</span><span class="o">=</span><span class="s2">"&lt;payment_api_key&gt;"</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">payout_api_key</span><span class="o">=</span><span class="s2">"&lt;payout_api_key&gt;"</span><span class="p">,</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">session_config</span><span class="o">=</span><span class="n">SessionConfig</span><span class="p">(</span><span class="n">timeout_s</span><span class="o">=</span><span class="mf">30.0</span><span class="p">),</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="p">)</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">payment_service</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">payment_service</span><span class="p">()</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">payout_service</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">payout_service</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Новые параметры конструктора в 2.0:</p>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>session_config</code></td>
+<td>Заменяет <code>config</code>; экземпляр <code>SessionConfig</code>.</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>Необязательная реализация <code>BaseSession</code>. Если передана, клиент ей не владеет и <code>close_session()</code> её не закроет.</td>
+</tr>
+<tr>
+<td><code>api_url</code></td>
+<td>Переопределяет базовый URL API.</td>
+</tr>
+</tbody>
+</table>
+<p>В v2.0 у <code>HeleketClient</code> появился метод <code>webhook_verifier(webhook_keys=None)</code> для верификации вебхуков. Он создаёт
+<code>WebhookVerifier</code>, по умолчанию используя <code>payment_api_key</code>; подробности см. в разделе 13.</p>
+<h2 id="4-requestconfig--sessionconfig">4. <code>RequestConfig</code> → <code>SessionConfig</code><a class="headerlink" href="#4-requestconfig--sessionconfig" title="Permanent link">&para;</a></h2>
+<p><code>RequestConfig</code> переименован, переехал в <code>aioheleket.session</code> и расширен.</p>
+<table>
+<thead>
+<tr>
+<th>1.4.0 <code>RequestConfig</code></th>
+<th>2.0 <code>SessionConfig</code></th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timeout_s</code></td>
+<td><code>timeout_s</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_retries</code></td>
+<td>—</td>
+<td>удалено</td>
+</tr>
+<tr>
+<td><code>retry_backoff_s</code></td>
+<td>—</td>
+<td>удалено</td>
+</tr>
+<tr>
+<td><code>connector_limit</code></td>
+<td><code>connector_limit</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>connector_limit_per_host</code></td>
+<td><code>connector_limit_per_host</code></td>
+<td>не может превышать <code>connector_limit</code></td>
+</tr>
+<tr>
+<td><code>ttl_dns_cache</code></td>
+<td><code>ttl_dns_cache</code></td>
+<td></td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>proxy_url</code></td>
+<td>новое</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>verify_ssl</code></td>
+<td>новое</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>user_agent</code></td>
+<td>новое</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>custom_headers</code></td>
+<td>новое</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Автоматические ретраи убраны</p>
+<p>В 1.4.0 запрос отправлялся повторно в случае какой-либо ошибки, сейчас этой функции нет.</p>
+</div>
+<h2 id="5-перечисления">5. Перечисления<a class="headerlink" href="#5-перечисления" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Все строковые перечисления теперь наследуются от <code>str</code>, поэтому элементы
+  равны своим значениям (<code>CryptoCurrency.BTC == "BTC"</code> — это <code>True</code>) и
+  сериализуются в JSON как обычные строки. <code>Lifetime</code> остаётся <code>IntEnum</code>.</li>
+<li><code>AMLLinkStatus</code> переименован в <code>AmlLinkStatus</code>
+  (и <code>AMLLinkStatusStr</code> → <code>AmlLinkStatusStr</code>).</li>
+<li><code>CourseSource.GARANTEXIO</code> удалён.</li>
+<li>Добавлен <code>CryptoCurrency.GRAM</code>.</li>
+<li>Добавлены <code>PaymentStatus.CONFIRM_CHECK</code> и <code>PaymentStatus.WRONG_AMOUNT_WAITING</code>.</li>
+<li>Добавлены перечисление <code>Theme</code> (<code>DARK</code>, <code>LIGHT</code>) и алиас <code>ThemeStr</code>; оно
+  используется в <code>PaymentService.create_invoice(theme=...)</code> и экспортируется
+  из <code>aioheleket</code>.</li>
+<li><code>FiatCurrency</code> (с алиасом <code>FiatCurrencyStr</code>) содержит коды фиатных валют, а
+  <code>Lifetime</code> — значения времени жизни инвойса в секундах.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># 1.4.0</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket</span><span class="w"> </span><span class="kn">import</span> <span class="n">AMLLinkStatus</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># 2.0</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket</span><span class="w"> </span><span class="kn">import</span> <span class="n">AmlLinkStatus</span>
+</code></pre></div>
+<h2 id="6-paymentservice">6. <code>PaymentService</code><a class="headerlink" href="#6-paymentservice" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>1.4.0</th>
+<th>2.0</th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_webhook(...)</code></td>
+<td><code>test_webhook(...)</code></td>
+<td>доступен; подписывается payment-ключом</td>
+</tr>
+<tr>
+<td><code>resend_webhook(...)</code></td>
+<td><code>resend_webhook(...)</code></td>
+<td>доступен; передайте <code>uuid</code> или <code>order_id</code></td>
+</tr>
+<tr>
+<td><code>create_invoice(...)</code></td>
+<td><code>create_invoice(...)</code></td>
+<td>новый аргумент <code>theme=</code>; <code>accuracy_payment_percent</code> теперь <code>str</code> (<code>"0"</code>), <code>lifetime</code> больше не <code>Optional</code></td>
+</tr>
+<tr>
+<td><code>payment_info(uuid=..., order_id=...)</code></td>
+<td>без изменений</td>
+<td><code>uuid</code> принимает и <code>uuid.UUID</code></td>
+</tr>
+<tr>
+<td><code>create_aml_link(...)</code></td>
+<td><code>get_aml_links(...)</code></td>
+<td>возвращает <code>list[AmlLink]</code></td>
+</tr>
+<tr>
+<td><code>generate_qr_code(...)</code></td>
+<td>без изменений</td>
+<td>возвращает <code>QrCodeImage</code> вместо <code>str</code></td>
+</tr>
+<tr>
+<td><code>refund_payment(...)</code></td>
+<td>без изменений</td>
+<td>теперь подписывается <strong>payout</strong>-ключом</td>
+</tr>
+<tr>
+<td><code>payment_history(...)</code></td>
+<td>без изменений</td>
+<td>возвращает <code>PaymentHistory</code></td>
+</tr>
+<tr>
+<td><code>services_info()</code></td>
+<td>без изменений</td>
+<td></td>
+</tr>
+<tr>
+<td><code>discount_list()</code></td>
+<td>без изменений</td>
+<td></td>
+</tr>
+<tr>
+<td><code>set_discount(...)</code></td>
+<td>без изменений</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition danger">
+<p class="admonition-title">Для возвратов нужен payout-ключ</p>
+<p>В 1.4.0 <code>refund_payment()</code> отправлялся с payment-ключом. В 2.0 это метод
+payout-ключа, поэтому <code>HeleketClient</code> должен получить <code>payout_api_key</code>,
+иначе вызов выбросит <code>ValueError</code>.</p>
+</div>
+<p>QR-коды теперь возвращаются моделью:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># 1.4.0</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">image_base64</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">generate_qr_code</span><span class="p">(</span><span class="n">payment</span><span class="o">.</span><span class="n">uuid</span><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1"># 2.0</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="n">qr</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">generate_qr_code</span><span class="p">(</span><span class="n">payment</span><span class="o">.</span><span class="n">uuid</span><span class="p">)</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">image_base64</span> <span class="o">=</span> <span class="n">qr</span><span class="o">.</span><span class="n">image</span>
+</code></pre></div>
+<p>AML-ссылки тоже изменились:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># 1.4.0</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">aml_link</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">create_aml_link</span><span class="p">(</span><span class="n">order_id</span><span class="o">=</span><span class="s2">"order_1"</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">aml_link</span><span class="o">.</span><span class="n">link</span><span class="p">)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># 2.0</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">aml_links</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">get_aml_links</span><span class="p">(</span><span class="n">order_id</span><span class="o">=</span><span class="s2">"order_1"</span><span class="p">)</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">for</span> <span class="n">aml_link</span> <span class="ow">in</span> <span class="n">aml_links</span><span class="p">:</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">aml_link</span><span class="o">.</span><span class="n">link</span><span class="p">,</span> <span class="n">aml_link</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="7-payoutservice">7. <code>PayoutService</code><a class="headerlink" href="#7-payoutservice" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>1.4.0</th>
+<th>2.0</th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_webhook(...)</code></td>
+<td><code>test_webhook(...)</code></td>
+<td>доступен; авторизуется payment-ключом</td>
+</tr>
+<tr>
+<td><code>create_invoice(...)</code></td>
+<td>без изменений</td>
+<td><code>network</code> теперь необязателен (<code>None</code> по умолчанию)</td>
+</tr>
+<tr>
+<td><code>calc(...)</code></td>
+<td>без изменений</td>
+<td></td>
+</tr>
+<tr>
+<td><code>transfer_to_personal_wallet(...)</code></td>
+<td>без изменений</td>
+<td></td>
+</tr>
+<tr>
+<td><code>transfer_to_business_wallet(...)</code></td>
+<td>без изменений</td>
+<td></td>
+</tr>
+<tr>
+<td><code>payout_info(...)</code></td>
+<td>без изменений</td>
+<td><code>uuid</code> принимает и <code>uuid.UUID</code></td>
+</tr>
+<tr>
+<td><code>payout_history(...)</code></td>
+<td>без изменений</td>
+<td>возвращает <code>PayoutHistory</code></td>
+</tr>
+<tr>
+<td><code>services_info()</code></td>
+<td>без изменений</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-staticwalletservice">8. <code>StaticWalletService</code><a class="headerlink" href="#8-staticwalletservice" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>1.4.0</th>
+<th>2.0</th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_webhook(...)</code></td>
+<td><code>test_webhook(...)</code></td>
+<td>доступен; требует <code>uuid</code> или <code>order_id</code></td>
+</tr>
+<tr>
+<td><code>create_wallet(...)</code></td>
+<td>без изменений</td>
+<td></td>
+</tr>
+<tr>
+<td><code>block_wallet(...)</code></td>
+<td>без изменений</td>
+<td>возвращает <code>BlockWalletResult</code> вместо <code>tuple[str, str]</code></td>
+</tr>
+<tr>
+<td><code>generate_qr_code(...)</code></td>
+<td>без изменений</td>
+<td>возвращает <code>QrCodeImage</code> вместо <code>str</code></td>
+</tr>
+<tr>
+<td><code>blocked_address_refund(...)</code></td>
+<td>без изменений</td>
+<td>возвращает <code>RefundOnBlockedAddressResult</code> вместо <code>tuple[str, str]</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># 1.4.0</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="n">wallet_uuid</span><span class="p">,</span> <span class="n">status</span> <span class="o">=</span> <span class="k">await</span> <span class="n">static_wallet_service</span><span class="o">.</span><span class="n">block_wallet</span><span class="p">(</span><span class="n">order_id</span><span class="o">=</span><span class="s2">"wal_1"</span><span class="p">)</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">commission</span><span class="p">,</span> <span class="n">amount</span> <span class="o">=</span> <span class="k">await</span> <span class="n">static_wallet_service</span><span class="o">.</span><span class="n">blocked_address_refund</span><span class="p">(</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">refund_address</span><span class="o">=</span><span class="s2">"&lt;address&gt;"</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="s2">"wal_1"</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">)</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># 2.0</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">blocked</span> <span class="o">=</span> <span class="k">await</span> <span class="n">static_wallet_service</span><span class="o">.</span><span class="n">block_wallet</span><span class="p">(</span><span class="n">order_id</span><span class="o">=</span><span class="s2">"wal_1"</span><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">blocked</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span> <span class="n">blocked</span><span class="o">.</span><span class="n">status</span><span class="p">)</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="n">refund</span> <span class="o">=</span> <span class="k">await</span> <span class="n">static_wallet_service</span><span class="o">.</span><span class="n">blocked_address_refund</span><span class="p">(</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="n">refund_address</span><span class="o">=</span><span class="s2">"&lt;address&gt;"</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="s2">"wal_1"</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="p">)</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">refund</span><span class="o">.</span><span class="n">commission</span><span class="p">,</span> <span class="n">refund</span><span class="o">.</span><span class="n">amount</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="9-financeservice">9. <code>FinanceService</code><a class="headerlink" href="#9-financeservice" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>1.4.0</th>
+<th>2.0</th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>exchange_rate(from_currency, to_currency=None)</code></td>
+<td><code>exchange_rate(currency)</code></td>
+<td>фильтр <code>to_currency</code> удалён</td>
+</tr>
+<tr>
+<td><code>balance()</code></td>
+<td>без изменений</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Отфильтруйте результат сами, если нужны только отдельные пары:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">rates</span> <span class="o">=</span> <span class="k">await</span> <span class="n">finance_service</span><span class="o">.</span><span class="n">exchange_rate</span><span class="p">(</span><span class="n">CryptoCurrency</span><span class="o">.</span><span class="n">BTC</span><span class="p">)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">usdt_rates</span> <span class="o">=</span> <span class="p">[</span><span class="n">rate</span> <span class="k">for</span> <span class="n">rate</span> <span class="ow">in</span> <span class="n">rates</span> <span class="k">if</span> <span class="n">rate</span><span class="o">.</span><span class="n">to</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">"USDT"</span><span class="p">,</span> <span class="s2">"USD"</span><span class="p">}]</span>
+</code></pre></div>
+<h2 id="10-модели-ответов">10. Модели ответов<a class="headerlink" href="#10-модели-ответов" title="Permanent link">&para;</a></h2>
+<p>Модели больше не экспортируются из корня пакета. Отдельно стоит отметить два
+переименования: <code>AMLLink</code> → <code>AmlLink</code> и <code>History</code> → <code>PaymentHistory</code> / <code>PayoutHistory</code>.</p>
+<table>
+<thead>
+<tr>
+<th>1.4.0</th>
+<th>2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aioheleket.Payment</code></td>
+<td><code>aioheleket.services.payment.types.Payment</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.Payout</code></td>
+<td><code>aioheleket.services.payout.types.Payout</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.StaticWallet</code></td>
+<td><code>aioheleket.services.static_wallet.types.StaticWallet</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.Balance</code></td>
+<td><code>aioheleket.services.finance.types.Balance</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.Course</code></td>
+<td><code>aioheleket.services.finance.types.Course</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.Discount</code></td>
+<td><code>aioheleket.services.payment.types.Discount</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.AMLLink</code></td>
+<td><code>aioheleket.services.payment.types.AmlLink</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.History</code></td>
+<td><code>aioheleket.services.payment.types.PaymentHistory</code> / <code>aioheleket.services.payout.types.PayoutHistory</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.Transfer</code></td>
+<td><code>aioheleket.services.payout.types.Transfer</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.PayoutWithdrawalAmount</code></td>
+<td><code>aioheleket.services.payout.types.PayoutWithdrawalAmount</code></td>
+</tr>
+<tr>
+<td><code>aioheleket.Service</code></td>
+<td><code>aioheleket.typings.schemas.Service</code></td>
+</tr>
+</tbody>
+</table>
+<p>Изменения на уровне полей:</p>
+<table>
+<thead>
+<tr>
+<th>Модель</th>
+<th>1.4.0</th>
+<th>2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Payout</code></td>
+<td><code>commissions</code></td>
+<td><code>commission</code></td>
+</tr>
+<tr>
+<td><code>Payout</code></td>
+<td><code>merchant_amount: Decimal</code></td>
+<td><code>merchant_amount: Optional[Decimal]</code></td>
+</tr>
+<tr>
+<td><code>Payment</code></td>
+<td><code>discount_percent: Optional[Decimal]</code></td>
+<td><code>discount_percent: Optional[int]</code></td>
+</tr>
+<tr>
+<td><code>Payment</code></td>
+<td><code>payer_currency: str</code></td>
+<td><code>payer_currency: Optional[str]</code></td>
+</tr>
+<tr>
+<td><code>CurrencyBalance</code></td>
+<td><code>usd_balance: Decimal</code></td>
+<td><code>usd_balance: Optional[Decimal]</code></td>
+</tr>
+<tr>
+<td><code>Discount</code></td>
+<td><code>discount</code></td>
+<td><code>discount</code> (принимает и алиас <code>discount_percent</code>)</td>
+</tr>
+<tr>
+<td><code>PayoutDataInHistory</code></td>
+<td>—</td>
+<td>добавлены <code>payment_status</code>, <code>order_id</code></td>
+</tr>
+</tbody>
+</table>
+<p>Новые модели: <code>QrCodeImage</code>, <code>BlockWalletResult</code>, <code>RefundOnBlockedAddressResult</code>.</p>
+<p>Общие схемы ответов (<code>Service</code>, <code>Pagination</code>, <code>QrCodeImage</code>) находятся в
+<code>aioheleket.typings.schemas</code>.</p>
+<h2 id="11-история-и-пагинация">11. История и пагинация<a class="headerlink" href="#11-история-и-пагинация" title="Permanent link">&para;</a></h2>
+<p><code>payment_history()</code> и <code>payout_history()</code> больше не возвращают общую модель
+<code>History</code>. Каждый метод возвращает свой тип с той же структурой <code>items</code> + <code>paginate</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">payment_history</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">date_from</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="n">date_to</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">history</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">payment_status</span><span class="p">)</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">paginate</span><span class="o">.</span><span class="n">nextCursor</span><span class="p">)</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">next_page</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">payment_history</span><span class="p">(</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>    <span class="n">date_from</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="n">date_to</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">31</span><span class="p">),</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>    <span class="n">cursor</span><span class="o">=</span><span class="n">history</span><span class="o">.</span><span class="n">paginate</span><span class="o">.</span><span class="n">nextCursor</span><span class="p">,</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="p">)</span>
+</code></pre></div>
+<p>У <code>PayoutHistory</code> дополнительно есть <code>merchant_uuid</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Пагинация основана на курсорах. <code>payment_history()</code> и <code>payout_history()</code>
+принимают необязательный аргумент <code>cursor</code>; передайте
+<code>history.paginate.nextCursor</code>, чтобы получить следующую страницу.</p>
+</div>
+<h2 id="12-ошибки">12. Ошибки<a class="headerlink" href="#12-ошибки" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>1.4.0</th>
+<th>2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HeleketError</code></td>
+<td><code>HeleketError</code> (базовый класс для всех ошибок)</td>
+</tr>
+<tr>
+<td><code>AioheleketError</code></td>
+<td><code>HeleketAPIError</code> (базовый класс для ошибок API)</td>
+</tr>
+<tr>
+<td><code>InvalidCredentialsError</code></td>
+<td><code>InvalidCredentialsError</code> (выбрасывается при HTTP <code>401</code> с JSON-телом)</td>
+</tr>
+<tr>
+<td><code>HeleketServerError</code></td>
+<td><code>HeleketServerError</code></td>
+</tr>
+<tr>
+<td><code>HeleketValidationError</code></td>
+<td><code>HeleketValidationError</code></td>
+</tr>
+<tr>
+<td><code>NetworkError</code></td>
+<td><code>NetworkError</code></td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>ClientDecodeError</code></td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>WebhookError</code> и наследники (<code>WebhookPayloadError</code>, <code>WebhookSignatureError</code>, <code>WebhookConfigurationError</code>)</td>
+</tr>
+<tr>
+<td><code>validation_errors</code></td>
+<td><code>errors</code></td>
+</tr>
+<tr>
+<td><code>NetworkError.exc</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># 1.4.0</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeleketError</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="o">...</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="k">except</span> <span class="n">HeleketError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">validation_errors</span><span class="p">)</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="c1"># 2.0</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">HeleketAPIError</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>    <span class="o">...</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="k">except</span> <span class="n">HeleketAPIError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">exc</span><span class="o">.</span><span class="n">message</span><span class="p">,</span> <span class="n">exc</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="n">exc</span><span class="o">.</span><span class="n">method</span><span class="p">,</span> <span class="n">exc</span><span class="o">.</span><span class="n">errors</span><span class="p">)</span>
+</code></pre></div>
+<p><code>ClientDecodeError</code> — новое исключение: оно выбрасывается, когда ответ не
+удаётся декодировать или валидировать, либо когда ответ со статусом ниже <code>400</code>
+является валидным JSON, но не объектом. Для ошибочных ответов сохраняются
+исключения по статусу: <code>InvalidCredentialsError</code> выбрасывается при HTTP <code>401</code> с
+JSON-телом, <code>HeleketServerError</code> — при HTTP <code>5xx</code> с JSON-телом, а остальные
+<code>4xx</code> с JSON-телом приводят к <code>HeleketAPIError</code> (или <code>HeleketValidationError</code>,
+если в теле есть ошибки полей). Не-JSON ответы <code>4xx</code>/<code>5xx</code> приводят к
+<code>HeleketAPIError</code>. <code>HeleketAPIError</code> наследуется от <code>HeleketError</code>, а
+<code>WebhookError</code> — отдельный базовый класс для ошибок проверки вебхуков.</p>
+<h2 id="13-тестовые-вебхуки-повторная-отправка-и-проверка">13. Тестовые вебхуки, повторная отправка и проверка<a class="headerlink" href="#13-тестовые-вебхуки-повторная-отправка-и-проверка" title="Permanent link">&para;</a></h2>
+<p><code>test_webhook()</code> остаётся доступным в <code>PaymentService</code>, <code>PayoutService</code> и
+<code>StaticWalletService</code>; <code>resend_webhook()</code> — в <code>PaymentService</code>. Обратите внимание
+на маршрутизацию ключей и правила валидации:</p>
+<ul>
+<li><code>PaymentService.test_webhook()</code> использует payment-ключ и возвращает <code>[]</code>.</li>
+<li><code>PayoutService.test_webhook()</code> доступен в сервисе выплат, но авторизуется
+  payment-ключом, поэтому клиенту нужны и <code>payout_api_key</code>, и <code>payment_api_key</code>.</li>
+<li><code>StaticWalletService.test_webhook()</code> использует payment-ключ и требует
+  <code>uuid</code> или <code>order_id</code>; для тестовых вебхуков платежа и выплаты эти аргументы
+  необязательны.</li>
+<li><code>PaymentService.resend_webhook()</code> повторно отправляет вебхук для завершённого
+  инвойса, созданного с <code>url_callback</code>. Передайте <code>uuid</code> или <code>order_id</code>; если
+  переданы оба, приоритет у <code>order_id</code>.</li>
+</ul>
+<p>В 2.0 добавлен верификатор входящих вебхуков:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">event</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">webhook_verifier</span><span class="p">()</span><span class="o">.</span><span class="n">verify_raw</span><span class="p">(</span><span class="n">raw_body</span><span class="p">)</span>
+</code></pre></div>
+<p>По умолчанию <code>WebhookVerifier</code> проверяет события <code>payment</code>, <code>wallet</code> и <code>payout</code>
+с помощью <code>payment_api_key</code>; <code>payout_api_key</code> автоматически не используется.
+Переопределите ключи для отдельных типов через
+<code>webhook_keys={"payout": payout_key}</code>. Проверка возвращает <code>PaymentWebhook</code>,
+<code>WalletWebhook</code> или <code>PayoutWebhook</code> и выбрасывает <code>WebhookPayloadError</code>,
+<code>WebhookSignatureError</code> или <code>WebhookConfigurationError</code>. Подробнее см. в разделе
+<a href="../webhooks/">Вебхуки</a>.</p>
+<h2 id="14-полный-пример">14. Полный пример<a class="headerlink" href="#14-полный-пример" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">1.4.0</label><label for="__tabbed_2_2">2.0</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket</span><span class="w"> </span><span class="kn">import</span> <span class="n">CryptoCurrency</span><span class="p">,</span> <span class="n">HeleketClient</span><span class="p">,</span> <span class="n">Network</span><span class="p">,</span> <span class="n">RequestConfig</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>    <span class="n">client</span> <span class="o">=</span> <span class="n">HeleketClient</span><span class="p">(</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>        <span class="n">merchant_id</span><span class="o">=</span><span class="s2">"&lt;merchant_id&gt;"</span><span class="p">,</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>        <span class="n">payment_api_key</span><span class="o">=</span><span class="s2">"&lt;payment_api_key&gt;"</span><span class="p">,</span>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>        <span class="n">payout_api_key</span><span class="o">=</span><span class="s2">"&lt;payout_api_key&gt;"</span><span class="p">,</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>        <span class="n">config</span><span class="o">=</span><span class="n">RequestConfig</span><span class="p">(</span><span class="n">timeout_s</span><span class="o">=</span><span class="mf">30.0</span><span class="p">),</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>    <span class="p">)</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a>    <span class="n">payment_service</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">payment_service</span><span class="p">()</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a>
+<a id="__codelineno-12-16" name="__codelineno-12-16" href="#__codelineno-12-16"></a>    <span class="n">payment</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">create_invoice</span><span class="p">(</span>
+<a id="__codelineno-12-17" name="__codelineno-12-17" href="#__codelineno-12-17"></a>        <span class="n">amount</span><span class="o">=</span><span class="s2">"10"</span><span class="p">,</span>
+<a id="__codelineno-12-18" name="__codelineno-12-18" href="#__codelineno-12-18"></a>        <span class="n">currency</span><span class="o">=</span><span class="n">CryptoCurrency</span><span class="o">.</span><span class="n">USDT</span><span class="p">,</span>
+<a id="__codelineno-12-19" name="__codelineno-12-19" href="#__codelineno-12-19"></a>        <span class="n">network</span><span class="o">=</span><span class="n">Network</span><span class="o">.</span><span class="n">TRON</span><span class="p">,</span>
+<a id="__codelineno-12-20" name="__codelineno-12-20" href="#__codelineno-12-20"></a>        <span class="n">order_id</span><span class="o">=</span><span class="s2">"order_1"</span><span class="p">,</span>
+<a id="__codelineno-12-21" name="__codelineno-12-21" href="#__codelineno-12-21"></a>    <span class="p">)</span>
+<a id="__codelineno-12-22" name="__codelineno-12-22" href="#__codelineno-12-22"></a>
+<a id="__codelineno-12-23" name="__codelineno-12-23" href="#__codelineno-12-23"></a>    <span class="n">image_base64</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">generate_qr_code</span><span class="p">(</span><span class="n">payment</span><span class="o">.</span><span class="n">uuid</span><span class="p">)</span>
+<a id="__codelineno-12-24" name="__codelineno-12-24" href="#__codelineno-12-24"></a>
+<a id="__codelineno-12-25" name="__codelineno-12-25" href="#__codelineno-12-25"></a>    <span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">payment_history</span><span class="p">(</span>
+<a id="__codelineno-12-26" name="__codelineno-12-26" href="#__codelineno-12-26"></a>        <span class="n">date_from</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-12-27" name="__codelineno-12-27" href="#__codelineno-12-27"></a>    <span class="p">)</span>
+<a id="__codelineno-12-28" name="__codelineno-12-28" href="#__codelineno-12-28"></a>    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">history</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
+<a id="__codelineno-12-29" name="__codelineno-12-29" href="#__codelineno-12-29"></a>        <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">payment_status</span><span class="p">)</span>
+<a id="__codelineno-12-30" name="__codelineno-12-30" href="#__codelineno-12-30"></a>
+<a id="__codelineno-12-31" name="__codelineno-12-31" href="#__codelineno-12-31"></a>    <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">close_session</span><span class="p">()</span>
+<a id="__codelineno-12-32" name="__codelineno-12-32" href="#__codelineno-12-32"></a>
+<a id="__codelineno-12-33" name="__codelineno-12-33" href="#__codelineno-12-33"></a>
+<a id="__codelineno-12-34" name="__codelineno-12-34" href="#__codelineno-12-34"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-12-35" name="__codelineno-12-35" href="#__codelineno-12-35"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket</span><span class="w"> </span><span class="kn">import</span> <span class="n">CryptoCurrency</span><span class="p">,</span> <span class="n">HeleketClient</span><span class="p">,</span> <span class="n">Network</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kn">from</span><span class="w"> </span><span class="nn">aioheleket.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionConfig</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>
+<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="k">async</span> <span class="k">with</span> <span class="n">HeleketClient</span><span class="p">(</span>
+<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>        <span class="n">merchant_id</span><span class="o">=</span><span class="s2">"&lt;merchant_id&gt;"</span><span class="p">,</span>
+<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>        <span class="n">payment_api_key</span><span class="o">=</span><span class="s2">"&lt;payment_api_key&gt;"</span><span class="p">,</span>
+<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a>        <span class="n">payout_api_key</span><span class="o">=</span><span class="s2">"&lt;payout_api_key&gt;"</span><span class="p">,</span>
+<a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a>        <span class="n">session_config</span><span class="o">=</span><span class="n">SessionConfig</span><span class="p">(</span><span class="n">timeout_s</span><span class="o">=</span><span class="mf">30.0</span><span class="p">),</span>
+<a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a>    <span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+<a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a>        <span class="n">payment_service</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">payment_service</span><span class="p">()</span>
+<a id="__codelineno-13-16" name="__codelineno-13-16" href="#__codelineno-13-16"></a>
+<a id="__codelineno-13-17" name="__codelineno-13-17" href="#__codelineno-13-17"></a>        <span class="n">payment</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">create_invoice</span><span class="p">(</span>
+<a id="__codelineno-13-18" name="__codelineno-13-18" href="#__codelineno-13-18"></a>            <span class="n">amount</span><span class="o">=</span><span class="s2">"10"</span><span class="p">,</span>
+<a id="__codelineno-13-19" name="__codelineno-13-19" href="#__codelineno-13-19"></a>            <span class="n">currency</span><span class="o">=</span><span class="n">CryptoCurrency</span><span class="o">.</span><span class="n">USDT</span><span class="p">,</span>
+<a id="__codelineno-13-20" name="__codelineno-13-20" href="#__codelineno-13-20"></a>            <span class="n">network</span><span class="o">=</span><span class="n">Network</span><span class="o">.</span><span class="n">TRON</span><span class="p">,</span>
+<a id="__codelineno-13-21" name="__codelineno-13-21" href="#__codelineno-13-21"></a>            <span class="n">order_id</span><span class="o">=</span><span class="s2">"order_1"</span><span class="p">,</span>
+<a id="__codelineno-13-22" name="__codelineno-13-22" href="#__codelineno-13-22"></a>        <span class="p">)</span>
+<a id="__codelineno-13-23" name="__codelineno-13-23" href="#__codelineno-13-23"></a>
+<a id="__codelineno-13-24" name="__codelineno-13-24" href="#__codelineno-13-24"></a>        <span class="n">qr</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">generate_qr_code</span><span class="p">(</span><span class="n">payment</span><span class="o">.</span><span class="n">uuid</span><span class="p">)</span>
+<a id="__codelineno-13-25" name="__codelineno-13-25" href="#__codelineno-13-25"></a>        <span class="n">image_base64</span> <span class="o">=</span> <span class="n">qr</span><span class="o">.</span><span class="n">image</span>
+<a id="__codelineno-13-26" name="__codelineno-13-26" href="#__codelineno-13-26"></a>
+<a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a>        <span class="n">history</span> <span class="o">=</span> <span class="k">await</span> <span class="n">payment_service</span><span class="o">.</span><span class="n">payment_history</span><span class="p">(</span>
+<a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a>            <span class="n">date_from</span><span class="o">=</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+<a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a>        <span class="p">)</span>
+<a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a>        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">history</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
+<a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a>            <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">uuid</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">payment_status</span><span class="p">)</span>
+<a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a>
+<a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a>
+<a id="__codelineno-13-34" name="__codelineno-13-34" href="#__codelineno-13-34"></a><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+<a id="__codelineno-13-35" name="__codelineno-13-35" href="#__codelineno-13-35"></a>    <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="15-особенности-поведения">15. Особенности поведения<a class="headerlink" href="#15-особенности-поведения" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Жизненный цикл сессии.</strong> <code>close_session()</code> закрывает только сессию,
+  принадлежащую клиенту, и сбрасывает кэшированные сервисы; внешняя сессия,
+  переданная через <code>session=</code>, принадлежит вызывающему коду, не закрывается и
+  сохраняет кэшированные сервисы. После закрытия собственной сессии клиент можно
+  использовать снова.</li>
+<li><strong>Неизвестные поля разрешены.</strong> Модели ответов создаются с
+  <code>extra="allow"</code>, поэтому дополнительные поля API сохраняются. Модели
+  запросов наследуют ту же настройку, поэтому неизвестные поля принимаются
+  при их прямом создании; сигнатуры методов сервисов по-прежнему отклоняют
+  неизвестные именованные аргументы через <code>TypeError</code>.</li>
+<li><strong>Неизменяемые модели.</strong> Возвращаемые Pydantic-модели заморожены и не изменяются.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  К началу
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Нижний колонтитул" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Назад: Главная">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Назад
+              </span>
+              <div class="md-ellipsis">
+                Главная
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../quick-start/" class="md-footer__link md-footer__link--next" aria-label="Вперед: Быстрый старт">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Вперед
+              </span>
+              <div class="md-ellipsis">
+                Быстрый старт
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "content.code.copy", "content.tabs.link", "content.action.edit", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

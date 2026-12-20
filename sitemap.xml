@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/migration-v2/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/migration-v2/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/migration-v2/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/quick-start/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/quick-start/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/quick-start/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/sessions/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/sessions/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/sessions/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/webhooks/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/webhooks/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/webhooks/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/services/finance/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/finance/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/finance/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/services/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/services/payment/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/payment/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/payment/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/services/payout/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/payout/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/payout/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/services/static-wallet/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/static-wallet/"/>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/static-wallet/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/migration-v2/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/migration-v2/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/migration-v2/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/quick-start/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/quick-start/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/quick-start/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/sessions/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/sessions/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/sessions/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/webhooks/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/webhooks/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/webhooks/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/services/finance/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/finance/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/finance/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/services/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/services/payment/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/payment/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/payment/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/services/payout/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/payout/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/payout/"/>
+    </url>
+    <url>
+        <loc>https://superfeda.github.io/aioheleket/ru/services/static-wallet/</loc>
+        <lastmod>2026-12-20</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="ru" href="https://superfeda.github.io/aioheleket/ru/services/static-wallet/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://superfeda.github.io/aioheleket/services/static-wallet/"/>
+    </url>
+</urlset>
