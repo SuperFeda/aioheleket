@@ -51,3 +51,19 @@ test:
 .PHONY: test-coverage
 test-coverage:
 	uv run pytest --cov=$(aioheleket_dir) --cov-report=term-missing --cov-report=html:$(report_dir)
+
+# ---------------------------------
+# Docker
+# ---------------------------------
+
+.PHONY: docker-build
+docker-build:
+	docker compose build
+
+.PHONY: docker-shell
+docker-shell:
+	docker compose run --rm --build cli sh
+
+.PHONY: docker-test
+docker-test:
+	docker compose run --rm --build test
