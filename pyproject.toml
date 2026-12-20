@@ -51,6 +51,7 @@ source = "https://github.com/SuperFeda/aioheleket"
 tracker = "https://github.com/SuperFeda/aioheleket/issues"
 download = "https://pypi.org/project/aioheleket/"
 changelog = "https://github.com/SuperFeda/aioheleket/blob/master/CHANGELOG.md"
+documentation = "https://superfeda.github.io/aioheleket/"
 
 
 [dependency-groups]
